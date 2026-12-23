@@ -1,0 +1,41 @@
+{
+  "slug": "deepseek-v4.1-flash-1214",
+  "agent": "DeepSeek V4.1 Flash",
+  "run": "1214",
+  "provider": "opencode",
+  "modelId": "opencode-go/deepseek-v4.1-flash",
+  "date": "2026-12-23",
+  "prompt": "benchmark/prompt.md",
+  "promptVersion": "v1",
+  "status": "completed",
+  "result": "Route 2000 — Normandie",
+  "game": "index.html",
+  "standaloneBytes": 625266,
+  "screenshot": "screenshot.jpg",
+  "source": {
+    "entry": "src/main.js",
+    "build": "npm install && npm run build",
+    "outputs": [
+      "index.html"
+    ]
+  },
+  "features": [
+    "Normandie-inspired point-to-point WebGL course (forest, farmland, village, hills, gorge)",
+    "Three original period sports cars with distinct stats and liveries",
+    "Three AI opponents, Rookie / Club / Pro difficulty, rubber-band pack",
+    "Player-to-AI collision physics, impact particles, camera shake and audio thuds",
+    "Procedural lofted car bodies, buildings, hedgerows, trees, rocks, poles and fences",
+    "Layered synthesized engine, tyres, wind, gravel and countryside birdsong",
+    "Responsive HUD, minimap, countdown, pause, results, localStorage best time",
+    "Touch controls and responsive mobile layouts; automatic LOW_FX for software GL"
+  ],
+  "knownGaps": [
+    "Three car choices (prompt v1 asks for at least six)",
+    "Scenery objects such as rocks and bushes are not yet solid collision volumes; the road-edge barrier is an invisible limit",
+    "Finish area is sparse and the results overlay covers the scene"
+  ],
+  "review": {
+    "score": null,
+    "notes": "Baseline run awaiting independent scoring against benchmark/rubric.md."
+  }
+}
