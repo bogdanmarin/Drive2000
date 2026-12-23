@@ -1,11 +1,16 @@
 {
   "schema": 1,
   "method": "automated-playwright-v2",
-  "evaluatedAt": "2026-12-23T20:46:17.977Z",
-  "score": 90,
-  "band": "Exceptional",
+  "evaluatedAt": "2026-12-23T22:16:23.986Z",
+  "score": 55,
+  "band": "Partial",
   "pointsBeforeCaps": 89.8,
-  "caps": [],
+  "caps": [
+    {
+      "cap": 55,
+      "reason": "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
+    }
+  ],
   "penalties": [],
   "dimensions": {
     "playability": {
@@ -26,10 +31,10 @@
           "earned": 3,
           "max": 3,
           "evidence": {
-            "drawCalls": 12464,
-            "drawDelta": 12223,
-            "raf": 84,
-            "rafDelta": 79,
+            "drawCalls": 18388,
+            "drawDelta": 18068,
+            "raf": 121,
+            "rafDelta": 114,
             "hasWebGL": true
           }
         },
@@ -52,7 +57,7 @@
           "max": 3,
           "evidence": {
             "inputChanged": true,
-            "imageDiff": 0.321
+            "imageDiff": 0.322
           }
         },
         {
@@ -227,7 +232,7 @@
             "quality": 0.4,
             "colors": 225,
             "lumaStd": 53.8,
-            "edgeDensity": 0.016
+            "edgeDensity": 0.015
           }
         },
         {
@@ -256,10 +261,10 @@
           "max": 5,
           "evidence": {
             "contexts": 1,
-            "started": 27,
-            "oscillators": 21,
-            "bufferSources": 6,
-            "filters": 7,
+            "started": 28,
+            "oscillators": 23,
+            "bufferSources": 5,
+            "filters": 6,
             "waveshapers": 0,
             "nodeTypes": 4
           }
@@ -403,7 +408,7 @@
           "max": 1,
           "evidence": {
             "htmlSize": 596339,
-            "loadMs": 6695
+            "loadMs": 4520
           }
         },
         {
@@ -437,7 +442,7 @@
           "max": 1,
           "evidence": {
             "readme": false,
-            "sourceFiles": 7,
+            "sourceFiles": 8,
             "packageJson": true,
             "buildScript": true
           }
@@ -462,9 +467,9 @@
           "earned": 2,
           "max": 2,
           "evidence": {
-            "rafDelta": 79,
-            "drawDelta": 12223,
-            "imageDiffDrive": 0.321,
+            "rafDelta": 114,
+            "drawDelta": 18068,
+            "imageDiffDrive": 0.322,
             "raceChanged": true
           }
         },
@@ -474,7 +479,7 @@
           "max": 2,
           "evidence": {
             "nodeTypes": 4,
-            "started": 27
+            "started": 28
           }
         },
         {
@@ -505,7 +510,9 @@
       ]
     }
   },
-  "notes": [],
+  "notes": [
+    "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
+  ],
   "signals": {
     "loaded": true,
     "hasWebGL": true,
@@ -524,18 +531,18 @@
     "networkRequests": 0,
     "pageErrors": 0,
     "consoleErrors": 0,
-    "loadMs": 6695,
+    "loadMs": 4520,
     "htmlSize": 596339,
     "audio": {
       "contexts": 1,
-      "started": 27,
-      "oscillators": 21,
-      "bufferSources": 6
+      "started": 28,
+      "oscillators": 23,
+      "bufferSources": 5
     },
     "visualQuality": 0.4,
-    "screenshotDiffStart": 0.811,
-    "screenshotDiffDrive": 0.321,
-    "screenshotDiffRaceDrive": 0.495,
+    "screenshotDiffStart": 0.81,
+    "screenshotDiffDrive": 0.322,
+    "screenshotDiffRaceDrive": 0.496,
     "visualJudgeOk": false,
     "visualJudge": null
   },
@@ -544,6 +551,7 @@
     "model": "opencode/muse-ember-1.1-free",
     "harness": "opencode",
     "promptVersion": "route2000-visual-judge-v2",
+    "reused": true,
     "latencyMs": 150144,
     "frames": [
       "menu.png",
@@ -563,15 +571,16 @@
     "loadError": null,
     "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "timings": {
-      "gotoLoad": 7146,
-      "menuWait": 3816,
-      "menuState": 67,
-      "menuShot": 7614,
-      "startFlow": 9602,
-      "raceWait": 6944,
-      "driveShot": 3568,
-      "driveHold": 5639,
-      "mobilePass": 28772
+      "gotoLoad": 4879,
+      "menuWait": 3804,
+      "menuState": 54,
+      "menuShot": 5888,
+      "startFlow": 5719,
+      "raceWait": 6781,
+      "driveShot": 3766,
+      "driveHold": 5687,
+      "longDrive": 10025,
+      "mobilePass": 22294
     },
     "raceStarted": true,
     "raceWaitMs": 5000,

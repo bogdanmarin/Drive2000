@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "method": "automated-playwright-v2",
-  "evaluatedAt": "2026-12-23T19:21:33.348Z",
+  "evaluatedAt": "2026-12-23T22:13:00.963Z",
   "score": 46,
   "band": "Partial",
   "pointsBeforeCaps": 86.5,
@@ -68,10 +68,10 @@
           "earned": 3,
           "max": 3,
           "evidence": {
-            "drawCalls": 26687,
-            "drawDelta": 25639,
-            "raf": 79,
-            "rafDelta": 75,
+            "drawCalls": 37004,
+            "drawDelta": 35956,
+            "raf": 111,
+            "rafDelta": 107,
             "hasWebGL": true
           }
         },
@@ -94,7 +94,7 @@
           "max": 3,
           "evidence": {
             "inputChanged": true,
-            "imageDiff": 0.624
+            "imageDiff": 0.626
           }
         },
         {
@@ -307,8 +307,8 @@
           "max": 5,
           "evidence": {
             "contexts": 1,
-            "started": 22,
-            "oscillators": 10,
+            "started": 23,
+            "oscillators": 11,
             "bufferSources": 12,
             "filters": 13,
             "waveshapers": 0,
@@ -454,7 +454,7 @@
           "max": 1,
           "evidence": {
             "htmlSize": 602160,
-            "loadMs": 1424
+            "loadMs": 1520
           }
         },
         {
@@ -488,7 +488,7 @@
           "max": 1,
           "evidence": {
             "readme": true,
-            "sourceFiles": 3,
+            "sourceFiles": 4,
             "packageJson": true,
             "buildScript": true
           }
@@ -518,9 +518,9 @@
           "earned": 2,
           "max": 2,
           "evidence": {
-            "rafDelta": 75,
-            "drawDelta": 25639,
-            "imageDiffDrive": 0.624,
+            "rafDelta": 107,
+            "drawDelta": 35956,
+            "imageDiffDrive": 0.626,
             "raceChanged": true
           }
         },
@@ -530,7 +530,7 @@
           "max": 2,
           "evidence": {
             "nodeTypes": 4,
-            "started": 22
+            "started": 23
           }
         },
         {
@@ -594,18 +594,18 @@
     "networkRequests": 0,
     "pageErrors": 0,
     "consoleErrors": 0,
-    "loadMs": 1424,
+    "loadMs": 1520,
     "htmlSize": 602160,
     "audio": {
       "contexts": 1,
-      "started": 22,
-      "oscillators": 10,
+      "started": 23,
+      "oscillators": 11,
       "bufferSources": 12
     },
     "visualQuality": 0.4,
     "screenshotDiffStart": 0.805,
-    "screenshotDiffDrive": 0.624,
-    "screenshotDiffRaceDrive": 0.271,
+    "screenshotDiffDrive": 0.626,
+    "screenshotDiffRaceDrive": 0.394,
     "visualJudgeOk": true,
     "visualJudge": {
       "graphics": 3,
@@ -684,15 +684,16 @@
     "loadError": null,
     "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "timings": {
-      "gotoLoad": 1938,
-      "menuWait": 3802,
-      "menuState": 66,
-      "menuShot": 6371,
-      "startFlow": 5602,
-      "raceWait": 7040,
-      "driveShot": 3918,
-      "driveHold": 6466,
-      "mobilePass": 11692
+      "gotoLoad": 1877,
+      "menuWait": 3803,
+      "menuState": 51,
+      "menuShot": 7222,
+      "startFlow": 4345,
+      "raceWait": 7180,
+      "driveShot": 3925,
+      "driveHold": 6382,
+      "longDrive": 10393,
+      "mobilePass": 9555
     },
     "raceStarted": true,
     "raceWaitMs": 5000,

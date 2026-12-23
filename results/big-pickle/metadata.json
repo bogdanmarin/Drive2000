@@ -35,7 +35,7 @@
     "method": "automated-playwright-v2",
     "score": 46,
     "band": "Partial",
-    "evaluatedAt": "2026-12-23T19:21:33.348Z",
+    "evaluatedAt": "2026-12-23T22:13:00.963Z",
     "report": "evaluation/evaluation.json",
     "breakdown": {
       "playability": 15,

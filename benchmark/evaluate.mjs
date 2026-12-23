@@ -796,6 +796,17 @@ async function probeGame(browser, gameDir) {
       raceVsDrive = raceStartPng && afterDrivePng ? comparePngs(raceStartPng, afterDrivePng) : { changed: 0 };
       markTime('extraDrive');
     }
+    // Hold throttle again for a longer late-driving capture: slow software WebGL
+    // runs plus camera/terrain bugs often only appear well past 15 seconds.
+    await page.keyboard.down('KeyW').catch(() => {});
+    await page.waitForTimeout(6000);
+    await page.keyboard.up('KeyW').catch(() => {});
+    await page.waitForTimeout(300);
+    state2 = await readState(page);
+    try { afterDrivePng = await page.screenshot(PNG_OPTS); } catch { afterDrivePng = raceStartPng || startPng; }
+    raceVsDrive = raceStartPng && afterDrivePng ? comparePngs(raceStartPng, afterDrivePng) : { changed: 0 };
+    markTime('longDrive');
+
     runtime.startupErrors = [
       ...runtime.pageErrors.slice(startPageErrMark),
       ...runtime.consoleErrors.slice(startConsoleErrMark),

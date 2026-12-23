@@ -571,6 +571,8 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
     if (Number(audit.vehicle_detail) <= 3) caps.push({ cap: 58, reason: `Visual judge: vehicle detail is ${audit.vehicle_detail}/10` });
     if (Number(audit.scene_quality) <= 3) caps.push({ cap: 65, reason: `Visual judge: scene quality is ${audit.scene_quality}/10` });
     if (Number(audit.ui_quality) <= 3) caps.push({ cap: 75, reason: `Visual judge: UI quality is ${audit.ui_quality}/10` });
+  } else {
+    caps.push({ cap: 55, reason: 'Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)' });
   }
 
   const errorPenalty = Math.min(15, errors.page.length * 4 + errors.console.length * 2);

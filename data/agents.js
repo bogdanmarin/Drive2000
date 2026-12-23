@@ -272,7 +272,7 @@ window.BENCHMARK_DATA = {
         "subq-savant-1.4-free"
       ],
       "completedRuns": 1,
-      "bestScore": 90,
+      "bestScore": 55,
       "bestRunSlug": "subq-savant-1.4-free"
     }
   ],
@@ -294,10 +294,10 @@ window.BENCHMARK_DATA = {
       "game": "results/subq-savant-1.4-free/index.html",
       "source": "results/subq-savant-1.4-free/",
       "thumbnail": "results/subq-savant-1.4-free/evaluation/gameplay.png",
-      "score": 90,
+      "score": 55,
       "budgetUsd": 5,
       "costUsd": 0,
-      "scoreBand": "Exceptional",
+      "scoreBand": "Partial",
       "scoreBreakdown": {
         "playability": 15,
         "driving": 13.5,
@@ -309,7 +309,7 @@ window.BENCHMARK_DATA = {
         "fun": 8.2
       },
       "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-23T20:46:17.977Z",
+      "evaluatedAt": "2026-12-23T22:16:23.986Z",
       "evaluation": "results/subq-savant-1.4-free/evaluation/evaluation.json",
       "evaluationPage": "results/subq-savant-1.4-free/evaluation.html",
       "dimensions": [
@@ -370,8 +370,15 @@ window.BENCHMARK_DATA = {
         "verdict": null,
         "error": "visual judge timed out"
       },
-      "notes": [],
-      "caps": [],
+      "notes": [
+        "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
+      ],
+      "caps": [
+        {
+          "cap": 55,
+          "reason": "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
+        }
+      ],
       "knownGaps": [],
       "rank": 1
     },
@@ -407,7 +414,7 @@ window.BENCHMARK_DATA = {
         "fun": 7.2
       },
       "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-23T19:21:33.348Z",
+      "evaluatedAt": "2026-12-23T22:13:00.963Z",
       "evaluation": "results/big-pickle/evaluation/evaluation.json",
       "evaluationPage": "results/big-pickle/evaluation.html",
       "dimensions": [
@@ -585,7 +592,7 @@ window.BENCHMARK_DATA = {
         "fun": 8.5
       },
       "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-23T19:19:46.880Z",
+      "evaluatedAt": "2026-12-23T22:15:13.191Z",
       "evaluation": "results/deepseek-v4.1-flash-free/evaluation/evaluation.json",
       "evaluationPage": "results/deepseek-v4.1-flash-free/evaluation.html",
       "dimensions": [
@@ -648,12 +655,17 @@ window.BENCHMARK_DATA = {
       },
       "notes": [
         "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93))",
+        "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)",
         "Console errors: TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)"
       ],
       "caps": [
         {
           "cap": 50,
           "reason": "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93))"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
         }
       ],
       "knownGaps": [],

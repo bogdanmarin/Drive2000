@@ -33,9 +33,9 @@
   },
   "evaluation": {
     "method": "automated-playwright-v2",
-    "score": 90,
-    "band": "Exceptional",
-    "evaluatedAt": "2026-12-23T20:46:17.977Z",
+    "score": 55,
+    "band": "Partial",
+    "evaluatedAt": "2026-12-23T22:16:23.986Z",
     "report": "evaluation/evaluation.json",
     "breakdown": {
       "playability": 15,
