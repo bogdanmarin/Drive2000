@@ -99,8 +99,7 @@ function buildRun(run) {
     date: run.date || metadata.date || '',
     status,
     proposed: !!run.proposed,
-    baseline: !!run.existing || !run.proposed,
-    freeRoute: !!run.freeRoute || /-free$/i.test(String(run.modelId || '')) || /(^|\/)big-pickle$/i.test(String(run.modelId || '')),
+    freeRoute: true,
     result: metadata.result || run.result || 'Route 2000 — Normandie',
     summary: metadata.summary || run.summary || '',
     game: hasGame ? `results/${run.slug}/index.html` : null,
@@ -238,9 +237,6 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
       const destGame = join(gamesDir, `${run.slug}.html`);
       copyFileSync(srcGame, destGame);
       gameUrl = `benchmark/results/${run.slug}.html`;
-      if (run.baseline) {
-        try { copyFileSync(srcGame, join(benchRoot, 'route2000.html')); } catch { /* legacy URL best effort */ }
-      }
     }
     if (run.thumbnail) {
       const srcThumb = join(root, run.thumbnail);
@@ -256,7 +252,6 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
     });
   }
   const validSlugs = new Set(runs.map((run) => run.slug));
-  const validShots = new Set();
   for (const entry of readdirSync(gamesDir)) {
     if (!entry.endsWith('.html')) continue;
     const slug = entry.slice(0, -5);
@@ -266,14 +261,8 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
     const slug = entry.replace(/\.(png|jpe?g|webp)$/i, '');
     if (/\.(png|jpe?g|webp)$/i.test(entry) && !validSlugs.has(slug)) rmSync(join(shotsDir, entry), { force: true });
   }
-  for (const slug of validSlugs) {
-    const thumb = runs.find((run) => run.slug === slug)?.thumbnail;
-    if (thumb) validShots.add(slug);
-  }
-  // Remove legacy baseline copies when no current baseline exists.
-  if (!runs.some((run) => run.baseline)) {
-    for (const legacy of ['route2000.html']) rmSync(join(benchRoot, legacy), { force: true });
-  }
+  // Remove legacy baseline copy.
+  rmSync(join(benchRoot, 'route2000.html'), { force: true });
   const tData = {
     ...data,
     runs: tRuns,

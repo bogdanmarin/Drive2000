@@ -12,7 +12,7 @@
  *
  * Usage:
  *   BENCH_WORK_DIR=/work/bench node benchmark/run-benchmark.mjs
- *   node benchmark/run-benchmark.mjs --work /work/bench --only glm-5.4,subq-savant-1.4
+ *   node benchmark/run-benchmark.mjs --work /work/bench --only big-pickle,subq-savant-1.4-free
  *   node benchmark/run-benchmark.mjs --work /work/bench --rescore
  */
 import { spawn } from 'node:child_process';
@@ -20,7 +20,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSy
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
-import { defaultConfig, getRunCost, fetchGoUsage, checkStartGuard, checkStopGuard, safeUsageSummary, isFreeRoute, utcDayKey, nextUtcMidnightIso, isFreeLimitText } from './budget.mjs';
+import { defaultConfig, getRunCost, checkStartGuard, checkStopGuard, isFreeRoute, utcDayKey, nextUtcMidnightIso, isFreeLimitText } from './budget.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const configPath = join(root, 'benchmark', 'models.json');
@@ -61,7 +61,6 @@ Free-tier guard:
   Active routes are free only; a $5.00 safety cap remains on session cost.
   One attempt per model per UTC day; stop immediately on HTTP 429 /
   FreeUsageLimitError and pause remaining models until the UTC day resets.
-  Run node benchmark/usage.mjs to inspect paid Go usage (not used by free routes).
 
 Environment:
   BENCH_WORK_DIR     Default work directory (use a disk-backed path, not a tiny /tmp)
@@ -78,11 +77,9 @@ const logsDir = join(workDir, 'logs');
 const tmpRoot = join(workDir, 'tmp');
 const freeStatePath = join(workDir, 'free-tier-state.json');
 const opencodeBin = process.env.OPENCODE_BIN || 'opencode';
-const defaultConstraints = defaultConfig();
 const constraints = {
-  ...defaultConstraints,
+  ...defaultConfig(),
   ...(config.constraints || {}),
-  opencodeGo: { ...defaultConstraints.opencodeGo, ...(config.constraints?.opencodeGo || {}) },
 };
 const budgetUsd = Number(constraints.budgetUsdPerRun ?? 5);
 const maxAttempts = Math.max(1, Number(args.attempts || process.env.BENCH_MAX_ATTEMPTS || constraints.maxAttempts || 2));
@@ -100,7 +97,7 @@ function selectedRuns() {
 
 if (args.list) {
   for (const run of config.runs) {
-    console.log(`${run.slug.padEnd(28)} ${run.agent.padEnd(24)} ${run.modelId}${run.existing ? '  (existing baseline)' : ''}`);
+    console.log(`${run.slug.padEnd(28)} ${run.agent.padEnd(24)} ${run.modelId}`);
   }
   process.exit(0);
 }
@@ -248,7 +245,7 @@ function buildAgentBrief(runDir, run = {}) {
     '===== HARNESS NOTES (not part of the task) =====',
     `You are running headlessly through the ${harness} CLI with tool permissions approved. This run is tracked as harness: ${harness}.`,
     `Node.js, npm, Python and Chromium are available. Playwright is installed at ${playwrightDir} and Chromium is at ${chromiumPath} (launch with --no-sandbox --disable-dev-shm-usage and SwiftShader flags for WebGL).`,
-    `Run limits: API spend for this run is capped at $${budgetUsd.toFixed(2)} (tracked across retries), wall clock ${timeoutSeconds}s, machine 2 vCPU / 2 GiB RAM with software WebGL (SwiftShader), one agent at a time, fresh workspace. The runner stops the agent at the budget or an OpenCode Go allowance guard.`,
+    `Run limits: API spend safety cap $${budgetUsd.toFixed(2)} (free routes record $0), wall clock ${timeoutSeconds}s, machine 2 vCPU / 2 GiB RAM with software WebGL (SwiftShader), one agent at a time, fresh workspace. The runner stops the agent at the budget or a free-tier request limit.`,
     `Spend efficiently: plan first, write compact code, test with small headless runs and prioritize a finished, polished, playable game over ambitious unfinished features. Network is available for model API and npm installs; the delivered game must be fully offline.`,
     `The working directory is ${runDir}. Build the game, test it yourself in headless Chromium, and leave the final self-contained index.html, source files, README.md and a screenshot in this directory. Do not stop until the definition of done is met.`,
     ...(run.agentNote ? [`Provider note: ${run.agentNote}`] : []),
@@ -331,17 +328,11 @@ async function runAgent(run, attempt) {
   const tmpDir = join(tmpRoot, slug);
   const logPath = join(logsDir, `${slug}.log`);
   const spentBefore = getRunCost(runDir);
-  let usage = null;
-  let usageError = null;
-  if (!isFreeRoute(run.modelId, constraints)) {
-    try { usage = await fetchGoUsage(); } catch (err) { usageError = String(err.message || err); }
-  }
-  const startGuard = checkStartGuard({ modelId: run.modelId, config: constraints, usage, costUsd: spentBefore.costUsd });
+  const startGuard = checkStartGuard({ modelId: run.modelId, config: constraints, costUsd: spentBefore.costUsd });
   if (!startGuard.ok) {
     const err = new Error(startGuard.reason || 'budget guard blocked run');
-    err.code = startGuard.reason && startGuard.reason.startsWith('Run budget exhausted') ? 'BUDGET_EXHAUSTED' : 'BUDGET_GUARD';
+    err.code = startGuard.guard === 'budget' ? 'BUDGET_EXHAUSTED' : 'BUDGET_GUARD';
     err.guard = startGuard;
-    if (usageError) err.usageError = usageError;
     throw err;
   }
   rmSync(runDir, { recursive: true, force: true });
@@ -353,24 +344,18 @@ async function runAgent(run, attempt) {
   const brief = buildAgentBrief(runDir, run);
   writeFileSync(join(logsDir, `${slug}-brief.txt`), brief);
   appendFileSync(logPath, `\n===== benchmark attempt ${attempt} · ${run.modelId} · harness ${config.harness?.name || 'opencode'} · budget $${budgetUsd.toFixed(2)} =====\n`);
-  log(`running agent ${slug} (${run.modelId}) attempt ${attempt} · timeout ${timeoutSeconds}s · spent $${spentBefore.costUsd.toFixed(2)}/$${budgetUsd.toFixed(2)}${isFreeRoute(run.modelId, constraints) ? ' · free route' : ''} · log ${relative(workDir, logPath)}`);
+  log(`running agent ${slug} (${run.modelId}) attempt ${attempt} · timeout ${timeoutSeconds}s · spent $${spentBefore.costUsd.toFixed(2)}/$${budgetUsd.toFixed(2)} · free route · log ${relative(workDir, logPath)}`);
   const env = { ...process.env, TMPDIR: tmpDir, TMP: tmpDir, TEMP: tmpDir, CI: '1' };
-  let lastUsage = usage;
-  let ticks = 0;
   let result;
   const monitor = async () => {
     const cost = getRunCost(runDir);
-    if (!isFreeRoute(run.modelId, constraints)) {
-      if (ticks++ % 5 === 0) {
-        try { lastUsage = await fetchGoUsage(); } catch { /* use last known usage; cost guard still runs */ }
-      }
-    } else if (existsSync(logPath)) {
+    if (existsSync(logPath)) {
       try {
         const tail = readFileSync(logPath, 'utf8').slice(-300000);
         if (isFreeLimitText(tail)) return { stop: true, reason: 'free-tier daily request limit reached', code: 'free-limit' };
       } catch { /* keep running */ }
     }
-    return checkStopGuard({ modelId: run.modelId, config: constraints, usage: lastUsage, costUsd: cost.costUsd });
+    return checkStopGuard({ modelId: run.modelId, config: constraints, costUsd: cost.costUsd });
   };
   try {
     const agentArgs = ['run', '--model', run.modelId, '--dir', runDir, '--auto'];
@@ -386,22 +371,17 @@ async function runAgent(run, attempt) {
     throw err;
   }
   const cost = getRunCost(runDir);
-  let finalUsage = lastUsage;
-  if (!isFreeRoute(run.modelId, constraints)) {
-    try { finalUsage = await fetchGoUsage(); } catch { /* keep last */ }
-  }
   const exitNote = result.timedOut ? ' (timeout)' : result.stopReason ? ` (stopped: ${result.stopReason})` : '';
   writeFileSync(join(logsDir, `${slug}.exit`), `${result.code ?? 'signal:' + result.signal}${exitNote}\n`);
-  log(`${slug} agent finished: exit ${result.code}${result.signal ? ` signal ${result.signal}` : ''}${exitNote} in ${Math.round(result.elapsedMs / 1000)}s · cost $${cost.costUsd.toFixed(2)}/$${budgetUsd.toFixed(2)}${finalUsage ? ` · Go rolling ${finalUsage.rolling?.percent ?? '?'}% / weekly ${finalUsage.weekly?.percent ?? '?'}%` : ''}`);
+  log(`${slug} agent finished: exit ${result.code}${result.signal ? ` signal ${result.signal}` : ''}${exitNote} in ${Math.round(result.elapsedMs / 1000)}s · cost $${cost.costUsd.toFixed(2)}/$${budgetUsd.toFixed(2)}`);
   const game = findGameInRun(runDir);
   if (game) log(`found deliverable: ${relative(workDir, game.file)} (${Math.round(statSync(game.file).size / 1024)} KB)`);
   const logText = existsSync(logPath) ? readFileSync(logPath, 'utf8').slice(-300000) : '';
-  const rateLimited = isFreeRoute(run.modelId, constraints) && (result.stopCode === 'free-limit' || isFreeLimitText(logText));
+  const rateLimited = result.stopCode === 'free-limit' || isFreeLimitText(logText);
   if (rateLimited) log(`${slug}: free-tier daily request limit reached — pausing without retry`);
   return {
     result, game, runDir,
     cost,
-    usage: safeUsageSummary(finalUsage),
     rateLimited,
     guard: { start: startGuard, stop: result.stopReason ? { reason: result.stopReason, code: result.stopCode } : null },
   };
@@ -475,10 +455,6 @@ function updateMetadata(run, gameDir, evaluation, runInfo) {
       ...(runInfo || {}),
     },
   };
-  // Drop legacy manual-review fields, while keeping baseline notes/features/knownGaps.
-  delete metadata.review;
-  if (existing.knownGaps) metadata.knownGaps = existing.knownGaps;
-  if (existing.features) metadata.features = existing.features;
   writeFileSync(metadataPath, JSON.stringify(metadata, null, 2) + '\n');
   return metadata;
 }
@@ -536,8 +512,7 @@ async function main() {
     const runs = selectedRuns();
     log(`work dir: ${workDir}`);
     log(`harness: ${config.harness?.name || 'opencode'} · timeout ${timeoutSeconds}s · attempts ${maxAttempts} · budget $${budgetUsd.toFixed(2)}/run`);
-    if (constraints.freeTier?.onlyFreeModels) log('free-only roster: no paid fallback; one attempt per model per UTC day; pause on 429 / FreeUsageLimitError until UTC reset');
-    else log(`OpenCode Go guard: start below rolling ${constraints.opencodeGo.startGuard.rollingPercent}% / weekly ${constraints.opencodeGo.startGuard.weeklyPercent}%; stop at rolling ${constraints.opencodeGo.stopGuard.rollingPercent}% / weekly ${constraints.opencodeGo.stopGuard.weeklyPercent}%`);
+    log('free-only roster: no paid models or fallback; one attempt per model per UTC day; pause on 429 / FreeUsageLimitError until UTC reset');
     const results = [];
     for (let index = 0; index < runs.length; index++) {
       const run = runs[index];
@@ -574,10 +549,6 @@ async function main() {
         log(`${slug}: ${evaluation.score}/100 — ${evaluation.band}`);
         results.push({ slug, status: 'evaluated', score: evaluation.score });
         continue;
-      }
-
-      if (run.existing) {
-        throw new Error(`Existing baseline result is missing or incomplete at results/${slug}/index.html`);
       }
 
       const free = isFreeRoute(run.modelId, constraints);
@@ -638,7 +609,6 @@ async function main() {
             costUsd: outcome.cost.costUsd,
             budgetUsd,
             guard: outcome.guard,
-            opencodeGoUsage: outcome.usage,
             harness: config.harness?.name || 'opencode',
             freeRoute: free,
             rateLimited: !!outcome.rateLimited,
@@ -661,7 +631,7 @@ async function main() {
         }
         if (!delivered && paused) {
           const reason = paused.guard?.reason || paused.message;
-          log(`[${index + 1}/${runs.length}] ${slug}: PAUSED — ${reason}${paused.guard?.usage ? ` · Go rolling ${paused.guard.usage.rolling?.percent}% / weekly ${paused.guard.usage.weekly?.percent}%` : ''}`);
+          log(`[${index + 1}/${runs.length}] ${slug}: PAUSED — ${reason}`);
           results.push({ slug, status: 'paused', reason });
           if (paused.freeLimit) break;
           continue;
@@ -706,7 +676,6 @@ async function main() {
       const scored = readJson(evalPath, null);
       if (!scored) throw new Error(`Evaluator did not write ${relative(root, evalPath)}`);
       evaluation = scored;
-      // Remove baseline evaluation dir contents that don't apply? evaluator only overwrites its artifacts.
       metadata = updateMetadata(run, repoDir, evaluation, runInfo);
       await publish();
       log(`${slug}: ${evaluation.score}/100 — ${evaluation.band}`);

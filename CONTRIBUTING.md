@@ -35,22 +35,20 @@ The runner respects these limits without bypassing them:
 - One agent at a time, one fresh workspace per model.
 - One attempt per model per UTC day. Failed or rate-limited attempts are not automatically retried the same day.
 - It monitors the session log for HTTP `429` / `FreeUsageLimitError` / free usage limit errors, stops the agent immediately, records metadata/logs and pauses all remaining free runs until the next UTC day resets.
-- No paid model fallback and no paid OpenCode Go allowance use. The independent free judge (`opencode/muse-ember-1.1-free`) is attempted once per result; if it hits a free-tier limit, the report records the limit rather than retrying into a cap.
+- Paid models and paid fallbacks are removed. The independent free judge (`opencode/muse-ember-1.1-free`) is attempted once per result; if it hits a free-tier limit, the report records the limit rather than retrying into a cap.
 - The $5.00 safety cap remains enforced from local session cost history; actual free-route spend is recorded as $0.
 - If a run is paused by a free-tier limit, wait for the UTC reset and resume remaining models. Never bypass the guard or add a paid model to finish a run.
-
-`node benchmark/usage.mjs` still reports the paid OpenCode Go usage meters for reference (and never prints keys), but free routes do not draw on that paid allowance.
+- Paid models, paid fallback and the paid usage guard are not part of this repository.
 
 ## Local setup
 
-Requirements: Linux x64, Node.js 22+, npm, Python 3.11+, Chromium for headless tests and the `opencode` CLI signed in to OpenCode Go. On the low-memory reference machine Playwright is preinstalled at `/opt/toolchains/browser/app/node_modules/playwright` and Chromium at `/opt/toolchains/browser/browsers/chromium-1187/chrome-linux/chrome`; set `PLAYWRIGHT_MODULE` / `CHROMIUM_PATH` elsewhere.
+Requirements: Linux x64, Node.js 22+, npm, Python 3.11+, Chromium for headless tests and the `opencode` CLI signed in for free model routes. On the low-memory reference machine Playwright is preinstalled at `/opt/toolchains/browser/app/node_modules/playwright` and Chromium at `/opt/toolchains/browser/browsers/chromium-1187/chrome-linux/chrome`; set `PLAYWRIGHT_MODULE` / `CHROMIUM_PATH` elsewhere.
 
 ```bash
 git clone https://github.com/bogdanmarin/Drive2000.git
 cd Drive2000
 export BENCH_WORK_DIR=/work/bench        # disk-backed work directory
 node benchmark/run-benchmark.mjs --work /work/bench --list
-node benchmark/usage.mjs                 # OpenCode Go usage + guard status
 ```
 
 Do not run two agents or a Chromium evaluation while an agent is building: the reference machine has 2 vCPU / 2 GiB RAM and the runner enforces a lock (`/work/bench/runner.lock`).

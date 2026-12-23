@@ -8,7 +8,7 @@
  * benchmark/rubric.md and writes evaluation.json plus evidence screenshots.
  *
  * Usage:
- *   node benchmark/evaluate.mjs --slug deepseek-v4.1-flash-1214
+ *   node benchmark/evaluate.mjs --slug big-pickle
  *   node benchmark/evaluate.mjs --game /path/to/game --no-write
  */
 import { createRequire } from 'node:module';

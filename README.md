@@ -55,7 +55,7 @@ Every active free-route model runs under the same enforced conditions, documente
 | Deliverable | standalone offline `index.html` plus source, README and screenshot; testing is part of the clock |
 | Evaluation | automated Playwright probe + strict independent `muse-ember-1.1-free` vision audit (one audit per result; free-tier limits apply) |
 
-Free OpenCode routes have separate daily request limits set by OpenCode Console (not numerically published; SubQ Savant 1.4 Free has its own daily request limit). The runner enforces one agent at a time and one attempt per model per UTC day, detects `FreeUsageLimitError` / HTTP 429 in the session log, and pauses remaining free runs until the UTC day resets without retrying or falling back to a paid model. Inspect paid Go usage for reference with `node benchmark/usage.mjs`; no paid Go allowance is used by the active free-only roster.
+Free OpenCode routes have separate daily request limits set by OpenCode Console (not numerically published; SubQ Savant 1.4 Free has its own daily request limit). The runner enforces one agent at a time and one attempt per model per UTC day, detects `FreeUsageLimitError` / HTTP 429 in the session log, and pauses remaining free runs until the UTC day resets without retrying or falling back to a paid model. Paid models, paid fallbacks and legacy paid tooling are removed from this repository.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, sequential run commands, model submissions, evaluation changes and website sync rules.
 
@@ -98,11 +98,9 @@ benchmark/run-benchmark.mjs     sequential runner: run agent → evaluate → pu
 benchmark/evaluate.mjs          headless Chromium evaluator + evidence screenshots
 benchmark/scoring.mjs           deterministic source/runtime scoring checks and vision caps
 benchmark/visual-judge.mjs      independent vision-language model frame audit (muse-ember-1.1-free via opencode)
-benchmark/budget.mjs            free-tier limit detection + $5 per-run safety cap metering
-benchmark/usage.mjs             read paid Go usage meters and guard status without printing keys (reference only)
+benchmark/budget.mjs            free-route detection, free-limit detection and $5 per-run safety cap
 CONTRIBUTING.md                 contribution, run and website-sync guide
 benchmark/publish.mjs           publishes leaderboard data, README and Threadrun copies
-benchmark/register.mjs          legacy helper to manually register a run
 results/<model-slug>/           one folder per run: index.html, source, screenshot, metadata, evaluation/
 AGENTS.md                       operating rules for agents and future benchmark runs
 ```

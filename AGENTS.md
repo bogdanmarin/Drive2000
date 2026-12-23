@@ -6,7 +6,7 @@ This repository is the public Route 2000 AI-agent game-building benchmark. One *
 
 - Every active **free-route** model in `benchmark/models.json` has a playable standalone result under `results/<slug>/index.html` (or is honestly recorded as paused/failed with the free-tier reason).
 - Every completed result has a fresh automated report at `results/<slug>/evaluation/evaluation.json` with a score out of 100, evidence screenshots and a strict vision verdict.
-- Paid models are removed from the active roster; old paid v1 results are archived under `archive/paid-v1/` and not listed on either site.
+- Paid models and legacy v1 results are removed from the repository and both sites.
 - `data/agents.json` / `data/agents.js` and the Threadrun page (`site/benchmark.html`, `site/benchmark/data.js`, playable copies and screenshots) list all runs, scores, creators and model specifications.
 - Every run and page explicitly records the harness as **`opencode`**.
 - Both sites build/check cleanly and the changes are committed and pushed. Nothing asks the visitor to review, score or run a model.
@@ -23,7 +23,6 @@ This repository is the public Route 2000 AI-agent game-building benchmark. One *
 | `benchmark/evaluate.mjs` | Headless Chromium evaluator. Opens `file://`, starts/drives a race, probes audio/mobile/source, writes report and screenshots, then invokes the vision judge. |
 | `benchmark/visual-judge.mjs` | Sends menu/race/steer/mobile frames to an independent vision-language model (`muse-ember-1.1-free` via `opencode`) for a strict JSON visual verdict. |
 | `benchmark/publish.mjs` | Generates `data/agents.*`, README tables, and syncs playable builds/data into Threadrun. |
-| `benchmark/register.mjs` | Legacy helper for manually registering a result; the automated publisher is authoritative. |
 | `results/<slug>/` | One self-contained run: `index.html`, source, README, screenshot, `metadata.json`, `evaluation/`. |
 | `index.html`, `assets/benchmark.*` | Drive2000 landing page (leaderboard + model cards). |
 | `AGENTS.md` | This file. |
@@ -51,9 +50,9 @@ The workspace has a **2 GB memory cgroup**, 2 CPUs and a small `/tmp`.
 - Active runs are **free OpenCode routes only**; paid models are removed and paid fallback is forbidden. Every active run records $0 API spend.
 - Every agent run still has a **$5.00 safety cap** tracked from local OpenCode session history; this is a guard, not a spend target.
 - OpenCode Console sets **unpublished daily request limits** for free models; SubQ Savant 1.4 Free has its own daily limit. The runner enforces one agent at a time, one attempt per model per UTC day, stops immediately on HTTP 429 / `FreeUsageLimitError` / free usage limit, records the reason and pauses all remaining free runs until the next UTC reset. Never bypass this by retrying the same day, switching to a paid model, or rotating accounts/keys.
-- Paid OpenCode Go limit facts remain documented for reference only: 5-hour rolling 20% of monthly, weekly 50% (Monday 00:00 UTC reset), monthly 100%; paid start guard below 70% rolling / 40% weekly, stop guard 85% / 48%. Free routes do not draw on this paid allowance. See `benchmark/budget.mjs`, `benchmark/usage.mjs` and `benchmark/models.json` (`constraints.freeTier`).
+- Paid models, paid fallback and the paid OpenCode Go guard are removed. Free routes do not draw on any paid allowance.
 - Never print, log, paste or commit API keys, auth files or tokens. Read credentials inside scripts only.
-- If a run is paused by a free-tier limit, leave remaining runs pending/paused and report the reason and reset time. Check `node benchmark/usage.mjs` for paid-meter reference without printing keys.
+- If a run is paused by a free-tier limit, leave remaining runs pending/paused and report the reason and reset time.
 - The exact free-tier guard and constraints must stay visible on the Drive2000 landing, the Threadrun benchmark page, `README.md` and `CONTRIBUTING.md`.
 
 ## Rule 2: harness is always `opencode`
@@ -70,7 +69,7 @@ Every run is executed headlessly through the `opencode` CLI (`opencode run --mod
 
 ## Rule 4: preserve the benchmark
 
-- Old paid v1 results (including DeepSeek run 1214, MiMo V2.6 Pro, Claude Haiku 5.5 and GLM-5.4) are archived under `archive/paid-v1/` and are **not** active leaderboard entries. Paid models are removed from `models.json`, profiles, site rows and public Threadrun copies.
+- Legacy paid models and their v1 results are removed from the repository, profiles, site rows and public Threadrun copies.
 - All active free-route models get the same `benchmark/prompt.md` v2, fresh workspace, no seed repository and the opencode harness. Harness notes are operational and never change the task.
 - Active free-route runs are the nine entries with `"proposed": true` and `"freeRoute": true`. Each gets one attempt per UTC day and must end as `completed` with a playable game and score, or honestly paused/failed with the free-tier reason. Never invent a result or rerun the same model within the same UTC day.
 - The free-tier guard pauses without retrying when OpenCode returns 429 / `FreeUsageLimitError`; resume remaining models after the UTC day resets.
@@ -84,7 +83,6 @@ Every run is executed headlessly through the `opencode` CLI (`opencode run --mod
 ```bash
 # List configured runs and model IDs
 node benchmark/run-benchmark.mjs --work /work/bench --list
-node benchmark/usage.mjs
 
 # Run every incomplete free-route model one by one, evaluate and publish each
 BENCH_WORK_DIR=/work/bench node benchmark/run-benchmark.mjs
@@ -121,7 +119,7 @@ Useful env vars: `BENCH_WORK_DIR`, `OPENCODE_BIN`, `PLAYWRIGHT_MODULE` (default 
 ### Website / Threadrun sync
 
 - Drive2000 landing reads `data/agents.js` generated by the publisher; `assets/benchmark.js` renders the leaderboard and model cards. Keep copy aligned with automated evaluation and the `opencode` harness.
-- Threadrun files involved: `/work/threadrun/site/benchmark.html`, `site/benchmark.css`, `site/benchmark/leaderboard.js`, generated `site/benchmark/data.js`, playable games in `site/benchmark/results/<slug>.html` and screenshots in `site/benchmark/shots/`. Publisher prunes stale paid/v1 copies; no paid baseline URL is active.
+- Threadrun files involved: `/work/threadrun/site/benchmark.html`, `site/benchmark.css`, `site/benchmark/leaderboard.js`, generated `site/benchmark/data.js`, playable games in `site/benchmark/results/<slug>.html` and screenshots in `site/benchmark/shots/`. Publisher prunes stale copies; legacy paid baseline URLs are removed.
 - Publisher also writes `site/benchmark/data.js`; the renderer in `leaderboard.js` renders rows and model cards. Do not replace those with hand-coded rows.
 - Threadrun repo rules are in `/work/threadrun/AGENTS.md`. For website-only changes: run `python3 scripts/docs.py` if docs change, then `python3 scripts/check_site.py`; verify pages at 1440×900 and 390×844 in headless Chromium; commit and push to `main`; only `pages.yml` should run. **Do not trigger images/release workflows or bump the app version for site-only changes.**
 - If an external link is added in `site/benchmark.html`, `check_site.py` requires the target to exist under `site/`.

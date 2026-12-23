@@ -51,7 +51,7 @@
       const hasScore = typeof run.score === 'number' && isFinite(run.score);
       const scoreText = hasScore
         ? `<b>${esc(run.score)}</b><small> / 100</small>${run.scoreBand ? `<span class="lb-band">${esc(run.scoreBand)}</span>` : ''}`
-        : '<span class="unrated">Not scored</span>';
+        : '<span class="unrated">Pending</span>';
       const subParts = [];
       if (run.creator) subParts.push(esc(run.creator));
       subParts.push(`harness <code>${esc(run.harness || 'opencode')}</code>`);
@@ -61,7 +61,6 @@
       if (run.date) subParts.push(esc(fmtDate(run.date)));
       const title = run.result || 'Route 2000';
       const tags = [];
-      if (run.baseline) tags.push('<span class="lb-run-chip is-baseline">baseline</span>');
       if (run.run !== undefined && run.run !== null && run.run !== '') tags.push(`<span class="lb-run-chip">run ${esc(run.run)}</span>`);
       const summary = run.summary ? `<span class="lb-result-summary">${esc(run.summary)}</span>` : '';
       const rank = typeof run.rank === 'number' && hasScore ? String(run.rank).padStart(2, '0') : '—';
@@ -84,7 +83,7 @@
             ${summary}
           </td>
           <td class="col-status"><span class="status-pill${sm.cls}">${esc(sm.label)}</span></td>
-          <td class="lb-score col-score" title="${hasScore ? `Automated score: ${run.score}/100 (${esc(run.scoreBand || '')})` : 'Not scored'}">${scoreText}</td>
+          <td class="lb-score col-score" title="${hasScore ? `Automated score: ${run.score}/100 (${esc(run.scoreBand || '')})` : 'Pending automated score'}">${scoreText}</td>
           <td class="lb-play">${playCell}</td>
         </tr>`;
     }).join('');

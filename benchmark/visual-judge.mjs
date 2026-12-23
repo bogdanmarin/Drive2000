@@ -8,7 +8,7 @@
  * override optimistic source-only signals and to cap visually broken builds.
  *
  * Usage:
- *   node benchmark/visual-judge.mjs --slug mimo-v2.6-pro
+ *   node benchmark/visual-judge.mjs --slug big-pickle
  *   VISUAL_JUDGE_MODEL=opencode/muse-ember-1.1-free node benchmark/visual-judge.mjs --dir /path/result
  */
 import { spawn } from 'node:child_process';
@@ -16,7 +16,6 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
-import { fetchGoUsage, isFreeRoute } from './budget.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const VISUAL_JUDGE_PROMPT_VERSION = 'route2000-visual-judge-v2';
@@ -238,18 +237,6 @@ export async function runVisualJudge({ evalDir, slug = '', model = DEFAULT_VISUA
   const frames = judgeFrameManifest(evalDir);
   if (frames.length < 2) {
     return { ok: false, error: 'Not enough evaluation frames for visual audit', model, promptVersion: VISUAL_JUDGE_PROMPT_VERSION, frames: frames.map((f) => f.name) };
-  }
-  try {
-    if (!isFreeRoute(model)) {
-      const usage = await fetchGoUsage();
-      const weekly = Number(usage?.weekly?.percent) || 0;
-      const rolling = Number(usage?.rolling?.percent) || 0;
-      if (usage?.weekly?.status === 'rate-limited' || usage?.rolling?.status === 'rate-limited' || weekly >= 49 || rolling >= 90) {
-        return { ok: false, model, harness: 'opencode', promptVersion: VISUAL_JUDGE_PROMPT_VERSION, frames: frames.map((f) => f.name), error: `OpenCode Go guard deferred visual audit (rolling ${rolling}%, weekly ${weekly}%)` };
-      }
-    }
-  } catch (err) {
-    return { ok: false, model, harness: 'opencode', promptVersion: VISUAL_JUDGE_PROMPT_VERSION, frames: frames.map((f) => f.name), error: `Visual judge guard unavailable: ${String(err.message || err)}` };
   }
   const prompt = visualJudgePrompt(frames);
   const started = Date.now();
