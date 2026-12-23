@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1a14">
+<title>Route 2000 — Normandie Road Racing</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" aria-label="Route 2000 game view"></canvas>
+
+  <div id="loader" class="overlay">
+    <div class="loader-card">
+      <div class="badge big">R2000</div>
+      <h1 class="logo">ROUTE <span>2000</span></h1>
+      <p class="tagline">NORMANDIE · 2.4 KM · POINT-TO-POINT</p>
+      <div class="loadbar"><i></i></div>
+      <p class="loadmsg" id="loadmsg">Building the route, the valley and the garage…</p>
+    </div>
+  </div>
+
+  <div id="menu" class="overlay hidden">
+    <div class="menu-top">
+      <div class="brand">
+        <div class="badge">R2000</div>
+        <div>
+          <h1 class="logo">ROUTE <span>2000</span></h1>
+          <p class="tagline">NORMANDIE ROAD RACING · 2.4 KM POINT-TO-POINT</p>
+        </div>
+      </div>
+      <div class="menu-top-right">
+        <div class="record" id="bestBadge"><small>COURSE RECORD</small><b id="menuBest">--:--.---</b></div>
+        <button class="pill-btn" id="menuSound" type="button">SOUND: ON</button>
+      </div>
+    </div>
+
+    <div class="menu-body">
+      <section class="showcase">
+        <div class="stage" id="thumbBig"><img id="thumbImg" alt=""></div>
+        <div class="show-head">
+          <div>
+            <h2 id="mName">—</h2>
+            <p class="meta" id="mMeta">—</p>
+          </div>
+          <div class="num-plate" id="mNum">21</div>
+        </div>
+        <p class="desc" id="mDesc">—</p>
+        <div class="stats">
+          <div class="stat"><label>Top speed <b id="statTopV">0</b></label><div class="bar"><i id="statTop"></i></div></div>
+          <div class="stat"><label>Acceleration <b id="statAccV">0</b></label><div class="bar"><i id="statAcc"></i></div></div>
+          <div class="stat"><label>Grip &amp; balance <b id="statGripV">0</b></label><div class="bar"><i id="statGrip"></i></div></div>
+        </div>
+        <div class="show-foot" id="mSpecs"></div>
+      </section>
+
+      <section class="garage">
+        <div class="sec-title"><h2>THE GARAGE</h2><span id="garageCount">8 CARS · 1958 — 1996</span></div>
+        <div class="car-grid" id="carGrid"></div>
+      </section>
+    </div>
+
+    <div class="menu-bottom">
+      <div class="diff-wrap">
+        <small>RACE CLASS</small>
+        <div class="pills" id="diffPills">
+          <button type="button" data-diff="rookie">ROOKIE</button>
+          <button type="button" data-diff="club">CLUB</button>
+          <button type="button" data-diff="pro">PRO</button>
+        </div>
+        <span class="diff-note" id="diffNote">A friendly run through the valley.</span>
+      </div>
+      <button class="start-btn" id="startBtn" type="button"><span>TAKE THE START</span><i>→</i></button>
+      <div class="help">
+        <b>KEYBOARD</b> W / ↑ throttle · S / ↓ brake &amp; reverse · A D / ← → steer · SPACE handbrake · C camera · R reset · M mute · ESC pause
+        <br><b>TOUCH</b> steer, throttle, brake and handbrake pads appear on screen during the race.
+      </div>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-tl panel">
+      <small>TIME</small>
+      <div class="big" id="hudTime">0:00.000</div>
+      <div class="sub">BEST <span id="hudBest">--:--.---</span></div>
+    </div>
+    <div class="hud-tc">
+      <div class="pos panel"><small>POSITION</small><b><span id="hudPos">4</span><i>/4</i></b></div>
+      <div class="section panel"><small>SECTION</small><b id="hudSection">Forêt des Hêtres</b></div>
+    </div>
+    <div class="hud-tr" id="hudBtns">
+      <button type="button" id="btnPause" aria-label="Pause">II</button>
+      <button type="button" id="btnCam" aria-label="Camera">CAM</button>
+      <button type="button" id="btnReset" aria-label="Reset to road">RST</button>
+      <button type="button" id="btnMute" aria-label="Mute">SND</button>
+    </div>
+    <div class="progress"><div class="pbar"><i id="progFill"></i><em id="progCar"></em></div><div class="plabels"><span>DÉPART</span><span id="progSection">FORÊT</span><span>ARRIVÉE</span></div></div>
+    <div class="speedo">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <circle cx="80" cy="80" r="70" class="s-bg"/>
+        <circle cx="80" cy="80" r="70" class="s-arc" id="rpmArc"/>
+        <circle cx="80" cy="80" r="58" class="s-inner"/>
+      </svg>
+      <div class="s-read"><div class="s-num" id="spdNum">0</div><div class="s-unit">KM/H</div></div>
+      <div class="s-gear"><small>GEAR</small><b id="gearNum">1</b></div>
+      <div class="s-rpm"><span id="rpmNum">900</span> RPM</div>
+    </div>
+    <div class="map-wrap panel"><canvas id="mini" width="300" height="300"></canvas></div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <div class="tpad tleft">
+      <button type="button" class="tbtn steer" data-act="left" aria-label="Steer left">◀</button>
+      <button type="button" class="tbtn steer" data-act="right" aria-label="Steer right">▶</button>
+    </div>
+    <div class="tpad tright">
+      <button type="button" class="tbtn hb" data-act="hand" aria-label="Handbrake">HB</button>
+      <button type="button" class="tbtn brake" data-act="brake" aria-label="Brake">BRAKE</button>
+      <button type="button" class="tbtn gas" data-act="gas" aria-label="Throttle">GAS</button>
+    </div>
+  </div>
+
+  <div id="count" class="hidden"><div id="countNum">3</div></div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="card">
+      <small>ROUTE 2000</small>
+      <h2>PAUSED</h2>
+      <div class="btn-row">
+        <button type="button" class="start-btn small" id="pResume"><span>RESUME</span></button>
+        <button type="button" class="ghost-btn" id="pRestart">RESTART</button>
+        <button type="button" class="ghost-btn" id="pGarage">GARAGE</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="ghost-btn" id="pCam">CAMERA: CHASE</button>
+        <button type="button" class="ghost-btn" id="pSound">SOUND: ON</button>
+      </div>
+      <p class="hint">W/↑ throttle · S/↓ brake &amp; reverse · A D/← → steer · SPACE handbrake · R reset · C camera · M mute</p>
+    </div>
+  </div>
+
+  <div id="results" class="hidden">
+    <div class="res-card">
+      <small>ROUTE 2000 · ARRIVÉE</small>
+      <h2 id="resTitle">FINISHED</h2>
+      <div class="res-pos"><b id="resPos">1st</b><span id="resPosOf">of 4</span></div>
+      <p class="res-line" id="resLine">—</p>
+      <div class="res-time"><small>YOUR TIME</small><b id="resTime">0:00.000</b><span id="resNew" class="newbest hidden">NEW RECORD</span></div>
+      <div class="res-best">BEST <span id="resBest">--:--.---</span> · <span id="resCar">—</span> · <span id="resDiff">CLUB</span></div>
+      <ol class="res-list" id="resList"></ol>
+      <div class="btn-row">
+        <button type="button" class="start-btn small" id="rAgain"><span>RACE AGAIN</span></button>
+        <button type="button" class="ghost-btn" id="rGarage">GARAGE</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+  <div id="fatal" class="overlay hidden">
+    <div class="card">
+      <h2>WebGL could not start</h2>
+      <p>Route 2000 needs WebGL to draw the Normandie countryside. Please enable hardware acceleration or try a recent browser (Chrome, Edge, Firefox or Safari).</p>
+    </div>
+  </div>
+  <noscript>
+    <div class="overlay"><div class="card"><h2>JavaScript is required</h2><p>Route 2000 is an offline WebGL racing game. Please enable JavaScript to play.</p></div></div>
+  </noscript>
+</div>
+<script>/*__JS__*/</script>
+</body>
+</html>

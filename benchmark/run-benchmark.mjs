@@ -562,12 +562,17 @@ async function main() {
         }
         const day = freeDayState(freeState);
         if (day.started[slug]) {
-          log(`[${index + 1}/${runs.length}] ${slug}: already attempted today (${utcDayKey()}); free-tier one-attempt-per-day guard skips`);
-          results.push({ slug, status: 'paused', reason: 'already attempted today under free-tier cadence' });
-          continue;
+          const resumedGame = findGameInRun(join(runsWork, slug));
+          if (!resumedGame) {
+            log(`[${index + 1}/${runs.length}] ${slug}: already attempted today (${utcDayKey()}); free-tier one-attempt-per-day guard skips`);
+            results.push({ slug, status: 'paused', reason: 'already attempted today under free-tier cadence' });
+            continue;
+          }
+          log(`[${index + 1}/${runs.length}] ${slug}: adopting the finished deliverable from today's interrupted attempt without a new attempt`);
+        } else {
+          day.started[slug] = new Date().toISOString();
+          writeFreeState(freeState);
         }
-        day.started[slug] = new Date().toISOString();
-        writeFreeState(freeState);
       }
 
       // Run the agent, unless a complete deliverable already sits in the work directory.

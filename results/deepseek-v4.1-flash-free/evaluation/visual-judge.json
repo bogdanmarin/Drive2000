@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "model": "opencode/muse-ember-1.1-free",
+  "harness": "opencode",
+  "promptVersion": "route2000-visual-judge-v2",
+  "frames": [
+    "menu.png",
+    "race-start.png",
+    "gameplay.png",
+    "motion.png",
+    "drive-later.png",
+    "car-a.png",
+    "car-b.png",
+    "steer-right.png",
+    "mobile.png"
+  ],
+  "latencyMs": 150178,
+  "error": "visual judge timed out",
+  "rawTail": "\n\n> build · muse-ember-1.1-free\n\n"
+}

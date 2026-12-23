@@ -1,0 +1,17 @@
+import { chromium } from '/opt/toolchains/browser/app/node_modules/playwright/index.mjs';
+import path from 'node:path';
+const args = process.argv.slice(2);
+const url = 'file://' + path.resolve('index.html') + (args[0] && args[0]!=='-' ? '?' + args[0] : '');
+const w = +(args[1]||1280), h = +(args[2]||720);
+const out = args[3] || 'shot.png';
+const browser = await chromium.launch({ executablePath: '/opt/toolchains/browser/browsers/chromium-1187/chrome-linux/chrome', args: ['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: w, height: h } });
+const logs = [];
+page.on('console', m => logs.push(m.type() + ': ' + m.text()));
+page.on('pageerror', e => logs.push('PAGEERROR: ' + e.message));
+await page.goto(url);
+await page.waitForFunction(() => window.__r2k && window.__r2k.state.mode === 'menu', null, { timeout: 90000 }).catch(e => logs.push('WAIT FAIL ' + e.message));
+await page.waitForTimeout(2500);
+await page.screenshot({ path: out });
+console.log(logs.join('\n'));
+await browser.close();

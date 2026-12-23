@@ -60,11 +60,11 @@
   },
   "counts": {
     "runs": 9,
-    "completed": 1,
-    "playable": 1,
-    "scored": 1,
+    "completed": 2,
+    "playable": 2,
+    "scored": 2,
     "proposed": 9,
-    "proposedComplete": 1,
+    "proposedComplete": 2,
     "models": 9
   },
   "profiles": [
@@ -109,9 +109,9 @@
       "runSlugs": [
         "deepseek-v4.1-flash-free"
       ],
-      "completedRuns": 0,
-      "bestScore": null,
-      "bestRunSlug": null
+      "completedRuns": 1,
+      "bestScore": 60,
+      "bestRunSlug": "deepseek-v4.1-flash-free"
     },
     {
       "key": "flint-1.1-free",
@@ -278,6 +278,61 @@
   ],
   "runs": [
     {
+      "slug": "deepseek-v4.1-flash-free",
+      "agent": "DeepSeek V4.1 Flash 1214 Free",
+      "run": "v2",
+      "profile": "deepseek-v4.1-flash-free",
+      "creator": "DeepSeek-AI",
+      "modelId": "opencode/deepseek-v4.1-flash-free",
+      "harness": "opencode",
+      "date": "2026-12-23",
+      "status": "completed",
+      "proposed": true,
+      "freeRoute": true,
+      "result": "Route 2000 — Normandie",
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
+      "game": "results/deepseek-v4.1-flash-free/index.html",
+      "source": "results/deepseek-v4.1-flash-free/",
+      "thumbnail": "results/deepseek-v4.1-flash-free/evaluation/gameplay.png",
+      "score": 60,
+      "budgetUsd": 5,
+      "costUsd": 0,
+      "scoreBand": "Solid",
+      "scoreBreakdown": {
+        "playability": 15,
+        "driving": 14,
+        "cars": 14.3,
+        "world": 12.6,
+        "natureAudio": 9.3,
+        "uiMobile": 8.5,
+        "engineering": 8.7,
+        "fun": 8.5
+      },
+      "evaluationMethod": "automated-playwright-v2",
+      "evaluatedAt": "2026-12-23T18:51:23.841Z",
+      "evaluation": "results/deepseek-v4.1-flash-free/evaluation/evaluation.json",
+      "visualAudit": {
+        "ok": false,
+        "model": "opencode/muse-ember-1.1-free",
+        "promptVersion": "route2000-visual-judge-v2",
+        "report": "results/deepseek-v4.1-flash-free/evaluation/visual-judge.json",
+        "verdict": null,
+        "error": "visual judge timed out"
+      },
+      "notes": [
+        "Result depends on non-inline files and is not a single standalone HTML file",
+        "1 external resource reference(s) found in the HTML."
+      ],
+      "caps": [
+        {
+          "cap": 60,
+          "reason": "Result depends on non-inline files and is not a single standalone HTML file"
+        }
+      ],
+      "knownGaps": [],
+      "rank": 1
+    },
+    {
       "slug": "big-pickle",
       "agent": "Big Pickle",
       "run": "v2",
@@ -401,37 +456,6 @@
           "reason": "Visual judge: vehicle detail is 2/10"
         }
       ],
-      "knownGaps": [],
-      "rank": 1
-    },
-    {
-      "slug": "deepseek-v4.1-flash-free",
-      "agent": "DeepSeek V4.1 Flash 1214 Free",
-      "run": "v2",
-      "profile": "deepseek-v4.1-flash-free",
-      "creator": "DeepSeek-AI",
-      "modelId": "opencode/deepseek-v4.1-flash-free",
-      "harness": "opencode",
-      "date": "2026-12-23",
-      "status": "pending",
-      "proposed": true,
-      "freeRoute": true,
-      "result": "Route 2000 — Normandie",
-      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
-      "game": null,
-      "source": null,
-      "thumbnail": null,
-      "score": null,
-      "budgetUsd": 5,
-      "costUsd": null,
-      "scoreBand": null,
-      "scoreBreakdown": null,
-      "evaluationMethod": null,
-      "evaluatedAt": null,
-      "evaluation": null,
-      "visualAudit": null,
-      "notes": [],
-      "caps": [],
       "knownGaps": [],
       "rank": 2
     },

@@ -1,0 +1,60 @@
+{
+  "slug": "deepseek-v4.1-flash-free",
+  "agent": "DeepSeek V4.1 Flash 1214 Free",
+  "run": "v2",
+  "profile": "deepseek-v4.1-flash-free",
+  "modelId": "opencode/deepseek-v4.1-flash-free",
+  "model": {
+    "name": "DeepSeek V4.1 Flash 1214 Free",
+    "creator": "DeepSeek-AI",
+    "parameters": "763B total (552B backbone + ~196B Engram + ~14B DSpark); 8B active prefill / 16B decode"
+  },
+  "provider": "DeepSeek-AI",
+  "harness": "opencode",
+  "date": "2026-12-23",
+  "prompt": "benchmark/prompt.md",
+  "promptVersion": "v2",
+  "status": "completed",
+  "result": "Route 2000 — Normandie",
+  "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
+  "game": "index.html",
+  "standaloneBytes": 1418336,
+  "screenshot": "evaluation/gameplay.png",
+  "source": {
+    "entry": "index.html",
+    "build": "see README.md",
+    "outputs": [
+      "index.html"
+    ]
+  },
+  "budget": {
+    "usd": 5,
+    "spentUsd": 0
+  },
+  "evaluation": {
+    "method": "automated-playwright-v2",
+    "score": 60,
+    "band": "Solid",
+    "evaluatedAt": "2026-12-23T18:51:23.841Z",
+    "report": "evaluation/evaluation.json",
+    "breakdown": {
+      "playability": 15,
+      "driving": 14,
+      "cars": 14.3,
+      "world": 12.6,
+      "natureAudio": 9.3,
+      "uiMobile": 8.5,
+      "engineering": 8.7,
+      "fun": 8.5
+    }
+  },
+  "runInfo": {
+    "harness": "opencode",
+    "date": "2026-12-23",
+    "capturedAt": "2026-12-23T18:51:23.875Z",
+    "adoptedWorkDir": true,
+    "costUsd": 0,
+    "budgetUsd": 5,
+    "freeRoute": true
+  }
+}
