@@ -1,7 +1,6 @@
 import * as THREE from 'three';
-import { Sky } from 'three/addons/objects/Sky.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { CARS, CAR_LIST } from './config.js';
+import { CARS, CAR_LIST, DIFFICULTIES } from './config.js';
 import { createTrack, buildTerrain, ROAD_HALF, SHOULDER, START_S } from './track.js';
 import { buildCar } from './car.js';
 import { buildScenery } from './scenery.js';
@@ -80,33 +79,72 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.62;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xb9c8d3, 170, 980);
+scene.fog = new THREE.Fog(0xc7dbe9, 240, 1350);
 
 const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.25, 4200);
 camera.position.set(0, 5, 12);
 
-// sky + sun
+// sky dome + sun direction
 const sunDir = new THREE.Vector3().setFromSphericalCoords(
-  1, THREE.MathUtils.degToRad(90 - 33), THREE.MathUtils.degToRad(298)
+  1, THREE.MathUtils.degToRad(90 - 40), THREE.MathUtils.degToRad(298)
 );
-if (LOW_FX) {
-  scene.background = new THREE.Color(0xa9c5e0);
-} else {
-  const sky = new Sky();
-  sky.scale.setScalar(12000);
-  scene.add(sky);
-  const skyU = sky.material.uniforms;
-  skyU['turbidity'].value = 4.2;
-  skyU['rayleigh'].value = 1.5;
-  skyU['mieCoefficient'].value = 0.004;
-  skyU['mieDirectionalG'].value = 0.82;
-  skyU['sunPosition'].value.copy(sunDir);
-}
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  fog: false,
+  toneMapped: false,
+  uniforms: {
+    topColor: { value: new THREE.Color(0x2c6abb) },
+    midColor: { value: new THREE.Color(0x78b0e6) },
+    horizonColor: { value: new THREE.Color(0xd9e8f4) },
+    groundColor: { value: new THREE.Color(0xb9cdd8) },
+    sunDir: { value: sunDir.clone() },
+    sunColor: { value: new THREE.Color(0xfff2d0) },
+  },
+  vertexShader: `
+    varying vec3 vDir;
+    void main() {
+      vDir = normalize(position);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vDir;
+    uniform vec3 topColor;
+    uniform vec3 midColor;
+    uniform vec3 horizonColor;
+    uniform vec3 groundColor;
+    uniform vec3 sunDir;
+    uniform vec3 sunColor;
+    void main() {
+      vec3 d = normalize(vDir);
+      float y = d.y;
+      vec3 col;
+      if (y >= 0.0) {
+        float t = pow(clamp(y, 0.0, 1.0), 0.55);
+        col = mix(horizonColor, midColor, smoothstep(0.0, 0.26, t));
+        col = mix(col, topColor, smoothstep(0.22, 0.92, t));
+      } else {
+        col = mix(horizonColor, groundColor, smoothstep(0.0, -0.18, y));
+      }
+      float sd = max(dot(d, normalize(sunDir)), 0.0);
+      col += sunColor * pow(sd, 48.0) * 0.22;
+      col += sunColor * pow(sd, 900.0) * 2.2;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), skyMat);
+sky.scale.setScalar(3200);
+sky.frustumCulled = false;
+if (!LOW_FX) scene.add(sky);
+renderer.setClearColor(0xc7dbe9, 1);
+if (LOW_FX) scene.background = new THREE.Color(0x9ec3e4);
 
-const hemi = new THREE.HemisphereLight(0xcfe2ff, 0x53633c, 0.42);
+const hemi = new THREE.HemisphereLight(0xd2e4ff, 0x5a6b42, 0.42);
 scene.add(hemi);
 
-const sun = new THREE.DirectionalLight(0xfff0d6, 2.6);
+const sun = new THREE.DirectionalLight(0xfff0d6, 2.8);
 sun.castShadow = !LOW_FX;
 sun.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
 sun.shadow.camera.left = -75;
@@ -132,9 +170,9 @@ try {
 // WORLD
 // ============================================================
 const track = createTrack();
-track.setFlatExtra(LOW_FX ? 34 : 22);
+track.setFlatExtra(LOW_FX ? 34 : 15);
 scene.add(track.roadMesh, track.shoulderMesh);
-scene.add(buildTerrain(track, LOW_FX ? 90 : 130));
+scene.add(buildTerrain(track, LOW_FX ? 90 : 140));
 buildScenery(scene, track);
 
 // ============================================================
@@ -164,12 +202,11 @@ const AI_GRID = [
 let ais = [];
 
 const aiLimitCache = new Map();
-function buildAiLimit(cfg, maxV, skill) {
-  const key = cfg.key + ':' + maxV.toFixed(2) + ':' + skill.toFixed(2);
+function buildAiLimit(cfg, maxV, skill, aLat) {
+  const key = cfg.key + ':' + maxV.toFixed(2) + ':' + skill.toFixed(2) + ':' + aLat.toFixed(1);
   if (aiLimitCache.has(key)) return aiLimitCache.get(key);
   const N = track.N;
   const lim = new Float32Array(N + 1);
-  const aLat = 7.2;
   for (let i = 0; i <= N; i++) {
     const k = Math.max(0.0007, track.samples[i].curv);
     lim[i] = Math.min(maxV, Math.sqrt(aLat / k));
@@ -210,12 +247,12 @@ function setupCars() {
     const cfg = { ...base, ...def, key: 'ai' + i };
     const car = buildCar(cfg);
     scene.add(car);
-    const maxV = Math.min(cfg.maxSpeed, playerCfg.maxSpeed * AI_GRID[i].factor + 1.5);
-    const skill = 0.82 + (AI_GRID[i].factor - 0.80) * 1.6;
+    const maxV = Math.min(cfg.maxSpeed, playerCfg.maxSpeed * difficulty.top + 1.5);
+    const skill = difficulty.skill * (0.96 + i * 0.03);
     ais.push({
       cfg, car, s: AI_GRID[i].s, v: 0, offset: AI_GRID[i].lat, baseOffset: AI_GRID[i].lat,
-      phase: i * 2.1, maxV, lim: buildAiLimit(cfg, maxV, skill),
-      finished: false, finishTime: 0, yaw: 0, wheelSpin: 0,
+      phase: i * 2.1, maxV, lim: buildAiLimit(cfg, maxV, skill, difficulty.aLat),
+      finished: false, finishTime: 0, yaw: 0, wheelSpin: 0, avoid: 0,
     });
   });
 }
@@ -279,6 +316,7 @@ function updateParticles(dt) {
 let state = 'menu'; // menu | countdown | racing | finished
 let paused = false;
 let raceTime = 0;
+let raceClock = 0;
 let countdownT = 0;
 let countdownShown = null;
 let messageTimer = 0;
@@ -291,6 +329,9 @@ let camPos = new THREE.Vector3();
 let camLook = new THREE.Vector3();
 let camFov = 58;
 let bestTime = parseFloat(storageGet('route2000.best.normandie') || '0') || 0;
+let difficulty = DIFFICULTIES[storageGet('route2000.difficulty') || 'club'] || DIFFICULTIES.club;
+let collisionCooldown = 0;
+let lastGear = '1';
 
 const ZERO_INPUT = { steer: 0, gas: false, brake: false, handbrake: false };
 
@@ -349,9 +390,9 @@ function buildMenu() {
         </div>
       </div>
       <div class="car-stats">
-        <div class="car-stat"><span>Top</span><div class="bar"><i style="width:${pct(cfg.maxSpeed, 56)}%"></i></div><b>${top}</b></div>
-        <div class="car-stat"><span>Accel</span><div class="bar"><i style="width:${pct(cfg.accel, 11.4)}%"></i></div><b>${cfg.power}</b></div>
-        <div class="car-stat"><span>Grip</span><div class="bar"><i style="width:${pct(cfg.grip, 10.2)}%"></i></div><b>${Math.round(cfg.grip * 10)}</b></div>
+        <div class="car-stat"><span>Top</span><div class="bar"><i style="width:${pct(cfg.maxSpeed, 57)}%"></i></div><b>${top}</b></div>
+        <div class="car-stat"><span>Accel</span><div class="bar"><i style="width:${pct(cfg.accel, 12.2)}%"></i></div><b>${cfg.power}</b></div>
+        <div class="car-stat"><span>Grip</span><div class="bar"><i style="width:${pct(cfg.grip, 11.6)}%"></i></div><b>${Math.round(cfg.grip * 10)}</b></div>
       </div>
       <div class="car-desc">${cfg.desc}</div>
     `;
@@ -366,6 +407,20 @@ function buildMenu() {
     el.carCards.appendChild(card);
   });
   el.bestMenu.textContent = bestTime ? 'Best: ' + fmtTime(bestTime) : 'No time set yet';
+  document.querySelectorAll('.diff-pill').forEach(b => {
+    b.classList.toggle('selected', b.dataset.diff === difficulty.key);
+  });
+}
+
+function setDifficulty(key) {
+  if (!DIFFICULTIES[key]) return;
+  difficulty = DIFFICULTIES[key];
+  storageSet('route2000.difficulty', key);
+  setupCars();
+  if (state !== 'racing' && state !== 'countdown') resetRace();
+  document.querySelectorAll('.diff-pill').forEach(b => {
+    b.classList.toggle('selected', b.dataset.diff === key);
+  });
 }
 
 function showMessage(text, dur = 1.6) {
@@ -385,6 +440,7 @@ function placeCarAt(mesh, s, lateral, yaw) {
 
 function resetRace() {
   raceTime = 0;
+  raceClock = 0;
   countdownT = 3.2;
   countdownShown = null;
   finishShown = false;
@@ -393,6 +449,8 @@ function resetRace() {
   currentSection = '';
   paused = false;
   shake = 0;
+  collisionCooldown = 0;
+  lastGear = '1';
   el.countdown.classList.remove('show');
 
   const startS = START_S - 26;
@@ -476,7 +534,7 @@ function resetToRoad() {
 
 function finishRace() {
   player.finished = true;
-  player.finishTime = raceTime;
+  player.finishTime = raceClock;
   state = 'finished';
   const ahead = ais.filter(a => a.finished && a.finishTime <= player.finishTime).length;
   player.rank = 1 + ahead;
@@ -509,9 +567,9 @@ function updatePlayer(dt) {
   const speed01 = clamp(player.vLong / cfg.maxSpeed, 0, 1.05);
 
   // steering with speed sensitivity
-  const maxSteerNow = cfg.maxSteer * (0.42 + 0.58 / (1 + speedAbs * 0.035));
+  const maxSteerNow = cfg.maxSteer * (0.50 + 0.50 / (1 + speedAbs * 0.032));
   const steerTarget = inp.steer * maxSteerNow;
-  const steerRate = inp.steer !== 0 ? 3.6 : 5.2;
+  const steerRate = inp.steer !== 0 ? 4.8 : 6.8;
   player.steer += clamp(steerTarget - player.steer, -steerRate * dt, steerRate * dt);
 
   // throttle / brake
@@ -536,7 +594,7 @@ function updatePlayer(dt) {
   }
   if (inp.handbrake) {
     const s = Math.sign(player.vLong);
-    player.vLong -= s * Math.min(Math.abs(player.vLong), 7.5 * dt);
+    player.vLong -= s * Math.min(Math.abs(player.vLong), 5.5 * dt);
   }
   player.vLong = clamp(player.vLong, -cfg.reverse * 1.6, cfg.maxSpeed * 1.01);
 
@@ -544,22 +602,26 @@ function updatePlayer(dt) {
   let yawRate = 0;
   if (speedAbs > 0.25) {
     const desired = (player.vLong / cfg.wheelbase) * Math.tan(player.steer);
-    const gripAccel = cfg.grip * (inp.handbrake ? 0.55 : 1) * (player.offRoad ? 0.6 : 1);
+    const gripAccel = cfg.grip * (inp.handbrake ? 0.62 : 1) * (player.offRoad ? 0.7 : 1);
     const maxYaw = gripAccel / Math.max(4, speedAbs);
     yawRate = clamp(desired, -maxYaw, maxYaw);
-    if (inp.handbrake) yawRate += player.steer * 1.25 * Math.sign(player.vLong) * clamp(speedAbs / 14, 0, 1);
+    if (inp.handbrake) yawRate += player.steer * 1.0 * Math.sign(player.vLong) * clamp(speedAbs / 14, 0, 1);
   }
   const dpsi = yawRate * dt;
   player.yaw += dpsi;
 
   // lateral slip
   player.vLat += player.vLong * dpsi;
-  const latGrip = (inp.handbrake ? 2.4 : cfg.grip) * (player.offRoad ? 0.55 : 1);
-  const latRate = inp.handbrake ? 1.5 : 7.0;
+  const latGrip = (inp.handbrake ? 2.9 : cfg.grip) * (player.offRoad ? 0.62 : 1);
+  const latRate = inp.handbrake ? 2.2 : 9.0;
   let dLat = -player.vLat * Math.min(1, latRate * dt);
   const maxLat = latGrip * dt;
   dLat = clamp(dLat, -maxLat, maxLat);
-  player.vLat = clamp(player.vLat + dLat, -25, 25);
+  player.vLat = clamp(player.vLat + dLat, -24, 24);
+  // gentle straight-line stability assist
+  if (Math.abs(player.steer) < 0.05 && Math.abs(player.vLat) > 0.15) {
+    player.vLat *= Math.exp(-1.6 * dt);
+  }
 
   // move in world
   const fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw);
@@ -582,16 +644,17 @@ function updatePlayer(dt) {
     if (dir > 0 && player.vLat < 0) player.vLat = 0;
     if (dir < 0 && player.vLat > 0) player.vLat = 0;
     if (!player.wallContact && intoWall > 4) {
-      player.vLong *= 0.84;
-      shake = Math.max(shake, Math.min(0.7, intoWall * 0.035));
+      player.vLong *= 0.9;
+      shake = Math.max(shake, Math.min(0.55, intoWall * 0.03));
+      if (audio.thump) audio.thump(Math.min(1, intoWall / 16));
     }
     player.wallContact = true;
-    player.vLong *= Math.exp(-1.1 * dt);
+    player.vLong *= Math.exp(-0.7 * dt);
   } else {
     player.wallContact = false;
   }
   player.offRoad = info.dist > ROAD_HALF + 0.45;
-  if (player.offRoad && info.dist <= limit) player.vLong *= Math.exp(-0.2 * dt);
+  if (player.offRoad && info.dist <= limit) player.vLong *= Math.exp(-0.14 * dt);
 
   // ground height + slope pitch
   const onRoad = info.dist <= ROAD_HALF + 0.35;
@@ -638,20 +701,46 @@ function updatePlayer(dt) {
 
 function updateAI(dt) {
   const racing = state === 'racing' || state === 'finished';
-  for (const ai of ais) {
+  for (let i = 0; i < ais.length; i++) {
+    const ai = ais[i];
     if (!racing) continue;
     const idx = clamp(Math.round(ai.s / track.total * track.N), 0, track.N);
     let target = ai.lim[idx];
-    if (ai.finished) target = 0;
-    if (ai.s > track.finishS) target = 0;
-    if (ai.v < target) ai.v = Math.min(target, ai.v + 6.5 * dt);
-    else ai.v = Math.max(target, ai.v - 11 * dt);
+    if (ai.finished || ai.s > track.finishS) target = 0;
+    // gentle rubber band keeps the pack together
+    if (state === 'racing' && !ai.finished) {
+      const gap = ai.s - player.s;
+      if (gap > 55) target *= 0.94;
+      else if (gap < -55) target *= 1.05;
+    }
+    // avoid the car directly ahead
+    let shift = 0;
+    for (let j = 0; j < ais.length; j++) {
+      if (i === j) continue;
+      const other = ais[j];
+      const ahead = other.s - ai.s;
+      if (ahead > 0.5 && ahead < 9.5) {
+        const dOff = other.offset - ai.offset;
+        if (Math.abs(dOff) < 2.4) {
+          const k = 1 - ahead / 9.5;
+          target *= 1 - 0.45 * k;
+          shift -= (dOff >= 0 ? 1 : -1) * (2.4 - Math.abs(dOff)) * (0.5 + k * 0.6);
+        }
+      }
+    }
+    ai.avoid = damp(ai.avoid, clamp(shift, -2.6, 2.6), 2.5, dt);
+    const accel = 7.2 + difficulty.aLat * 0.35;
+    const decel = 11 + difficulty.aLat;
+    if (ai.v < target) ai.v = Math.min(target, ai.v + accel * dt);
+    else ai.v = Math.max(target, ai.v - decel * dt);
+    ai.v = Math.max(0, ai.v);
     ai.s = Math.min(track.total - 3, ai.s + ai.v * dt);
     if (!ai.finished && ai.s >= track.finishS) {
       ai.finished = true;
-      ai.finishTime = raceTime;
+      ai.finishTime = raceClock;
     }
-    ai.offset = damp(ai.offset, ai.baseOffset + Math.sin(ai.s * 0.013 + ai.phase) * 1.1, 1.2, dt);
+    const offTarget = clamp(ai.baseOffset + Math.sin(ai.s * 0.013 + ai.phase) * 1.0 + ai.avoid, -ROAD_HALF + 2.0, ROAD_HALF - 2.0);
+    ai.offset = damp(ai.offset, offTarget, 1.6, dt);
     const p = track.sampleAtS(ai.s);
     const yaw = Math.atan2(-p.tx, -p.tz);
     const pitch = Math.asin(clamp(p.ty, -0.3, 0.3));
@@ -672,6 +761,77 @@ function updateAI(dt) {
     // slight body roll from cornering
     const curv = track.samples[idx].curv;
     ud.body.rotation.z = damp(ud.body.rotation.z, clamp(curv * ai.v * ai.v * 0.0016, -0.06, 0.06), 4, dt);
+  }
+}
+
+function carCircles(x, z, yaw, cfg) {
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+  const off = cfg.length * 0.23;
+  const r = cfg.width * 0.5 + 0.05;
+  return [
+    { x: x + fx * off, z: z + fz * off, r },
+    { x: x - fx * off, z: z - fz * off, r },
+  ];
+}
+
+function collidePlayerAI() {
+  if (state !== 'racing') return;
+  const pC = carCircles(player.x, player.z, player.yaw, playerCfg);
+  for (const ai of ais) {
+    if (Math.abs(ai.s - player.s) > 14) continue;
+    const aC = carCircles(ai.car.position.x, ai.car.position.z, ai.yaw, ai.cfg);
+    let best = null;
+    for (let i = 0; i < 2; i++) {
+      for (let j = 0; j < 2; j++) {
+        const dx = pC[i].x - aC[j].x, dz = pC[i].z - aC[j].z;
+        const d2 = dx * dx + dz * dz;
+        const rr = pC[i].r + aC[j].r;
+        if (d2 < rr * rr) {
+          const d = Math.sqrt(d2) || 0.001;
+          const overlap = rr - d;
+          if (!best || overlap > best.overlap) {
+            best = {
+              overlap, nx: dx / d, nz: dz / d,
+              cx: (pC[i].x + aC[j].x) / 2, cz: (pC[i].z + aC[j].z) / 2,
+            };
+          }
+        }
+      }
+    }
+    if (!best) continue;
+    const sep = best.overlap * 0.7;
+    player.x += best.nx * sep;
+    player.z += best.nz * sep;
+    const afx = -Math.sin(ai.yaw), afz = -Math.cos(ai.yaw);
+    const alx = -Math.cos(ai.yaw), alz = Math.sin(ai.yaw);
+    // push the AI car in its track coordinates
+    ai.s = clamp(ai.s - (best.nx * afx + best.nz * afz) * best.overlap * 0.45, 0, track.total - 3);
+    ai.offset = clamp(ai.offset - (best.nx * alx + best.nz * alz) * best.overlap * 0.6, -ROAD_HALF + 1.8, ROAD_HALF - 1.8);
+    // impulse exchange
+    const pfx = -Math.sin(player.yaw), pfz = -Math.cos(player.yaw);
+    const prx = Math.cos(player.yaw), prz = -Math.sin(player.yaw);
+    let pvx = pfx * player.vLong + prx * player.vLat;
+    let pvz = pfz * player.vLong + prz * player.vLat;
+    const avx = afx * ai.v, avz = afz * ai.v;
+    const rel = (pvx - avx) * best.nx + (pvz - avz) * best.nz;
+    if (rel < 0) {
+      const j = -(1 + 0.16) * rel * 0.55;
+      pvx += best.nx * j; pvz += best.nz * j;
+      player.vLong = pvx * pfx + pvz * pfz;
+      player.vLat = (pvx * prx + pvz * prz) * 0.82;
+      ai.v = Math.max(0, ai.v - j * (best.nx * afx + best.nz * afz) * 0.85);
+      const impact = Math.min(1, -rel / 15);
+      if (collisionCooldown <= 0 && impact > 0.05) {
+        collisionCooldown = 0.22;
+        shake = Math.max(shake, 0.2 + impact * 0.5);
+        if (audio.thump) audio.thump(impact);
+        for (let k = 0; k < 3; k++) {
+          emitParticle(best.cx, 0.5, best.cz, 0xdedbd2, 0.5 + impact * 0.5, 0.45);
+        }
+      }
+    } else {
+      player.vLat *= 0.985;
+    }
   }
 }
 
@@ -702,8 +862,13 @@ function computeCamera(dt, snap) {
     const close = camMode === 1;
     const dist = (close ? 4.9 : 7.3) + speedK * (close ? 0.7 : 1.4);
     const height = (close ? 2.0 : 2.9) + speedK * 0.2;
+    const lookSide = player.steer * 4.0;
     targetPos = new THREE.Vector3(player.x - fx * dist, player.y + height, player.z - fz * dist);
-    targetLook = new THREE.Vector3(player.x + fx * (close ? 6.5 : 5.6), player.y + (close ? 0.85 : 0.95), player.z + fz * (close ? 6.5 : 5.6));
+    targetLook = new THREE.Vector3(
+      player.x + fx * (close ? 6.5 : 5.6) - Math.cos(player.yaw) * lookSide,
+      player.y + (close ? 0.85 : 0.95),
+      player.z + fz * (close ? 6.5 : 5.6) + Math.sin(player.yaw) * lookSide
+    );
     fov = 56 + speedK * 10;
     if (snap) {
       camPos.copy(targetPos); camLook.copy(targetLook);
@@ -862,6 +1027,7 @@ function simulate(dt, ts) {
     if (countdownT <= 0) {
       state = 'racing';
       raceTime = 0;
+      raceClock = 0;
       const touchDevice = window.matchMedia('(pointer: coarse)').matches;
       showMessage(touchDevice ? 'Hold A to accelerate' : 'Hold W / \u2191 to accelerate', 2.6);
       el.countdown.textContent = 'GO!';
@@ -872,10 +1038,13 @@ function simulate(dt, ts) {
     }
   }
 
+  if (collisionCooldown > 0) collisionCooldown -= dt;
   if (state === 'racing' || state === 'finished') {
-    if (state === 'racing') raceTime += dt;
+    if (state === 'racing') { raceTime += dt; raceClock += dt; }
+    else raceClock += dt;
     updatePlayer(dt);
     updateAI(dt);
+    collidePlayerAI();
     updateParticles(dt);
 
     // gear + rpm
@@ -894,6 +1063,10 @@ function simulate(dt, ts) {
       if (speed01 < 0.012) player.rpm01 = 0.16 + (inp.gas ? 0.5 : 0);
       player.gear = String(g + 1);
     }
+    if (state === 'racing' && player.gear !== lastGear) {
+      lastGear = player.gear;
+      if (audio.shift) audio.shift();
+    }
     if (state === 'racing') {
       updateRanking();
       if (!player.finished && player.s >= track.finishS) finishRace();
@@ -909,11 +1082,16 @@ function simulate(dt, ts) {
     const skid = state === 'racing'
       ? clamp((player.slip - 0.15) * 1.4 + (inp.handbrake && Math.abs(player.vLong) > 4 ? 0.6 : 0), 0, 1)
       : 0;
-    audio.update(player.rpm01, state === 'racing' && inp.gas ? 1 : 0, sp01, skid, state === 'racing');
+    audio.update(dt, {
+      rpm01: player.rpm01,
+      throttle: state === 'racing' && inp.gas ? 1 : 0,
+      speed01: sp01, skid, active: state === 'racing',
+      offRoad: player.offRoad && state === 'racing',
+    });
   } else if (state === 'countdown') {
     computeCamera(dt, false);
     updateSun();
-    audio.update(player.rpm01, input.get().gas ? 1 : 0, 0, 0, true);
+    audio.update(dt, { rpm01: player.rpm01, throttle: input.get().gas ? 1 : 0, speed01: 0, skid: 0, active: true, offRoad: false });
   } else {
     // menu idle: slow orbit around the car (front 3/4 start)
     const t = menuAngle + ts * 0.00012;
@@ -931,7 +1109,7 @@ function simulate(dt, ts) {
     sun.position.set(player.x + sunDir.x * 190, player.y + sunDir.y * 190 + 20, player.z + sunDir.z * 190);
     sun.target.position.set(player.x, player.y, player.z);
     sun.target.updateMatrixWorld();
-    audio.update(0.15, 0, 0, 0, false);
+    audio.update(dt, { rpm01: 0.15, throttle: 0, speed01: 0, skid: 0, active: false, offRoad: false });
   }
   shake = Math.max(0, shake - dt * 2.2);
 }
@@ -947,6 +1125,7 @@ function frame(ts) {
     const dt = rawDt / steps;
     for (let i = 0; i < steps; i++) simulate(dt, ts);
   }
+  if (!LOW_FX) sky.position.copy(camera.position);
   updateHud();
   drawMinimap();
   renderer.render(scene, camera);
@@ -961,6 +1140,9 @@ function frame(ts) {
 // EVENTS / INIT
 // ============================================================
 el.startBtn.addEventListener('click', startRace);
+document.querySelectorAll('.diff-pill').forEach(b => {
+  b.addEventListener('click', () => setDifficulty(b.dataset.diff));
+});
 el.againBtn.addEventListener('click', () => { el.result.classList.remove('show'); startRace(); });
 el.garageBtn.addEventListener('click', () => {
   el.result.classList.remove('show');
@@ -997,7 +1179,7 @@ requestAnimationFrame(frame);
 window.__route = {
   player, track, get playerCar() { return playerCar; }, get camera() { return camera; },
   get state() { return state; }, get raceTime() { return raceTime; },
-  get ais() { return ais; }, startRace, resetRace, LOW_FX, input, get camMode() { return camMode; },
+  get ais() { return ais; }, startRace, resetRace, LOW_FX, input, audio, get camMode() { return camMode; },
   setMenuAngle(a) { menuAngle = a; },
   skipCountdown() { if (state === 'countdown') countdownT = 0.001; },
   step(n = 1, draw = true) {

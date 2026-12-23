@@ -293,3 +293,19 @@ kbd {
   display: none; pointer-events: none; word-break: break-word;
 }
 .error-toast.show { display: block; }
+
+.diff-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.diff-label { font-size: 10px; letter-spacing: 2px; color: #d7cba8; text-transform: uppercase; font-family: "Trebuchet MS", "Verdana", sans-serif; }
+.diff-pills { display: flex; gap: 6px; }
+.diff-pill {
+  padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  font-family: "Trebuchet MS", "Verdana", sans-serif; font-weight: 700;
+  color: #d8d1bf; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 3px; cursor: pointer;
+}
+.diff-pill:hover { border-color: rgba(231,196,106,0.55); }
+.diff-pill.selected { color: #1a1608; background: linear-gradient(to bottom, #f3d97a, #d6ad43); border-color: transparent; }
+@media (max-height: 580px) {
+  .diff-row { margin-top: 8px; }
+  .diff-pill { padding: 4px 10px; font-size: 10px; }
+}

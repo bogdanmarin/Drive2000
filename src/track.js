@@ -157,7 +157,7 @@ export function createTrack() {
     return ((h >>> 0) % 10000) / 10000;
   }
 
-  let flatExtra = 22;
+  let flatExtra = 15;
 
   function terrainAt(x, z, info) {
     const p = info.p;
@@ -171,10 +171,13 @@ export function createTrack() {
     } else {
       const dd = d - flatD;
       const canyon = smoothstep(0.70, 0.76, t) * (1 - smoothstep(0.985, 1.0, t) * 0.5);
-      const hill = 0.3 + dd * 0.055 + 3.0 * Math.sin(x * 0.011 + 1.3) * Math.cos(z * 0.009) + 1.3 * Math.sin(x * 0.024 + z * 0.017);
-      const canyonWall = Math.min(28, dd * 0.24 + 0.5 * Math.sin(x * 0.05) * Math.sin(z * 0.04));
-      y = roadY + (1 - canyon) * Math.min(32, Math.max(0, hill)) + canyon * canyonWall;
-      y = roadY + (y - roadY) * smoothstep(0, 16, dd);
+      const hill = 0.25 + dd * 0.09
+        + 5.4 * Math.sin(x * 0.0085 + 1.3) * Math.cos(z * 0.0072)
+        + 2.1 * Math.sin(x * 0.021 + z * 0.014)
+        + 0.6 * Math.sin(x * 0.04 - z * 0.03);
+      const canyonWall = Math.min(34, dd * 0.27 + 1.0 * Math.sin(x * 0.045) * Math.sin(z * 0.035) + 0.45 * Math.sin(x * 0.11 + z * 0.07));
+      y = roadY + (1 - canyon) * Math.min(42, Math.max(0, hill)) + canyon * canyonWall;
+      y = roadY + (y - roadY) * smoothstep(0, 24, dd);
     }
     return y;
   }
@@ -191,59 +194,74 @@ export function createTrack() {
   function terrainColor(x, z, info, y, roadY) {
     const t = info.t, d = info.dist;
     const n = (Math.sin(x * 0.13 + z * 0.07) + Math.sin(x * 0.031 - z * 0.043) * 1.5) * 0.5;
+    const nFine = (Math.sin(x * 0.31 + z * 0.23) + Math.sin(x * 0.17 - z * 0.29)) * 0.5;
     let r, g, b;
     const forest = 1 - smoothstep(0.17, 0.23, t);
     const farmland = smoothstep(0.17, 0.23, t) * (1 - smoothstep(0.56, 0.62, t));
     const village = smoothstep(0.56, 0.62, t) * (1 - smoothstep(0.68, 0.73, t));
     const canyon = smoothstep(0.68, 0.73, t);
 
-    // base grass
-    let cr = 0.36, cg = 0.50, cb = 0.24;
-    // forest floor (autumn)
+    // base meadow grass
+    let cr = 0.20, cg = 0.38, cb = 0.12;
+    // forest floor: dark moss with autumn leaf litter
     if (forest > 0) {
-      const a = 0.5 + 0.5 * Math.sin(x * 0.09) * Math.cos(z * 0.07);
-      cr = cr * (1 - forest) + (0.30 + 0.10 * a) * forest;
-      cg = cg * (1 - forest) + (0.34 + 0.08 * a) * forest;
-      cb = cb * (1 - forest) + 0.17 * forest;
+      const a = 0.5 + 0.5 * Math.sin(x * 0.09 + z * 0.04) * Math.cos(z * 0.07);
+      const litter = smoothstep(0.45, 0.8, a);
+      const fr = 0.16 + 0.14 * litter + 0.03 * nFine;
+      const fg = 0.24 - 0.06 * litter + 0.03 * nFine;
+      const fb = 0.09 + 0.02 * litter;
+      cr = cr * (1 - forest) + fr * forest;
+      cg = cg * (1 - forest) + fg * forest;
+      cb = cb * (1 - forest) + fb * forest;
     }
+    // patchwork farmland fields
     if (farmland > 0) {
-      // patchwork fields
-      const cs = 58;
-      const ix = Math.floor((x + 400) / cs + Math.sin(z * 0.004) * 0.7);
-      const iz = Math.floor((z - 200) / cs + Math.cos(x * 0.004) * 0.7);
+      const cs = 62;
+      const ix = Math.floor((x + 420) / cs + Math.sin(z * 0.004) * 0.75);
+      const iz = Math.floor((z - 180) / cs + Math.cos(x * 0.004) * 0.75);
       const h = hash2(ix, iz);
+      const h2 = hash2(ix + 17, iz - 9);
       let fr, fg, fb;
-      if (h < 0.30) { fr = 0.72; fg = 0.63; fb = 0.31; }       // wheat gold
-      else if (h < 0.55) { fr = 0.52; fg = 0.62; fb = 0.28; }  // light green
-      else if (h < 0.78) { fr = 0.40; fg = 0.52; fb = 0.24; }  // meadow
-      else { fr = 0.55; fg = 0.43; fb = 0.29; }                // ploughed earth
-      const k = farmland * 0.88;
-      cr = cr * (1 - k) + fr * k;
-      cg = cg * (1 - k) + fg * k;
+      if (h < 0.26) { fr = 0.70; fg = 0.58; fb = 0.25; }       // wheat / stubble
+      else if (h < 0.46) { fr = 0.42; fg = 0.55; fb = 0.20; }  // young crop
+      else if (h < 0.66) { fr = 0.28; fg = 0.44; fb = 0.16; }  // pasture
+      else if (h < 0.84) { fr = 0.44; fg = 0.31; fb = 0.18; }  // ploughed earth
+      else { fr = 0.62; fg = 0.58; fb = 0.22; }                // golden meadow
+      // subtle inside-field variation
+      const row = 1 + 0.06 * Math.sin((x + z * 0.5) * 0.35 + h2 * 6.28);
+      const k = farmland * 0.9;
+      cr = cr * (1 - k) + fr * row * k;
+      cg = cg * (1 - k) + fg * row * k;
       cb = cb * (1 - k) + fb * k;
     }
+    // village lawns
     if (village > 0) {
       const k = village * 0.9;
-      cr = cr * (1 - k) + 0.42 * k;
-      cg = cg * (1 - k) + 0.55 * k;
-      cb = cb * (1 - k) + 0.27 * k;
+      cr = cr * (1 - k) + 0.24 * k;
+      cg = cg * (1 - k) + 0.42 * k;
+      cb = cb * (1 - k) + 0.15 * k;
     }
+    // canyon rock and scrub
     if (canyon > 0) {
       const a = 0.5 + 0.5 * Math.sin(x * 0.06 + z * 0.04);
-      const k = canyon * 0.92;
-      cr = cr * (1 - k) + (0.55 + 0.07 * a) * k;
-      cg = cg * (1 - k) + (0.47 + 0.05 * a) * k;
-      cb = cb * (1 - k) + (0.32 + 0.04 * a) * k;
+      const scrub = smoothstep(0.55, 0.8, 0.5 + 0.5 * Math.sin(x * 0.022 - z * 0.018));
+      const rr = (0.50 + 0.08 * a) * (1 - scrub * 0.45) + 0.30 * scrub * 0.45;
+      const rg = (0.42 + 0.06 * a) * (1 - scrub * 0.45) + 0.34 * scrub * 0.45;
+      const rb = (0.29 + 0.05 * a) * (1 - scrub * 0.45) + 0.17 * scrub * 0.45;
+      const k = canyon * 0.94;
+      cr = cr * (1 - k) + rr * k;
+      cg = cg * (1 - k) + rg * k;
+      cb = cb * (1 - k) + rb * k;
     }
-    // dirt shoulder + embankment
-    const shoulderK = 1 - smoothstep(ROAD_HALF - 0.5, ROAD_HALF + SHOULDER + 3.0, d);
+    // dirt verge and shoulder
+    const shoulderK = 1 - smoothstep(ROAD_HALF - 0.5, ROAD_HALF + SHOULDER + 2.8, d);
     if (shoulderK > 0) {
-      cr = cr * (1 - shoulderK) + 0.48 * shoulderK;
-      cg = cg * (1 - shoulderK) + 0.41 * shoulderK;
-      cb = cb * (1 - shoulderK) + 0.29 * shoulderK;
+      cr = cr * (1 - shoulderK) + 0.43 * shoulderK;
+      cg = cg * (1 - shoulderK) + 0.36 * shoulderK;
+      cb = cb * (1 - shoulderK) + 0.25 * shoulderK;
     }
-    // large-scale shading variation
-    const shade = 1 + n * 0.06;
+    // fine noise shading
+    const shade = 1 + n * 0.075 + nFine * 0.035;
     return [Math.min(1, cr * shade), Math.min(1, cg * shade), Math.min(1, cb * shade)];
   }
 
@@ -261,7 +279,7 @@ export function createTrack() {
   const roadMesh = new THREE.Mesh(roadGeo, roadMat);
   roadMesh.receiveShadow = true;
 
-  const shoulderMat = new THREE.MeshStandardMaterial({ color: 0x8d7c5c, roughness: 1 });
+  const shoulderMat = new THREE.MeshStandardMaterial({ color: 0x857454, roughness: 1 });
   const shoulderGeo = buildShoulders(samples);
   const shoulderMesh = new THREE.Mesh(shoulderGeo, shoulderMat);
   shoulderMesh.receiveShadow = true;
