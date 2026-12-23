@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "model": "opencode/muse-ember-1.1-free",
+  "harness": "opencode",
+  "promptVersion": "route2000-visual-judge-v2",
+  "frames": [
+    "menu.png",
+    "race-start.png",
+    "gameplay.png",
+    "motion.png",
+    "drive-later.png",
+    "car-a.png",
+    "car-b.png",
+    "steer-right.png",
+    "mobile.png"
+  ],
+  "latencyMs": 26173,
+  "attempts": 1,
+  "verdict": {
+    "gameplay_recognizable_3d_racer": true,
+    "gameplay_functional": true,
+    "camera_and_scene_sensible": true,
+    "menu_race_consistent": false,
+    "car_on_road_at_throttle": true,
+    "throttle_motion_detected": true,
+    "vehicle_geometry_correct": false,
+    "car_body_complete": false,
+    "shaders_materials_complete": false,
+    "all_visible_objects_complete": false,
+    "wheel_rotation_axis_correct": false,
+    "wheels_roll_direction_correct": false,
+    "wheels_steer_plausible": false,
+    "steering_response_correct": null,
+    "graphics_quality": 3,
+    "vehicle_detail": 2,
+    "scene_quality": 4,
+    "ui_quality": 4,
+    "issues": [
+      "GO! prompt remains overlaid in every race frame long after the start",
+      "Rear wheels appear as thin circular rings facing the camera, across the expected axle, detached-looking, treadless/spokeless and identical in car-a/car-b despite forward motion",
+      "Car is a boxy flat-red slab from the rear with no readable roof, pillars, glass, wheel arches, bumpers or detailed lights/trim, plus an unexplained white blob on the roof",
+      "Trees are sphere-on-stick blobs, poles are bare sticks, grass/sky are flat bands, and distant black rocks appear floating at the horizon",
+      "Polished detailed menu/garage contrasts sharply with the primitive low-poly race rendering",
+      "Drive-later frame shows the car drifting off the left edge onto grass while the road curves right",
+      "Mobile portrait view clips the ROUTE gantry text, overlaps GET READY with the car, truncates HANDBRAKE, and overlaps BRAKE/GAS buttons with the tip panel"
+    ],
+    "summary": "A moving third-person road racer with readable HUD, but the race view is primitive and inconsistent with the polished menu, the car body and ring-like wrongly oriented wheels are visibly broken, and mobile UI is clipped/overlapping."
+  }
+}

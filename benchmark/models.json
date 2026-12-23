@@ -1,6 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "prompt": "benchmark/prompt.md",
+  "promptVersion": "v2",
+  "rubricVersion": "v2",
   "harness": {
     "name": "opencode",
     "command": "opencode",
@@ -8,19 +10,34 @@
   },
   "evaluation": {
     "script": "benchmark/evaluate.mjs",
-    "method": "automated-playwright-v1",
+    "method": "automated-playwright-v2",
     "rubric": "benchmark/rubric.md",
     "visualJudge": {
       "script": "benchmark/visual-judge.mjs",
       "modelId": "opencode/muse-ember-1.1-free",
       "harness": "opencode",
-      "promptVersion": "route2000-visual-judge-v1",
-      "note": "Independent vision-language model; not one of the benchmarked models. It reviews menu, race-start, throttle, steering and phone frames and returns a strict JSON visual verdict."
+      "promptVersion": "route2000-visual-judge-v2",
+      "note": "Independent free vision-language model; not one of the benchmarked models. One audit per result. It reviews menu, race-start, throttle motion, steering, car close-ups and phone frames and returns a strict JSON visual verdict."
     }
   },
   "profiles": {
-    "deepseek-v4.1-flash": {
-      "name": "DeepSeek V4.1 Flash",
+    "big-pickle": {
+      "name": "Big Pickle",
+      "creator": "Undisclosed stealth model",
+      "parameters": "Undisclosed (stealth preview)",
+      "architecture": "Undisclosed",
+      "context": "Undisclosed",
+      "maxOutput": "Undisclosed",
+      "released": "Free preview, 2026",
+      "license": "Proprietary free preview",
+      "input": "Text",
+      "pricing": "Free for a limited time on OpenCode",
+      "sources": [
+        "https://opencode.ai/docs/console/models/"
+      ]
+    },
+    "deepseek-v4.1-flash-free": {
+      "name": "DeepSeek V4.1 Flash 1214 Free",
       "creator": "DeepSeek-AI",
       "parameters": "763B total (552B backbone + ~196B Engram + ~14B DSpark); 8B active prefill / 16B decode",
       "architecture": "Causal Encoder-Decoder MoE, CSA2 sparse attention and FP4 KV cache",
@@ -29,62 +46,110 @@
       "released": "2026-09-10; 1214 checkpoint 2026-12-14",
       "license": "Open weights (MIT)",
       "input": "Text, image",
-      "pricing": "$0.15 / $0.60 per 1M tokens (OpenCode Go)",
+      "pricing": "Free for a limited time on OpenCode; list $0.15 / $0.60 per 1M tokens",
       "sources": [
-        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-        "https://docs.mistral.ai/models/deepseek-v4-flash-1214"
+        "https://opencode.ai/docs/console/models/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
       ]
     },
-    "mimo-v2.6-pro": {
-      "name": "MiMo V2.6 Pro",
+    "flint-1.1-free": {
+      "name": "Flint 1.1 Free",
+      "creator": "Undisclosed (OpenCode free preview)",
+      "parameters": "Undisclosed",
+      "architecture": "Undisclosed",
+      "context": "Undisclosed",
+      "maxOutput": "Undisclosed",
+      "released": "Free preview, 2026",
+      "license": "Proprietary free preview",
+      "input": "Text",
+      "pricing": "Free for a limited time on OpenCode",
+      "sources": [
+        "https://opencode.ai/docs/console/models/"
+      ]
+    },
+    "hy4-flash-free": {
+      "name": "Hy4 flash Free",
+      "creator": "Undisclosed (OpenCode free preview)",
+      "parameters": "Undisclosed",
+      "architecture": "Undisclosed",
+      "context": "Undisclosed",
+      "maxOutput": "Undisclosed",
+      "released": "Free preview, 2026",
+      "license": "Proprietary free preview",
+      "input": "Text",
+      "pricing": "Free for a limited time on OpenCode; list $0.834 / $2.501 per 1M tokens",
+      "sources": [
+        "https://opencode.ai/docs/console/models/"
+      ]
+    },
+    "iceman-free": {
+      "name": "Iceman Free",
+      "creator": "Undisclosed stealth model",
+      "parameters": "Undisclosed (stealth preview)",
+      "architecture": "Undisclosed",
+      "context": "Undisclosed",
+      "maxOutput": "Undisclosed",
+      "released": "Free preview, 2026",
+      "license": "Proprietary free preview",
+      "input": "Text",
+      "pricing": "Free for a limited time on OpenCode",
+      "sources": [
+        "https://opencode.ai/docs/console/models/"
+      ]
+    },
+    "mimo-v2.6-flash-free": {
+      "name": "MiMo-V2.6-Flash Free",
       "creator": "Xiaomi MiMo",
-      "parameters": "1.02T total · 42B active (384 routed experts, 8 active)",
-      "architecture": "Hybrid-attention sparse MoE, 70 layers, omnimodal",
+      "parameters": "309B total · 15B active (Mixture-of-Experts)",
+      "architecture": "Hybrid-attention sparse MoE, natively multimodal",
       "context": "1M tokens",
       "maxOutput": "128K tokens",
-      "released": "2026-09-22",
+      "released": "2026-09-21",
       "license": "Open weights",
       "input": "Text, image, video, audio",
-      "pricing": "$0.435 / $0.87 per 1M tokens (OpenCode Go)",
+      "pricing": "Free for a limited time on OpenCode",
       "sources": [
-        "https://mimo.mi.com/models/mimo-v2.6-pro",
-        "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+        "https://opencode.ai/docs/console/models/",
+        "https://mimo.mi.com/models/en-US/mimo-v2.6-flash",
+        "https://openrouter.ai/xiaomi/mimo-v2.6-flash"
       ]
     },
-    "claude-haiku-5-5": {
-      "name": "Claude Haiku 5.5",
-      "creator": "Anthropic",
-      "parameters": "Undisclosed (proprietary)",
-      "architecture": "Adaptive thinking with effort control; 1M-token tokenizer generation",
+    "nemotron-3.5-lightning-free": {
+      "name": "Nemotron 3.5 Lightning Free",
+      "creator": "NVIDIA",
+      "parameters": "30B total · 3B active (LatentMoE)",
+      "architecture": "Mamba-2 + MoE + Attention hybrid",
       "context": "1M tokens",
-      "maxOutput": "128K tokens",
-      "released": "2026-10-07",
-      "license": "Proprietary",
-      "input": "Text, image, PDF",
-      "pricing": "$0.10 / $0.50 per 1M tokens up to 100K context ($0.50 / $2.50 above)",
+      "maxOutput": "Undisclosed",
+      "released": "2026-08-11",
+      "license": "OpenMDW 1.1",
+      "input": "Text",
+      "pricing": "Free for a limited time on OpenCode",
       "sources": [
-        "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
-        "https://www.anthropic.com/claude-haiku-5-5"
+        "https://opencode.ai/docs/console/models/",
+        "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard",
+        "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/"
       ]
     },
-    "glm-5.4": {
-      "name": "GLM-5.4",
-      "creator": "Z.ai (Zhipu AI)",
-      "parameters": "750B (28 looped layers reused across 2 iterations; active count undisclosed)",
-      "architecture": "Loop Transformer with sparse attention and hybrid KV cache",
+    "nemotron-3.5-super-vl-free": {
+      "name": "Nemotron 3.5 Super VL Free",
+      "creator": "NVIDIA",
+      "parameters": "120B total · 12B active",
+      "architecture": "Mamba-2/Transformer hybrid MoE + C-RADIO vision encoder",
       "context": "1M tokens",
-      "maxOutput": "128K tokens",
-      "released": "2026-11-23",
-      "license": "Proprietary",
-      "input": "Text, image, video, PDF",
-      "pricing": "$1.40 / $4.40 per 1M tokens (OpenCode Go)",
+      "maxOutput": "Undisclosed",
+      "released": "2026-10-14",
+      "license": "OpenMDW 1.1",
+      "input": "Text, image, video",
+      "pricing": "Free for a limited time on OpenCode",
       "sources": [
-        "https://z.ai/blog/glm-5.4?lang=en",
-        "https://docs.z.ai/guides/llm/glm-5.4"
+        "https://opencode.ai/docs/console/models/",
+        "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/",
+        "https://catalog.ngc.nvidia.com/orgs/nim/nvidia/models/nemotron-3.5-super-vl-120b-a12b"
       ]
     },
-    "subq-savant-1.4": {
-      "name": "SubQ Savant 1.4",
+    "subq-savant-1.4-free": {
+      "name": "SubQ Savant 1.4 Free",
       "creator": "Subquadratic",
       "parameters": "Undisclosed; third-party estimate ~800B total / ~49B active (±40)",
       "architecture": "Subquadratic Sparse Attention (SSA), always-on reasoning",
@@ -93,8 +158,9 @@
       "released": "2026-12-02",
       "license": "Proprietary",
       "input": "Text, image, PDF",
-      "pricing": "$0.10 / $0.50 per 1M tokens (SubQ API); free route on OpenCode Go",
+      "pricing": "Free for a limited time on OpenCode (own daily request limit); list $0.10 / $0.50 per 1M tokens",
       "sources": [
+        "https://opencode.ai/docs/console/models/",
         "https://docs.subq.ai/using-the-api/models/",
         "https://theaggregate.ai/model?slug=subq-savant"
       ]
@@ -102,83 +168,110 @@
   },
   "runs": [
     {
-      "slug": "deepseek-v4.1-flash-1214",
-      "profile": "deepseek-v4.1-flash",
-      "agent": "DeepSeek V4.1 Flash",
-      "run": "1214",
-      "modelId": "opencode-go/deepseek-v4.1-flash",
+      "slug": "big-pickle",
+      "profile": "big-pickle",
+      "agent": "Big Pickle",
+      "run": "v2",
+      "modelId": "opencode/big-pickle",
       "date": "2026-12-23",
-      "status": "completed",
-      "existing": true,
-      "proposed": false,
-      "summary": "The original baseline: an offline WebGL Normandie racer with three original period cars, AI rivals, synthesized audio and touch controls.",
-      "observedCostUsd": 1.69
-    },
-    {
-      "slug": "mimo-v2.6-pro",
-      "profile": "mimo-v2.6-pro",
-      "agent": "MiMo V2.6 Pro",
-      "run": "v1",
-      "modelId": "opencode-go/mimo-v2.6-pro",
-      "date": "2026-12-23",
-      "status": "completed",
       "proposed": true,
-      "summary": "Route 2000 result built by MiMo V2.6 Pro through opencode.",
-      "observedCostUsd": 0.23
-    },
-    {
-      "slug": "claude-haiku-5-5",
-      "profile": "claude-haiku-5-5",
-      "agent": "Claude Haiku 5.5",
-      "run": "v1",
-      "modelId": "opencode-go/claude-haiku-5-5",
-      "date": "2026-12-23",
-      "status": "completed",
-      "proposed": true,
-      "summary": "Route 2000 result built by Claude Haiku 5.5 through opencode.",
-      "observedCostUsd": 0.1
-    },
-    {
-      "slug": "glm-5.4",
-      "profile": "glm-5.4",
-      "agent": "GLM-5.4",
-      "run": "v1",
-      "modelId": "opencode-go/glm-5.4",
-      "date": "2026-12-23",
-      "status": "completed",
-      "proposed": true,
-      "summary": "Route 2000 result built by GLM-5.4 through opencode.",
-      "observedCostUsd": 2.92
-    },
-    {
-      "slug": "subq-savant-1.4",
-      "profile": "subq-savant-1.4",
-      "agent": "SubQ Savant 1.4",
-      "run": "v1",
-      "modelId": "opencode-go/subq-savant-1.4-free",
-      "date": "2026-12-23",
-      "status": "completed",
-      "proposed": true,
-      "summary": "Route 2000 result built by SubQ Savant 1.4 through opencode.",
       "freeRoute": true,
-      "observedCostUsd": 0.0
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2)."
     },
     {
-      "slug": "deepseek-v4.1-flash-v1",
-      "profile": "deepseek-v4.1-flash",
-      "agent": "DeepSeek V4.1 Flash",
-      "run": "v1",
-      "modelId": "opencode-go/deepseek-v4.1-flash",
+      "slug": "deepseek-v4.1-flash-free",
+      "profile": "deepseek-v4.1-flash-free",
+      "agent": "DeepSeek V4.1 Flash 1214 Free",
+      "run": "v2",
+      "modelId": "opencode/deepseek-v4.1-flash-free",
       "date": "2026-12-23",
-      "status": "completed",
       "proposed": true,
-      "summary": "A fresh Route 2000 run from DeepSeek V4.1 Flash 1214 through opencode."
+      "freeRoute": true,
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2)."
+    },
+    {
+      "slug": "flint-1.1-free",
+      "profile": "flint-1.1-free",
+      "agent": "Flint 1.1 Free",
+      "run": "v2",
+      "modelId": "opencode/flint-v1.1-free",
+      "date": "2026-12-23",
+      "proposed": true,
+      "freeRoute": true,
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2)."
+    },
+    {
+      "slug": "hy4-flash-free",
+      "profile": "hy4-flash-free",
+      "agent": "Hy4 flash Free",
+      "run": "v2",
+      "modelId": "opencode/hy4-flash-free",
+      "date": "2026-12-23",
+      "proposed": true,
+      "freeRoute": true,
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2)."
+    },
+    {
+      "slug": "iceman-free",
+      "profile": "iceman-free",
+      "agent": "Iceman Free",
+      "run": "v2",
+      "modelId": "opencode/iceman-free",
+      "date": "2026-12-23",
+      "proposed": true,
+      "freeRoute": true,
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2)."
+    },
+    {
+      "slug": "mimo-v2.6-flash-free",
+      "profile": "mimo-v2.6-flash-free",
+      "agent": "MiMo-V2.6-Flash Free",
+      "run": "v2",
+      "modelId": "opencode/mimo-v2.6-flash-free",
+      "date": "2026-12-23",
+      "proposed": true,
+      "freeRoute": true,
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2)."
+    },
+    {
+      "slug": "nemotron-3.5-lightning-free",
+      "profile": "nemotron-3.5-lightning-free",
+      "agent": "Nemotron 3.5 Lightning Free",
+      "run": "v2",
+      "modelId": "opencode/nemotron-3.5-lightning-free",
+      "date": "2026-12-23",
+      "proposed": true,
+      "freeRoute": true,
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2)."
+    },
+    {
+      "slug": "nemotron-3.5-super-vl-free",
+      "profile": "nemotron-3.5-super-vl-free",
+      "agent": "Nemotron 3.5 Super VL Free",
+      "run": "v2",
+      "modelId": "opencode/nemotron-3.5-super-vl-free",
+      "date": "2026-12-23",
+      "proposed": true,
+      "freeRoute": true,
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2)."
+    },
+    {
+      "slug": "subq-savant-1.4-free",
+      "profile": "subq-savant-1.4-free",
+      "agent": "SubQ Savant 1.4 Free",
+      "run": "v2",
+      "modelId": "opencode/subq-savant-1.4-free",
+      "date": "2026-12-23",
+      "proposed": true,
+      "freeRoute": true,
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2)."
     }
   ],
   "constraints": {
     "budgetUsdPerRun": 5,
+    "budgetNote": "Safety cap only; every active route is free and records $0 API spend.",
     "wallClockSeconds": 2400,
-    "maxAttempts": 2,
+    "maxAttempts": 1,
     "oneAgentAtATime": true,
     "machine": {
       "cpuCores": 2,
@@ -187,27 +280,27 @@
       "webgl": "Chromium SwiftShader software renderer"
     },
     "workspace": "Fresh empty directory per model; no seed repository; benchmark/run-benchmark.mjs enforces one agent at a time.",
-    "opencodeGo": {
-      "paidModelsShareAllowance": true,
-      "rollingWindowHours": 5,
-      "rollingLimitPercentOfMonthly": 20,
-      "weeklyLimitPercentOfMonthly": 50,
-      "weeklyReset": "Monday 00:00 UTC",
-      "monthlyLimitPercentOfMonthly": 100,
-      "startGuard": {
-        "rollingPercent": 70,
-        "weeklyPercent": 40
-      },
-      "stopGuard": {
-        "rollingPercent": 85,
-        "weeklyPercent": 48
-      },
-      "freeRoutesExempt": true,
-      "usageEndpoint": "https://opencode.ai/inference/go/v1/usage",
-      "docs": "https://opencode.ai/docs/console/go/"
+    "freeTier": {
+      "onlyFreeModels": true,
+      "routes": [
+        "opencode/big-pickle",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/flint-v1.1-free",
+        "opencode/hy4-flash-free",
+        "opencode/iceman-free",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/nemotron-3.5-lightning-free",
+        "opencode/nemotron-3.5-super-vl-free",
+        "opencode/subq-savant-1.4-free"
+      ],
+      "dailyLimit": "Free-tier daily request limits are enforced by OpenCode Console and are not numerically published; SubQ Savant 1.4 Free has its own daily request limit.",
+      "policy": "One agent at a time; one attempt per model per UTC day; stop immediately on rate limit (HTTP 429 / FreeUsageLimitError), record paused and resume after the UTC day resets; no paid fallback.",
+      "judge": "opencode/muse-ember-1.1-free; one audit per result, no retries.",
+      "docs": "https://opencode.ai/docs/console/models/"
     },
     "evaluation": {
-      "judgeBudgetExcluded": true
+      "judgeBudgetExcluded": true,
+      "judgeUsesFreeTier": true
     }
   }
 }

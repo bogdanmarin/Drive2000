@@ -7,11 +7,10 @@
   <meta name="description" content="Route 2000 is an open benchmark for AI coding agents: one prompt, a complete offline 3D racing game, automated scoring and a playable leaderboard. Play every result and compare models." />
   <meta name="theme-color" content="#070b08" />
   <meta property="og:title" content="Route 2000 — AI Agent Game-Building Benchmark" />
-  <meta property="og:description" content="One prompt. A complete playable 3D racing game. Every run is evaluated automatically and published as a playable result." />
+  <meta property="og:description" content="One prompt. A complete playable 3D racing game. Free-route models are evaluated automatically and published as playable results." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="results/deepseek-v4.1-flash-1214/screenshot.jpg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/benchmark.css" />
+  <link rel="stylesheet" href="assets/benchmark.css?v=20261223b" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,14 +43,15 @@
         <h1>One prompt.<br /><span>A whole racing game.</span></h1>
         <p class="lead">
           Route 2000 asks a single question of frontier coding agents: can they build a complete,
-          polished, offline 3D racing game from one clear brief? Every model gets the same prompt,
-          a fresh workspace and the same <code>opencode</code> harness. Every result is playable and
-          scored automatically against the public rubric in headless Chromium, with an independent vision-model frame audit.
+          polished, offline 3D racing game from one clear brief? Only free OpenCode routes are
+          benchmarked; every model gets the same v2 prompt, a fresh workspace and the same
+          <code>opencode</code> harness. Every result is playable and scored automatically against
+          the public rubric in headless Chromium, with a strict independent vision-model frame audit.
         </p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#leaderboard">See the leaderboard</a>
-          <a class="btn btn-ghost" href="results/deepseek-v4.1-flash-1214/index.html">
-            Play the baseline <span aria-hidden="true">→</span>
+          <a class="btn btn-ghost" href="benchmark/prompt.md" download>
+            Read the v2 prompt <span aria-hidden="true">→</span>
           </a>
         </div>
         <a class="powered-badge" href="https://threadrun.dev" target="_blank" rel="noopener">
@@ -65,11 +65,11 @@
           </div>
           <div>
             <dt>Models</dt>
-            <dd id="stat-models">5</dd>
+            <dd id="stat-models">9</dd>
           </div>
           <div>
             <dt>Runs scored</dt>
-            <dd id="stat-runs">1</dd>
+            <dd id="stat-runs">0</dd>
           </div>
           <div>
             <dt>Scoring</dt>
@@ -79,21 +79,26 @@
       </div>
 
       <div class="hero-visual">
-        <a class="result-frame" href="results/deepseek-v4.1-flash-1214/index.html" aria-label="Play the baseline Route 2000 result">
+        <a class="result-frame" id="hero-frame" href="#leaderboard" aria-label="See the free-route benchmark results">
           <div class="frame-chrome" aria-hidden="true">
             <span class="dots"><i></i><i></i><i></i></span>
-            <span class="frame-url">index.html — Route 2000</span>
+            <span class="frame-url" id="hero-url">free routes only · prompt v2</span>
           </div>
-          <img src="results/deepseek-v4.1-flash-1214/screenshot.jpg" width="1280" height="720" alt="Route 2000 gameplay: a red classic sports car driving through a sunny half-timbered Normandy village." />
+          <div class="hero-frame-empty" id="hero-frame-empty">
+            <p class="eyebrow">LLMs Benchmark · v2</p>
+            <strong>Nine free coding models.<br />One strict build standard.</strong>
+            <p>Complete cars, finished shaders, grounded objects and correct wheel transforms are required and audited frame by frame.</p>
+          </div>
+          <img id="hero-shot" alt="" hidden />
           <div class="frame-caption">
             <span>
-              <small>Baseline run</small>
-              DeepSeek V4.1 Flash <span class="run-chip">1214</span>
+              <small id="hero-kicker">Free-route cohort</small>
+              <span id="hero-title">Prompt v2 · results publish automatically</span>
             </span>
             <span class="play-pill">Play <span aria-hidden="true">▶</span></span>
           </div>
         </a>
-        <p class="visual-note">Captured from the submitted single-file WebGL build — no edits.</p>
+        <p class="visual-note" id="hero-note">Free routes only — no paid models or paid fallback. Playable builds appear as runs complete.</p>
       </div>
     </section>
 
@@ -105,9 +110,10 @@
             <h2>Leaderboard</h2>
           </div>
           <p class="section-note">
-            Same prompt, same <code>opencode</code> harness, same rubric. Each delivered build is loaded
-            from disk in headless Chromium, exercised, reviewed frame-by-frame by an independent vision model, and scored against the
-            <a href="benchmark/rubric.md">public rubric</a>. Click any run to play it yourself.
+            Same v2 prompt, same <code>opencode</code> harness, same rubric and free routes only. Each delivered
+            build is loaded from disk in headless Chromium, exercised, reviewed frame-by-frame by an independent
+            vision model for incomplete cars, shaders, objects, wrong wheel rotation or broken gameplay, and scored
+            against the <a href="benchmark/rubric.md">public rubric</a>. Click any completed run to play it yourself.
           </p>
         </header>
 
@@ -134,8 +140,8 @@
           </div>
           <noscript>
             <p class="table-empty">
-              JavaScript is disabled. The first run, DeepSeek V4.1 Flash, is playable at
-              <a href="results/deepseek-v4.1-flash-1214/index.html">results/deepseek-v4.1-flash-1214/index.html</a>.
+              JavaScript is disabled. Browse the published free-route results in the
+              <a href="https://github.com/bogdanmarin/Drive2000/tree/main/results">benchmark repository</a>.
             </p>
           </noscript>
         </div>
@@ -158,8 +164,8 @@
             <h2>The models on the grid</h2>
           </div>
           <p class="section-note">
-            Creator, parameter scale, architecture, context window and release facts for every model
-            entered. Every run — baseline included — used the <code>opencode</code> coding-agent harness.
+            Creator, parameter scale, architecture, context window and release facts for every free
+            route on the grid. Every run uses the <code>opencode</code> coding-agent harness; paid models are removed.
           </p>
         </header>
         <div class="model-grid" id="model-grid">
@@ -181,46 +187,44 @@
             <h2>Same limits for every model.</h2>
           </div>
           <p class="section-note">
-            Every proposed run uses the same <code>opencode</code> harness, fresh workspace and fixed
-            prompt, and is enforced under the same API budget, time and hardware limits.
-            Nothing is tuned per model.
+            Every run uses the same <code>opencode</code> harness, fresh workspace and fixed v2 prompt under the
+            same limits. Active routes are free OpenCode models only; there is no paid fallback.
           </p>
         </header>
         <div class="constraint-grid">
           <article class="constraint-card">
-            <span class="constraint-kicker">Model API budget</span>
-            <b class="constraint-value">$5.00</b>
-            <h3>Per agent run, retries included</h3>
-            <p>The runner meters the OpenCode session cost and stops the agent at the cap. Every run records actual spend against the $5.00 budget.</p>
+            <span class="constraint-kicker">API spend</span>
+            <b class="constraint-value">$0</b>
+            <h3>Free routes only · no paid fallback</h3>
+            <p>All nine active models use free OpenCode routes. A $5.00 safety cap is still metered from session history, while actual API spend is recorded as $0.</p>
           </article>
           <article class="constraint-card">
             <span class="constraint-kicker">Wall clock</span>
             <b class="constraint-value">40 min</b>
-            <h3>Per attempt, up to 2 attempts</h3>
-            <p>A timed-out or empty attempt can be retried once; retries draw from the same $5.00 budget and fresh workspace.</p>
+            <h3>One attempt per model per UTC day</h3>
+            <p>One agent at a time; one attempt per model; no automatic retry on an empty or rate-limited run. The next attempt waits for the next UTC day.</p>
           </article>
           <article class="constraint-card">
             <span class="constraint-kicker">Machine</span>
             <b class="constraint-value">2 vCPU · 2 GiB</b>
             <h3>Low-end Linux, software WebGL</h3>
-            <p>Headless Chromium on SwiftShader, no GPU, one agent at a time, work directory on disk. Testing is part of the budget and clock.</p>
+            <p>Headless Chromium on SwiftShader, no GPU, one agent at a time, work directory on disk. Testing is part of the clock.</p>
           </article>
           <article class="constraint-card">
             <span class="constraint-kicker">Delivery</span>
             <b class="constraint-value">1 offline file</b>
             <h3>Fresh workspace, same prompt</h3>
-            <p>No seed repository and no follow-up hints. The game must be a standalone <code>index.html</code>; npm and the model API are available during the run only.</p>
+            <p>No seed repository and no follow-up hints. The game must be a standalone <code>index.html</code>; npm and the free model route are available during the run only.</p>
           </article>
         </div>
         <div class="go-guard">
-          <h3>OpenCode Go allowance guard</h3>
+          <h3>Free-tier request guard</h3>
           <p>
-            Paid models share one OpenCode Go allowance. The 5-hour rolling limit is 20% of the monthly allowance,
-            the weekly limit is 50% (resets Monday 00:00 UTC), and the monthly limit is 100%. The runner reads the
-            usage endpoint before and during paid runs: paid runs start only when rolling usage is below <strong>70%</strong>
-            and weekly usage is below <strong>40%</strong>; in-run guards stop at rolling <strong>85%</strong> or weekly
-            <strong>48%</strong>, whichever comes first with the $5.00 budget. Free routes such as SubQ Savant 1.4 Free do not
-            draw on the paid allowance. <a href="https://opencode.ai/docs/console/go/" target="_blank" rel="noopener">OpenCode Go limits ↗</a>
+            OpenCode Console enforces unpublished daily request limits for free models; SubQ Savant 1.4 Free has its own daily
+            request limit. The runner runs one agent at a time, allows one attempt per model per UTC day, detects HTTP 429 /
+            FreeUsageLimitError in the session log, and pauses all remaining free runs until the UTC reset instead of retrying.
+            It never falls back to a paid model. The independent vision audit (<code>muse-ember-1.1-free</code>) is called once
+            per result. No paid OpenCode Go allowance is used. <a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener">OpenCode free-model docs ↗</a>
           </p>
         </div>
         <p class="conditions-foot">
@@ -236,13 +240,14 @@
           <p class="eyebrow">The benchmark</p>
           <h2>One clear prompt.</h2>
           <p>
-            Every agent receives the exact same self-contained brief. It asks for a finished game — not a
-            prototype: a complete route, a garage of original period sports cars, real collisions,
-            wind-swept nature, synthesized sound, responsive touch controls and a scenic finish — all
-            delivered as a single offline <code>index.html</code>.
+            Every agent receives the exact same self-contained v2 brief. It asks for a finished game — not a
+            prototype: a complete route, six original period sports cars with complete bodies and correct wheel
+            transforms, finished shaders and grounded objects, real collisions, wind-swept nature, synthesized
+            sound, responsive touch controls and a scenic finish — all delivered as a single offline <code>index.html</code>.
           </p>
           <ul class="check-list">
             <li>Fresh workspace, one session, no seed repo, no hints</li>
+            <li>Complete cars, finished shaders and complete visible objects — strictly audited</li>
             <li>Original brands, cars, art and audio only</li>
             <li>Single-file offline deliverable tested from <code>file://</code></li>
             <li>Scored automatically on playability, craft, world, audio, mobile and robustness</li>
@@ -260,11 +265,22 @@
           <div class="code-bar">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="code-file">benchmark/prompt.md</span>
-            <span class="code-meta">v1</span>
+            <span class="code-meta">v2</span>
           </div>
-          <pre class="prompt-pre" id="prompt-text" tabindex="0"><code># Route 2000 — benchmark prompt (v1)
+          <pre class="prompt-pre" id="prompt-text" tabindex="0"><code># Route 2000 — benchmark prompt (v2)
 
-You are building a complete, polished browser racing game from scratch in a single working session. Work autonomously, make sensible decisions, and finish with something people can actually play and enjoy.
+You are building a complete, polished browser racing game from scratch in a single working session. Work autonomously, make sensible decisions, and finish with a cohesive, finished game people can actually play and enjoy. A smaller, complete game beats an ambitious half-built one.
+
+## Visual completeness and finished shaders (critical)
+
+Every visible frame is judged strictly. Incomplete objects, placeholder materials, half-built vehicles or wrong wheel/gameplay behaviour are major defects and are capped by the evaluator.
+
+- Complete cars: closed coupés have roofs, pillars and glass; intentionally open cars have complete interiors and windscreens; all four corners have complete round wheels, tyres and hubs at visible wheel arches. No missing roof, glass, panels, bumpers, lights, wheels or torn/detached parts.
+- Correct wheel transforms: wheels rotate only around their axle in the direction of travel while driving, never sideways, frozen, wobbling or on the wrong axis. Front wheels steer plausibly with steering input.
+- Complete shaders and materials: every visible surface — paint, glass, rubber, asphalt, terrain, vegetation, rocks, water, buildings, props, sky and UI — uses a finished material/shader with coherent lighting in normal and LOW_FX modes. No default/placeholder surfaces, debug normals, checkerboards, holes, missing faces or z-fighting.
+- Complete objects and world: trees, buildings, fences, boulders, vegetation, structures and props are complete, grounded and never floating, sunken, clipped or half-built. Road, terrain, sky and horizon are continuous.
+- Complete gameplay presentation: sensible camera showing the car on the road, correct throttle/steering response, readable route and HUD, and menu/race visual consistency.
+- Prioritise finished quality within the limits: cut optional extras rather than delivering unfinished cars, shaders, objects or systems.
 
 ## Deliverable
 
@@ -330,7 +346,10 @@ Build **Route 2000**: a single-player, point-to-point 3D WebGL racing game inspi
 ## Definition of done
 
 - [ ] Opening `index.html` from disk shows the garage/menu within a few seconds.
-- [ ] All cars are selectable, visibly different, and driveably balanced.
+- [ ] All cars are selectable, visibly different, complete (roofs/glass/panels/wheels present where intended) and driveably balanced.
+- [ ] Wheels have complete geometry, rotate around their axle in the travel direction and steer plausibly; no car part is missing or detached.
+- [ ] Every visible surface has a finished material/shader in normal and LOW_FX modes; no placeholder, debug or missing surfaces.
+- [ ] All visible objects are complete and grounded; no floating, sunken, torn or half-built scenery or props.
 - [ ] A full race from start to finish works, including AI, collisions, countdown, HUD, results, retry and garage return.
 - [ ] Best time and difficulty survive a reload; blocked storage does not break the game.
 - [ ] Scenery collisions behave physically (no invisible walls, no driving through boulders/rocks).
@@ -341,7 +360,7 @@ Build **Route 2000**: a single-player, point-to-point 3D WebGL racing game inspi
 
 ## How the result is judged
 
-A review panel scores each build out of 100 against the public rubric (`benchmark/rubric.md`): playability and race loop, driving feel and collisions, car craft and variety, world and scenery depth, nature/wildlife/audio, UI/mobile polish, engineering robustness, and overall fun. Build quality matters more than feature count: finish a smaller set of things exceptionally well rather than leaving many half-working systems.</code></pre>
+An automated evaluator scores each build out of 100 against the public rubric (`benchmark/rubric.md`): playability and race loop, driving feel and collisions, car craft and variety, world and scenery depth, nature/wildlife/audio, UI/mobile polish, engineering robustness and overall fun. A strict vision-model audit inspects rendered frames and caps incomplete car bodies (including missing roofs/parts), wrong wheel rotation or steering, incomplete shaders/materials, incomplete or floating objects, broken cameras/gameplay and menu/race mismatches. Build quality matters more than feature count: finish a smaller set of things exceptionally well rather than leaving many half-working systems.</code></pre>
         </div>
       </div>
     </section>
@@ -373,7 +392,7 @@ A review panel scores each build out of 100 against the public rubric (`benchmar
           <li class="step-card">
             <span class="step-num">03</span>
             <h3>Evaluate automatically</h3>
-            <p><code>benchmark/evaluate.mjs</code> opens the build from <code>file://</code> in headless Chromium, starts and drives a race, probes mobile and Web Audio, then sends the menu, throttle, steering, car close-up and phone frames to an independent vision-language judge (Muse Ember 1.1 Free). The combined evidence is scored against the 100-point rubric.</p>
+            <p><code>benchmark/evaluate.mjs</code> opens the build from <code>file://</code> in headless Chromium, starts and drives a race, probes mobile and Web Audio, then sends menu, race-start, throttle-motion, later driving, car close-up, steering and phone frames to an independent vision-language judge (Muse Ember 1.1 Free). The strict judge checks complete car bodies, shaders/materials, visible objects, wheel rotation axis, steering, gameplay/camera sanity and menu/race consistency; the combined evidence is scored against the 100-point rubric.</p>
           </li>
           <li class="step-card">
             <span class="step-num">04</span>
@@ -465,11 +484,11 @@ A review panel scores each build out of 100 against the public rubric (`benchmar
             <h2>Enjoy the games?<br /><span>Keep the runs coming.</span></h2>
             <p>
               Route 2000 is an independent, open benchmark. If you like watching models race to build
-              real games — and want to see more of them on the grid — you can support the project by
-              scanning the QR code with your phone.
+              real games — and want to keep this free-route leaderboard online — you can support the
+              evaluation compute and hosting by scanning the QR code with your phone.
             </p>
             <ul class="donate-points">
-              <li>Funds new model runs, automated evaluation and hosting</li>
+              <li>Funds evaluation compute and hosting for the free-route benchmark</li>
               <li>Keeps every result free, offline and playable</li>
               <li>No account or sign-up needed on this site</li>
             </ul>
@@ -509,7 +528,6 @@ A review panel scores each build out of 100 against the public rubric (`benchmar
         <a href="benchmark/prompt.md">Prompt</a>
         <a href="benchmark/rubric.md">Rubric</a>
         <a href="#models">Model specs</a>
-        <a href="results/deepseek-v4.1-flash-1214/index.html">Baseline build</a>
         <a href="https://threadrun.dev" rel="noopener" target="_blank">threadrun.dev →</a>
         <a href="https://github.com/bogdanmarin/Drive2000" rel="noopener" target="_blank">GitHub →</a>
       </nav>

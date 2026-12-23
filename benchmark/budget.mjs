@@ -40,14 +40,39 @@ export function defaultConfig() {
 }
 
 export function normalizeModelId(modelId) {
-  return String(modelId || '').replace(/^opencode-go\//, '');
+  return String(modelId || '').replace(/^opencode(?:-go)?\//, '');
 }
 
 export function isFreeRoute(modelId, config = defaultConfig()) {
   const id = normalizeModelId(modelId);
-  if (/-free$/i.test(id)) return true;
+  if (/-free$/i.test(id) || id === 'big-pickle') return true;
+  if (config?.freeTier?.onlyFreeModels) {
+    const routes = config.freeTier.routes || [];
+    const raw = String(modelId || '');
+    if (routes.includes(raw) || routes.includes(id)) return true;
+  }
   const map = config?.opencodeGo?.modelMonthlyUsageUsd || {};
   return map[id] === 0;
+}
+
+export function utcDayKey(date = new Date()) {
+  return new Date(date).toISOString().slice(0, 10);
+}
+
+export function nextUtcMidnightIso(date = new Date()) {
+  const next = new Date(date);
+  next.setUTCHours(24, 0, 0, 0);
+  return next.toISOString();
+}
+
+/**
+ * Detect the OpenCode Console free-tier limit in agent/judge logs. Free routes
+ * have unpublished daily request caps; when one is reached we pause instead of
+ * retrying or falling back to a paid model.
+ */
+export function isFreeLimitText(text) {
+  const s = String(text || '').slice(-300000);
+  return /FreeUsageLimitError|free usage limit|free[- ]tier.{0,80}(?:limit|rate[- ]?limit)|daily (?:request )?limit|rate[- ]?limit exceeded|429 Too Many Requests|"status(?:Code)?"\s*:\s*429\b|HTTP\/[\d.]+\s+429\b|status code 429\b/i.test(s);
 }
 
 export function modelAllowanceUsd(modelId, config = defaultConfig()) {

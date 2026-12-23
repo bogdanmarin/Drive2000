@@ -6,7 +6,7 @@
  * to benchmark/rubric.md and every point is backed by a named check.
  */
 
-export const METHOD = 'automated-playwright-v1';
+export const METHOD = 'automated-playwright-v2';
 
 export const RUBRIC = [
   { key: 'playability', label: 'Playability & race loop', max: 15 },
@@ -378,9 +378,11 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
     addCheck(checks, 'Garage size (prompt asks for at least six cars)', ratio(Math.min(carCount, 6), 6) * 8, 8, { runtimeCards, staticEstimate: src.carStaticEstimate, usedCount: carCount });
     if (audit) {
       const staticDetail = ratio(src.carDetailCount, 10) * 2;
-      const judgedDetail = (audit.vehicle_detail / 10) * 2;
-      addCheck(checks, 'Period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)', staticDetail + judgedDetail, 4, {
-        matched: src.carDetailCount, of: 11, visualJudgeVehicleDetail: audit.vehicle_detail, componentPoints: { static: round1(staticDetail), visual: round1(judgedDetail) },
+      const completeFactor = audit.car_body_complete ? 1 : 0.15;
+      const geometryFactor = audit.vehicle_geometry_correct ? 1 : 0.3;
+      const judgedDetail = (audit.vehicle_detail / 10) * 2 * completeFactor * geometryFactor;
+      addCheck(checks, 'Complete period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)', staticDetail + judgedDetail, 4, {
+        matched: src.carDetailCount, of: 11, visualJudgeVehicleDetail: audit.vehicle_detail, visualJudgeBodyComplete: audit.car_body_complete, visualJudgeGeometry: audit.vehicle_geometry_correct, componentPoints: { static: round1(staticDetail), visual: round1(judgedDetail) },
       });
     } else {
       addCheck(checks, 'Period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)', ratio(src.carDetailCount, 10) * 4, 4, { matched: src.carDetailCount, of: 11 });
@@ -395,9 +397,11 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
     const checks = [];
     addCheck(checks, 'Normandie route regions and landmark set', ratio(Math.min(src.world.count, 11), 11) * 7, 7, { present: src.world.present });
     if (audit) {
-      const judgedScene = ((audit.scene_quality * 0.65 + audit.graphics_quality * 0.35) / 10) * 5;
-      addCheck(checks, 'Rendered scene richness (colour, contrast, detail, light)', judgedScene, 5, {
-        visualJudgeScene: audit.scene_quality, visualJudgeGraphics: audit.graphics_quality, componentScore: round1(judgedScene),
+      const completeFactor = audit.shaders_materials_complete && audit.all_visible_objects_complete ? 1 : 0.25;
+      const cameraFactor = audit.camera_and_scene_sensible ? 1 : 0.4;
+      const judgedScene = ((audit.scene_quality * 0.65 + audit.graphics_quality * 0.35) / 10) * 5 * completeFactor * cameraFactor;
+      addCheck(checks, 'Rendered scene richness and completeness (colour, detail, light, finished shaders/objects)', judgedScene, 5, {
+        visualJudgeScene: audit.scene_quality, visualJudgeGraphics: audit.graphics_quality, visualJudgeShadersComplete: audit.shaders_materials_complete, visualJudgeObjectsComplete: audit.all_visible_objects_complete, visualJudgeCameraSensible: audit.camera_and_scene_sensible, componentScore: round1(judgedScene),
       });
     } else {
       addCheck(checks, 'Rendered scene richness (colour, contrast, detail, light)', visualScore * 5, 5, gameVisual ? { quality: round1(visualScore), colors: gameVisual.colors, lumaStd: gameVisual.lumaStd, edgeDensity: gameVisual.edgeDensity } : undefined);
@@ -479,9 +483,10 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
   {
     const checks = [];
     if (audit) {
-      const judgedScene = ((audit.graphics_quality * 0.45 + audit.scene_quality * 0.35 + audit.vehicle_detail * 0.20) / 10) * 3;
-      addCheck(checks, 'Scene looks rich and finished (rendered capture)', judgedScene, 3, {
-        visualJudgeGraphics: audit.graphics_quality, visualJudgeScene: audit.scene_quality, visualJudgeVehicle: audit.vehicle_detail,
+      const completeFactor = audit.shaders_materials_complete && audit.all_visible_objects_complete && audit.car_body_complete ? 1 : 0.2;
+      const judgedScene = ((audit.graphics_quality * 0.45 + audit.scene_quality * 0.35 + audit.vehicle_detail * 0.20) / 10) * 3 * completeFactor;
+      addCheck(checks, 'Scene, car and materials look finished (rendered capture)', judgedScene, 3, {
+        visualJudgeGraphics: audit.graphics_quality, visualJudgeScene: audit.scene_quality, visualJudgeVehicle: audit.vehicle_detail, visualJudgeShadersComplete: audit.shaders_materials_complete, visualJudgeObjectsComplete: audit.all_visible_objects_complete, visualJudgeBodyComplete: audit.car_body_complete,
       });
     } else {
       addCheck(checks, 'Scene looks rich and finished (rendered capture)', visualScore * 3, 3, { quality: round1(visualScore) });
@@ -518,28 +523,47 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
     if (audit.gameplay_recognizable_3d_racer === false) {
       caps.push({ cap: 40, reason: 'Visual judge: gameplay frame is not a recognizable 3D racing game' });
     }
+    if (audit.gameplay_functional === false) {
+      caps.push({ cap: 50, reason: 'Visual judge: race gameplay presentation is broken, frozen or non-functional' });
+    }
+    if (audit.camera_and_scene_sensible === false) {
+      caps.push({ cap: 55, reason: 'Visual judge: camera/scene view is clipped, inverted, under terrain or incoherent' });
+    }
     if (audit.throttle_motion_detected === false) {
-      caps.push({ cap: 60, reason: 'Visual judge: car shows no forward motion or throttle response in the throttle frames' });
+      caps.push({ cap: 55, reason: 'Visual judge: car shows no forward motion or throttle response in the throttle frames' });
     }
     if (audit.vehicle_geometry_correct === false) {
-      caps.push({ cap: 70, reason: 'Visual judge: vehicle geometry or wheel placement is visibly broken' });
+      caps.push({ cap: 60, reason: 'Visual judge: vehicle geometry, proportions or wheel placement is visibly broken' });
     }
-    if (audit.wheels_roll_direction_correct === false) {
-      caps.push({ cap: 70, reason: 'Visual judge: wheels roll backward, stay frozen or spin around the wrong axis while driving' });
+    if (audit.car_body_complete === false) {
+      caps.push({ cap: 55, reason: 'Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)' });
+    }
+    if (audit.shaders_materials_complete === false) {
+      caps.push({ cap: 60, reason: 'Visual judge: visible surfaces use incomplete or placeholder shaders/materials' });
+    }
+    if (audit.all_visible_objects_complete === false) {
+      caps.push({ cap: 55, reason: 'Visual judge: visible objects/scenery are incomplete, floating, torn or half-built' });
+    }
+    if (audit.wheel_rotation_axis_correct === false || audit.wheels_roll_direction_correct === false) {
+      caps.push({ cap: 50, reason: 'Visual judge: wheels spin around the wrong axis, roll backward or stay frozen while moving' });
     }
     if (audit.wheels_steer_plausible === false) {
-      caps.push({ cap: 72, reason: 'Visual judge: wheels point or steer implausibly' });
+      caps.push({ cap: 55, reason: 'Visual judge: wheels point or steer implausibly, are detached or not round' });
     }
     if (audit.steering_response_correct === false) {
-      caps.push({ cap: 68, reason: 'Visual judge: steering input produces a wrong or broken response' });
+      caps.push({ cap: 55, reason: 'Visual judge: steering input produces a wrong or broken response' });
     }
     if (audit.menu_race_consistent === false) {
-      caps.push({ cap: 76, reason: 'Visual judge: menu and race captures do not look like the same game/quality' });
+      caps.push({ cap: 70, reason: 'Visual judge: menu and race captures do not look like the same game/quality' });
       penalties.push({ points: 4, reason: 'Visual judge: menu and race visual inconsistency' });
     }
     if (audit.car_on_road_at_throttle === false) {
       penalties.push({ points: 4, reason: 'Visual judge: car is off the road in the straight-throttle frame' });
     }
+    if (Number(audit.graphics_quality) <= 3) caps.push({ cap: 60, reason: `Visual judge: graphics quality is ${audit.graphics_quality}/10` });
+    if (Number(audit.vehicle_detail) <= 3) caps.push({ cap: 58, reason: `Visual judge: vehicle detail is ${audit.vehicle_detail}/10` });
+    if (Number(audit.scene_quality) <= 3) caps.push({ cap: 65, reason: `Visual judge: scene quality is ${audit.scene_quality}/10` });
+    if (Number(audit.ui_quality) <= 3) caps.push({ cap: 75, reason: `Visual judge: UI quality is ${audit.ui_quality}/10` });
   }
 
   const errorPenalty = Math.min(15, errors.page.length * 4 + errors.console.length * 2);
@@ -602,7 +626,16 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
       screenshotDiffDrive: imgDiffDrive,
       screenshotDiffRaceDrive: imgDiffRaceDrive,
       visualJudgeOk: !!audit,
-      visualJudge: audit ? { graphics: audit.graphics_quality, vehicle: audit.vehicle_detail, scene: audit.scene_quality, ui: audit.ui_quality, flags: { racer: audit.gameplay_recognizable_3d_racer, consistent: audit.menu_race_consistent, onRoad: audit.car_on_road_at_throttle, throttleMotion: audit.throttle_motion_detected, vehicle: audit.vehicle_geometry_correct, wheelsRoll: audit.wheels_roll_direction_correct, wheelsSteer: audit.wheels_steer_plausible, steering: audit.steering_response_correct } } : null,
+      visualJudge: audit ? {
+        graphics: audit.graphics_quality, vehicle: audit.vehicle_detail, scene: audit.scene_quality, ui: audit.ui_quality,
+        flags: {
+          racer: audit.gameplay_recognizable_3d_racer, functional: audit.gameplay_functional, cameraSensible: audit.camera_and_scene_sensible,
+          consistent: audit.menu_race_consistent, onRoad: audit.car_on_road_at_throttle, throttleMotion: audit.throttle_motion_detected,
+          vehicle: audit.vehicle_geometry_correct, bodyComplete: audit.car_body_complete, shadersComplete: audit.shaders_materials_complete,
+          objectsComplete: audit.all_visible_objects_complete, wheelAxis: audit.wheel_rotation_axis_correct,
+          wheelsRoll: audit.wheels_roll_direction_correct, wheelsSteer: audit.wheels_steer_plausible, steering: audit.steering_response_correct,
+        },
+      } : null,
     },
     visualAudit: visualJudge ? {
       ok: !!visualJudge.ok,
@@ -611,6 +644,7 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
       promptVersion: visualJudge.promptVersion || null,
       latencyMs: visualJudge.latencyMs || null,
       frames: visualJudge.frames || [],
+      ...(visualJudge.rateLimited ? { rateLimited: true } : {}),
       ...(audit ? { verdict: audit } : { error: visualJudge.error || 'visual judge unavailable' }),
     } : { ok: false, error: 'visual judge disabled' },
     extra: extraSignals,

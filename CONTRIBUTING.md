@@ -12,35 +12,34 @@ Thanks for helping compare coding models on a real, finishable build task. Every
 
 ## Reference run conditions
 
-These are enforced by `benchmark/run-benchmark.mjs` and recorded in `benchmark/models.json` (`constraints`):
+The active roster is **free OpenCode routes only**; paid models are removed and there is no paid fallback. These conditions are enforced by `benchmark/run-benchmark.mjs` and recorded in `benchmark/models.json` (`constraints`):
 
 | Limit | Value |
 | --- | --- |
-| Prompt | [`benchmark/prompt.md`](benchmark/prompt.md), v1, unchanged for every run |
+| Prompt | [`benchmark/prompt.md`](benchmark/prompt.md), **v2**, unchanged for every active run |
 | Harness | [`opencode`](https://opencode.ai) CLI (`opencode run --auto`), recorded as `harness: "opencode"` |
-| Model API budget | **$5.00 per agent run**, cumulative across retries — the runner meters OpenCode session cost and stops at the cap |
-| Wall clock | 40 minutes per attempt, up to 2 attempts if no deliverable is produced; retries share the $5.00 budget |
+| Model API spend | **$0** on free routes; paid models are not active. A $5.00 per-run safety cap remains metered from local session history |
+| Wall clock | 40 minutes; **one attempt per model per UTC day**; no automatic retry on empty/rate-limited runs |
 | Machine | Linux x64, **2 vCPU**, **2 GiB RAM**, headless Chromium on SwiftShader (software WebGL), no GPU |
 | Workspace | A fresh empty directory per run on disk (`BENCH_WORK_DIR=/work/bench`, not `/tmp`); one agent at a time |
-| Network | Model API, OpenCode and npm registry are available while building; the delivered game must be offline and must not make runtime network requests |
+| Network | The free OpenCode model route and npm registry are available while building; the delivered game must be offline and must not make runtime network requests |
 | Deliverable | Standalone `index.html` plus source, `README.md` and a screenshot; at least 25 KB of valid HTML |
-| Evaluation | Headless Chromium interaction probe + independent `muse-ember-1.1-free` vision-model frame audit, excluded from the agent's $5.00 budget |
+| Evaluation | Headless Chromium interaction probe + strict independent `muse-ember-1.1-free` vision audit (one audit per result; free-tier limits apply) |
 
-### OpenCode Go allowance guard
+### Free-tier request guard
 
-OpenCode Go paid models share one allowance. Public limits ([docs](https://opencode.ai/docs/console/go/)):
+Active routes are free OpenCode Console models (`big-pickle`, `deepseek-v4.1-flash-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`, `mimo-v2.6-flash-free`, `nemotron-3.5-lightning-free`, `nemotron-3.5-super-vl-free`, `subq-savant-1.4-free`). Free-tier daily request caps are enforced by OpenCode Console and are not numerically published; SubQ Savant 1.4 Free has its own daily request limit. See the [OpenCode Console models docs](https://opencode.ai/docs/console/models/).
 
-- **5-hour rolling limit:** 20% of the monthly allowance, starting with first use in the window.
-- **Weekly limit:** 50% of the monthly allowance, resets Monday 00:00 UTC.
-- **Monthly limit:** 100% of the allowance, resets with the billing cycle.
+The runner respects these limits without bypassing them:
 
-The runner reads the usage endpoint (`https://opencode.ai/inference/go/v1/usage`) with the local OpenCode Go key and never prints that key. It enforces safety guards so benchmark work does not exhaust the shared allowance:
+- One agent at a time, one fresh workspace per model.
+- One attempt per model per UTC day. Failed or rate-limited attempts are not automatically retried the same day.
+- It monitors the session log for HTTP `429` / `FreeUsageLimitError` / free usage limit errors, stops the agent immediately, records metadata/logs and pauses all remaining free runs until the next UTC day resets.
+- No paid model fallback and no paid OpenCode Go allowance use. The independent free judge (`opencode/muse-ember-1.1-free`) is attempted once per result; if it hits a free-tier limit, the report records the limit rather than retrying into a cap.
+- The $5.00 safety cap remains enforced from local session cost history; actual free-route spend is recorded as $0.
+- If a run is paused by a free-tier limit, wait for the UTC reset and resume remaining models. Never bypass the guard or add a paid model to finish a run.
 
-- Paid runs start only when rolling usage is below **70%** and weekly usage is below **40%**.
-- During a paid run it stops the agent at rolling **85%** or weekly **48%**, whichever comes first with the $5.00 budget cap.
-- Free model routes such as `opencode-go/subq-savant-1.4-free` are exempt from the paid allowance guard and cost $0.
-
-If a run is paused by the guard, wait until the usage window resets or switch the proposed entry to a genuinely free route (record that fact in `models.json` and the UI). Do not bypass the guard to finish a run. Check current status with `node benchmark/usage.mjs`.
+`node benchmark/usage.mjs` still reports the paid OpenCode Go usage meters for reference (and never prints keys), but free routes do not draw on that paid allowance.
 
 ## Local setup
 
@@ -63,16 +62,16 @@ Do not run two agents or a Chromium evaluation while an agent is building: the r
 node benchmark/run-benchmark.mjs --work /work/bench
 
 # Run one or selected slugs only
-node benchmark/run-benchmark.mjs --work /work/bench --only glm-5.4,subq-savant-1.4
+node benchmark/run-benchmark.mjs --work /work/bench --only big-pickle,subq-savant-1.4-free
 
 # Re-evaluate existing results without running agents
 node benchmark/run-benchmark.mjs --work /work/bench --rescore
 
 # Evaluate one result directly (browser + visual judge)
-node benchmark/evaluate.mjs --slug glm-5.4
+node benchmark/evaluate.mjs --slug big-pickle
 
 # Run only the visual judge against existing frames
-node benchmark/visual-judge.mjs --slug glm-5.4
+node benchmark/visual-judge.mjs --slug big-pickle
 
 # Rebuild leaderboard data and website copies without running anything
 node benchmark/publish.mjs --threadrun /work/threadrun
@@ -80,8 +79,8 @@ node benchmark/publish.mjs --threadrun /work/threadrun
 
 Runner behavior:
 
-1. Skips already scored runs; adopts a complete game already under `$BENCH_WORK_DIR/runs/<slug>/index.html`; otherwise invokes `opencode run` for the entry.
-2. Tracks metered session cost in the local OpenCode database plus OpenCode Go rolling/weekly usage. It stops at `$5.00` or the allowance stop guard, and records the reason, tokens and spend in metadata.
+1. Skips already scored runs; adopts a complete game already under `$BENCH_WORK_DIR/runs/<slug>/index.html`; otherwise invokes `opencode run` for the free-route entry, one at a time.
+2. Tracks metered session cost from the local OpenCode database and enforces a `$5.00` safety cap plus the free-tier one-attempt-per-UTC-day cadence; it stops immediately on HTTP `429` / `FreeUsageLimitError` and pauses remaining free runs until the UTC reset. No paid fallback is permitted. Failed/rate-limit reasons are recorded in logs and metadata.
 3. Copies the deliverable to `results/<slug>/` (excluding `node_modules` and caches), runs `benchmark/evaluate.mjs`, then updates `data/agents.*`, README tables and the Threadrun copies via `benchmark/publish.mjs`.
 
 Useful environment variables: `BENCH_WORK_DIR`, `OPENCODE_BIN`, `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH`, `VISUAL_JUDGE_MODEL` (default `opencode/muse-ember-1.1-free`, a free vision route; evaluator time is outside the agent budget), `THREADRUN_DIR`, `BENCH_MAX_ATTEMPTS`, `OPENCODE_DB`, `OPENCODE_AUTH_FILE`.
@@ -97,10 +96,10 @@ Proposed entries must end with a playable game and automated score. If a model f
 
 ## Evaluation and scoring changes
 
-- Runtime probe: `benchmark/evaluate.mjs` loads `results/<slug>/index.html` via `file://`, starts a race, holds throttle and steering, checks mobile 390×844 and Web Audio, writes frames and calls `benchmark/visual-judge.mjs`.
-- Visual audit: `muse-ember-1.1-free` reviews `menu.png`, `race-start.png`, `gameplay.png`, close-up car crops `car-a.png`/`car-b.png`, `steer-right.png` and `mobile.png`; its JSON verdict is stored in `evaluation/visual-judge.json`. It can cap builds with broken cars, wrong wheel rotation/steering, no throttle motion, a car deep off-road, or mismatched menu/race visuals.
+- Runtime probe: `benchmark/evaluate.mjs` loads `results/<slug>/index.html` via `file://`, starts a race, holds throttle and steering, checks mobile 390×844 and Web Audio, writes `menu.png`, `race-start.png`, `gameplay.png`, `motion.png` (later still under throttle), `drive-later.png`, `steer-right.png`, close-up car crops `car-a.png`/`car-b.png`, and `mobile.png`, then calls `benchmark/visual-judge.mjs`.
+- Visual audit v2: `muse-ember-1.1-free` reviews all rendered frames and returns a strict JSON verdict on gameplay recognizability/functionality, camera sanity, menu/race consistency, car-on-road placement, throttle motion, vehicle geometry, car body completeness (roofs/glass/panels/wheels), finished shaders/materials, complete visible objects, wheel rotation axis and roll direction, wheel steering plausibility, steering response and 0–10 graphics/vehicle/scene/UI scores. Its one-shot verdict is stored in `evaluation/visual-judge.json`. It strictly caps incomplete car bodies (max 55), wrong-axis/frozen wheels (max 50), incomplete shaders (max 60), incomplete/floating objects (max 55), implausible steering (max 55), broken steering response (max 55), no throttle motion (max 55), off-road car (-4), menu/race mismatch (max 70 and -4), and low quality scores.
 - Deterministic scoring: `benchmark/scoring.mjs` maps static/runtime/vision evidence to the eight rubric dimensions, caps and penalties in `benchmark/rubric.md`.
-- After changing scoring, run `node benchmark/run-benchmark.mjs --work /work/bench --rescore` for all runs; never edit a published score by hand.
+- After changing scoring, run `node benchmark/run-benchmark.mjs --work /work/bench --rescore` for existing runs; never edit a published score by hand.
 
 ## Website and Threadrun sync
 
@@ -112,7 +111,7 @@ Proposed entries must end with a playable game and automated score. If a model f
 
 ## Pull request checklist
 
-- [ ] `opencode` harness and run conditions unchanged for existing entries; new runs enforced by budget and allowance guards.
+- [ ] Active roster contains free routes only; `opencode` harness and run conditions unchanged for every entry; free-tier one-attempt-per-UTC-day and stop-on-rate-limit guards intact.
 - [ ] No API keys, auth files, credentials or generated caches in the diff.
 - [ ] `results/<slug>/` has standalone `index.html`, source, README, screenshot, `metadata.json`, `evaluation/evaluation.json`, evidence frames and `visual-judge.json` (or a documented failure).
 - [ ] `node --check benchmark/*.mjs assets/benchmark.js` passes.

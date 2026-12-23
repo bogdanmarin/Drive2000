@@ -17,7 +17,7 @@
  *   node benchmark/publish.mjs --threadrun /work/threadrun
  *   node benchmark/publish.mjs --no-threadrun
  */
-import { existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, statSync, rmSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -100,6 +100,7 @@ function buildRun(run) {
     status,
     proposed: !!run.proposed,
     baseline: !!run.existing || !run.proposed,
+    freeRoute: !!run.freeRoute || /-free$/i.test(String(run.modelId || '')) || /(^|\/)big-pickle$/i.test(String(run.modelId || '')),
     result: metadata.result || run.result || 'Route 2000 — Normandie',
     summary: metadata.summary || run.summary || '',
     game: hasGame ? `results/${run.slug}/index.html` : null,
@@ -167,8 +168,9 @@ const data = {
   schema: 2,
   updated: new Date().toISOString().slice(0, 10),
   prompt: config.prompt,
-  promptVersion: 'v1',
+  promptVersion: config.promptVersion || 'v2',
   rubric: 'benchmark/rubric.md',
+  rubricVersion: config.rubricVersion || 'v2',
   harness: config.harness,
   evaluation: config.evaluation,
   constraints: config.constraints || null,
@@ -252,6 +254,25 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
       thumbUrl,
       sourceUrl: run.source ? `https://github.com/bogdanmarin/Drive2000/tree/main/${run.source.replace(/\/$/, '')}` : null,
     });
+  }
+  const validSlugs = new Set(runs.map((run) => run.slug));
+  const validShots = new Set();
+  for (const entry of readdirSync(gamesDir)) {
+    if (!entry.endsWith('.html')) continue;
+    const slug = entry.slice(0, -5);
+    if (!validSlugs.has(slug)) rmSync(join(gamesDir, entry), { force: true });
+  }
+  for (const entry of readdirSync(shotsDir)) {
+    const slug = entry.replace(/\.(png|jpe?g|webp)$/i, '');
+    if (/\.(png|jpe?g|webp)$/i.test(entry) && !validSlugs.has(slug)) rmSync(join(shotsDir, entry), { force: true });
+  }
+  for (const slug of validSlugs) {
+    const thumb = runs.find((run) => run.slug === slug)?.thumbnail;
+    if (thumb) validShots.add(slug);
+  }
+  // Remove legacy baseline copies when no current baseline exists.
+  if (!runs.some((run) => run.baseline)) {
+    for (const legacy of ['route2000.html']) rmSync(join(benchRoot, legacy), { force: true });
   }
   const tData = {
     ...data,

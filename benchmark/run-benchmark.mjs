@@ -20,7 +20,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSy
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
-import { defaultConfig, getRunCost, fetchGoUsage, checkStartGuard, checkStopGuard, safeUsageSummary, isFreeRoute } from './budget.mjs';
+import { defaultConfig, getRunCost, fetchGoUsage, checkStartGuard, checkStopGuard, safeUsageSummary, isFreeRoute, utcDayKey, nextUtcMidnightIso, isFreeLimitText } from './budget.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const configPath = join(root, 'benchmark', 'models.json');
@@ -50,17 +50,18 @@ Options:
   --work <dir>       Work directory (default: $BENCH_WORK_DIR or <tmp>/route2000-bench)
   --only <slugs>     Comma-separated run slugs to process
   --timeout <sec>    Override per-agent timeout (default: 2400)
-  --attempts <n>     Attempts when no game is delivered (default: 2)
+  --attempts <n>     Attempts when no game is delivered (free routes use 1)
   --rescore          Re-evaluate existing results without re-running agents
   --skip-evaluate    Run/copy agents only, do not score
   --no-publish       Do not refresh website data after each run
   --force-lock       Ignore a stale runner lock
   --list             List configured runs and exit
 
-Budget guards:
-  Every run has a $5.00 model-API cap across retries. Paid OpenCode Go runs start only with
-  rolling usage <70% and weekly usage <40%, and stop at 85% rolling or 48% weekly.
-  Run `node benchmark/usage.mjs` to inspect the shared allowance without printing keys.
+Free-tier guard:
+  Active routes are free only; a $5.00 safety cap remains on session cost.
+  One attempt per model per UTC day; stop immediately on HTTP 429 /
+  FreeUsageLimitError and pause remaining models until the UTC day resets.
+  Run node benchmark/usage.mjs to inspect paid Go usage (not used by free routes).
 
 Environment:
   BENCH_WORK_DIR     Default work directory (use a disk-backed path, not a tiny /tmp)
@@ -75,6 +76,7 @@ const workDir = resolve(String(args.work || process.env.BENCH_WORK_DIR || join(t
 const runsWork = join(workDir, 'runs');
 const logsDir = join(workDir, 'logs');
 const tmpRoot = join(workDir, 'tmp');
+const freeStatePath = join(workDir, 'free-tier-state.json');
 const opencodeBin = process.env.OPENCODE_BIN || 'opencode';
 const defaultConstraints = defaultConfig();
 const constraints = {
@@ -132,6 +134,23 @@ function acquireLock() {
 
 function readJson(file, fallback = null) {
   try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return fallback; }
+}
+
+function readFreeState() {
+  const state = readJson(freeStatePath, { days: {}, blockedUntil: null }) || { days: {}, blockedUntil: null };
+  if (!state.days || typeof state.days !== 'object') state.days = {};
+  return state;
+}
+
+function writeFreeState(state) {
+  mkdirSync(workDir, { recursive: true });
+  writeFileSync(freeStatePath, JSON.stringify(state, null, 2) + '\n');
+}
+
+function freeDayState(state, day = utcDayKey()) {
+  if (!state.days[day]) state.days[day] = { started: {}, rateLimited: false, reason: null };
+  if (!state.days[day].started) state.days[day].started = {};
+  return state.days[day];
 }
 
 function validGameFile(file) {
@@ -345,6 +364,11 @@ async function runAgent(run, attempt) {
       if (ticks++ % 5 === 0) {
         try { lastUsage = await fetchGoUsage(); } catch { /* use last known usage; cost guard still runs */ }
       }
+    } else if (existsSync(logPath)) {
+      try {
+        const tail = readFileSync(logPath, 'utf8').slice(-300000);
+        if (isFreeLimitText(tail)) return { stop: true, reason: 'free-tier daily request limit reached', code: 'free-limit' };
+      } catch { /* keep running */ }
     }
     return checkStopGuard({ modelId: run.modelId, config: constraints, usage: lastUsage, costUsd: cost.costUsd });
   };
@@ -371,10 +395,14 @@ async function runAgent(run, attempt) {
   log(`${slug} agent finished: exit ${result.code}${result.signal ? ` signal ${result.signal}` : ''}${exitNote} in ${Math.round(result.elapsedMs / 1000)}s · cost $${cost.costUsd.toFixed(2)}/$${budgetUsd.toFixed(2)}${finalUsage ? ` · Go rolling ${finalUsage.rolling?.percent ?? '?'}% / weekly ${finalUsage.weekly?.percent ?? '?'}%` : ''}`);
   const game = findGameInRun(runDir);
   if (game) log(`found deliverable: ${relative(workDir, game.file)} (${Math.round(statSync(game.file).size / 1024)} KB)`);
+  const logText = existsSync(logPath) ? readFileSync(logPath, 'utf8').slice(-300000) : '';
+  const rateLimited = isFreeRoute(run.modelId, constraints) && (result.stopCode === 'free-limit' || isFreeLimitText(logText));
+  if (rateLimited) log(`${slug}: free-tier daily request limit reached — pausing without retry`);
   return {
     result, game, runDir,
     cost,
     usage: safeUsageSummary(finalUsage),
+    rateLimited,
     guard: { start: startGuard, stop: result.stopReason ? { reason: result.stopReason, code: result.stopCode } : null },
   };
 }
@@ -420,7 +448,7 @@ function updateMetadata(run, gameDir, evaluation, runInfo) {
     harness: config.harness?.name || 'opencode',
     date: run.date || existing.date || new Date().toISOString().slice(0, 10),
     prompt: config.prompt,
-    promptVersion: 'v1',
+    promptVersion: config.promptVersion || 'v2',
     status: 'completed',
     result: run.result || existing.result || 'Route 2000 — Normandie',
     summary,
@@ -508,7 +536,8 @@ async function main() {
     const runs = selectedRuns();
     log(`work dir: ${workDir}`);
     log(`harness: ${config.harness?.name || 'opencode'} · timeout ${timeoutSeconds}s · attempts ${maxAttempts} · budget $${budgetUsd.toFixed(2)}/run`);
-    log(`OpenCode Go guard: start below rolling ${constraints.opencodeGo.startGuard.rollingPercent}% / weekly ${constraints.opencodeGo.startGuard.weeklyPercent}%; stop at rolling ${constraints.opencodeGo.stopGuard.rollingPercent}% / weekly ${constraints.opencodeGo.stopGuard.weeklyPercent}%`);
+    if (constraints.freeTier?.onlyFreeModels) log('free-only roster: no paid fallback; one attempt per model per UTC day; pause on 429 / FreeUsageLimitError until UTC reset');
+    else log(`OpenCode Go guard: start below rolling ${constraints.opencodeGo.startGuard.rollingPercent}% / weekly ${constraints.opencodeGo.startGuard.weeklyPercent}%; stop at rolling ${constraints.opencodeGo.stopGuard.rollingPercent}% / weekly ${constraints.opencodeGo.stopGuard.weeklyPercent}%`);
     const results = [];
     for (let index = 0; index < runs.length; index++) {
       const run = runs[index];
@@ -551,6 +580,25 @@ async function main() {
         throw new Error(`Existing baseline result is missing or incomplete at results/${slug}/index.html`);
       }
 
+      const free = isFreeRoute(run.modelId, constraints);
+      if (free) {
+        const freeState = readFreeState();
+        if (freeState.blockedUntil && Date.parse(freeState.blockedUntil) > Date.now()) {
+          const reason = `Free-tier daily request limit already reached; paused until ${freeState.blockedUntil}`;
+          log(`[${index + 1}/${runs.length}] ${slug}: PAUSED — ${reason}`);
+          results.push({ slug, status: 'paused', reason });
+          break;
+        }
+        const day = freeDayState(freeState);
+        if (day.started[slug]) {
+          log(`[${index + 1}/${runs.length}] ${slug}: already attempted today (${utcDayKey()}); free-tier one-attempt-per-day guard skips`);
+          results.push({ slug, status: 'paused', reason: 'already attempted today under free-tier cadence' });
+          continue;
+        }
+        day.started[slug] = new Date().toISOString();
+        writeFreeState(freeState);
+      }
+
       // Run the agent, unless a complete deliverable already sits in the work directory.
       const workRunDir = join(runsWork, slug);
       let game = findGameInRun(workRunDir);
@@ -560,12 +608,14 @@ async function main() {
         runInfo.adoptedWorkDir = true;
         runInfo.costUsd = getRunCost(workRunDir).costUsd;
         runInfo.budgetUsd = budgetUsd;
+        runInfo.freeRoute = free;
         game = { ...game, runDir: workRunDir };
         runInfo.agentExit = readJson(join(logsDir, `${slug}.exit.json`), null) || undefined;
       } else {
         let delivered = null;
         let paused = null;
-        for (let attempt = 1; attempt <= maxAttempts && !delivered; attempt++) {
+        const attemptsForRun = free ? 1 : maxAttempts;
+        for (let attempt = 1; attempt <= attemptsForRun && !delivered; attempt++) {
           let outcome;
           try {
             outcome = await runAgent(run, attempt);
@@ -590,9 +640,22 @@ async function main() {
             guard: outcome.guard,
             opencodeGoUsage: outcome.usage,
             harness: config.harness?.name || 'opencode',
+            freeRoute: free,
+            rateLimited: !!outcome.rateLimited,
             ...(run.variant ? { variant: run.variant } : {}),
             log: relative(root, join(logsDir, `${slug}.log`)),
           };
+          if (outcome.rateLimited) {
+            const state = readFreeState();
+            const day = freeDayState(state);
+            day.rateLimited = true;
+            day.reason = 'agent run hit the free-tier daily request limit';
+            state.blockedUntil = nextUtcMidnightIso();
+            writeFreeState(state);
+            paused = new Error(`Free-tier daily request limit reached; paused until ${state.blockedUntil}`);
+            paused.freeLimit = true;
+            break;
+          }
           if (outcome.game) delivered = { ...outcome.game, runDir: outcome.runDir };
           if (outcome.result.stopCode && outcome.result.stopCode !== 'timeout') break;
         }
@@ -600,6 +663,7 @@ async function main() {
           const reason = paused.guard?.reason || paused.message;
           log(`[${index + 1}/${runs.length}] ${slug}: PAUSED — ${reason}${paused.guard?.usage ? ` · Go rolling ${paused.guard.usage.rolling?.percent}% / weekly ${paused.guard.usage.weekly?.percent}%` : ''}`);
           results.push({ slug, status: 'paused', reason });
+          if (paused.freeLimit) break;
           continue;
         }
         if (!delivered) {
@@ -616,7 +680,7 @@ async function main() {
             harness: config.harness?.name || 'opencode',
             date: run.date || new Date().toISOString().slice(0, 10),
             prompt: config.prompt,
-            promptVersion: 'v1',
+            promptVersion: config.promptVersion || 'v2',
             status: 'failed',
             summary: run.summary || `No usable game delivered by ${run.agent}.`,
             error: msg,
@@ -646,7 +710,18 @@ async function main() {
       metadata = updateMetadata(run, repoDir, evaluation, runInfo);
       await publish();
       log(`${slug}: ${evaluation.score}/100 — ${evaluation.band}`);
+      const judgeLimited = !!evaluation.visualAudit?.rateLimited;
+      if (judgeLimited) {
+        const state = readFreeState();
+        const day = freeDayState(state);
+        day.rateLimited = true;
+        day.reason = 'visual judge hit the free-tier daily request limit';
+        state.blockedUntil = nextUtcMidnightIso();
+        writeFreeState(state);
+        log(`${slug}: visual judge hit the free-tier limit; further free runs paused until ${state.blockedUntil}`);
+      }
       results.push({ slug, status: 'completed', score: evaluation.score });
+      if (judgeLimited) break;
     }
 
     log('run summary:');

@@ -2,25 +2,26 @@
 
 **One prompt. Many agents. A playable leaderboard.**
 
-Route 2000 is an open benchmark for AI coding agents. Every proposed model gets the same clear brief — build a complete, polished, offline 3D racing game from scratch in one session — through the **opencode** harness and a fresh workspace. Each result is published as a playable build in its own folder and scored automatically against the public rubric, so visitors only need to play the games and compare models.
+Route 2000 is an open benchmark for AI coding agents. Every free-route model gets the same v2 brief — build a complete, polished, offline 3D racing game from scratch in one session — through the **opencode** harness and a fresh workspace. Paid models are not part of the active roster and there is no paid fallback. Each result is published as a playable build in its own folder and scored automatically against the public rubric, including a strict independent vision-model audit.
 
-Open **[`index.html`](index.html)** for the benchmark landing page: playable leaderboard, model specifications, prompt, evaluation method, and donation QR.
-
-![Route 2000 — baseline gameplay](results/deepseek-v4.1-flash-1214/screenshot.jpg)
+Open **[`index.html`](index.html)** for the benchmark landing page: playable leaderboard, free-route model specifications, v2 prompt, evaluation method and donation QR.
 
 ## Leaderboard
 
 <!-- LEADERBOARD:START -->
 | # | Model | Creator | Harness | Run | Result | API spend | Score | Play / source |
 | -: | --- | --- | --- | --- | --- | ---: | ---: | --- |
-| 01 | DeepSeek V4.1 Flash | DeepSeek-AI | opencode | 1214 · 2026-12-23 | Route 2000 — Normandie | $1.69 / $5 | 86/100 | [Play](results/deepseek-v4.1-flash-1214/index.html) · [source](results/deepseek-v4.1-flash-1214/) |
-| 02 | MiMo V2.6 Pro | Xiaomi MiMo | opencode | v1 · 2026-12-23 | Route 2000 — Normandie | $0.23 / $5 | 76/100 | [Play](results/mimo-v2.6-pro/index.html) · [source](results/mimo-v2.6-pro/) |
-| 03 | GLM-5.4 | Z.ai (Zhipu AI) | opencode | v1 · 2026-12-23 | Route 2000 — Normandie | $2.92 / $5 | 60/100 | [Play](results/glm-5.4/index.html) · [source](results/glm-5.4/) |
-| — | DeepSeek V4.1 Flash | DeepSeek-AI | opencode | v1 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
-| — | SubQ Savant 1.4 | Subquadratic | opencode | v1 · 2026-12-23 | Route 2000 — Normandie | free / $5 | — | — · [source](#) |
-| — | Claude Haiku 5.5 | Anthropic | opencode | v1 · 2026-12-23 | No usable deliverable | $0.10 / $5 | — | — · [source](results/claude-haiku-5-5/) |
+| 01 | Big Pickle | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 50/100 | [Play](results/big-pickle/index.html) · [source](results/big-pickle/) |
+| — | DeepSeek V4.1 Flash 1214 Free | DeepSeek-AI | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
+| — | Flint 1.1 Free | Undisclosed (OpenCode free preview) | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
+| — | Hy4 flash Free | Undisclosed (OpenCode free preview) | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
+| — | Iceman Free | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
+| — | MiMo-V2.6-Flash Free | Xiaomi MiMo | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
+| — | Nemotron 3.5 Lightning Free | NVIDIA | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
+| — | Nemotron 3.5 Super VL Free | NVIDIA | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
+| — | SubQ Savant 1.4 Free | Subquadratic | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
 
-Automated evaluator: `automated-playwright-v1`. Scores are out of 100 and reflect the public [rubric](benchmark/rubric.md); every result is scored from its delivered folder without manual review.
+Automated evaluator: `automated-playwright-v2`. Scores are out of 100 and reflect the public [rubric](benchmark/rubric.md); every result is scored from its delivered folder without manual review.
 <!-- LEADERBOARD:END -->
 
 ## Model specifications
@@ -28,51 +29,52 @@ Automated evaluator: `automated-playwright-v1`. Scores are out of 100 and reflec
 <!-- MODELS:START -->
 | Model | Creator | Parameters | Context | Released | License |
 | --- | --- | --- | --- | --- | --- |
-| **DeepSeek V4.1 Flash** | DeepSeek-AI | 763B total (552B backbone + ~196B Engram + ~14B DSpark); 8B active prefill / 16B decode | 1M tokens | 2026-09-10; 1214 checkpoint 2026-12-14 | Open weights (MIT) |
-| **MiMo V2.6 Pro** | Xiaomi MiMo | 1.02T total · 42B active (384 routed experts, 8 active) | 1M tokens | 2026-09-22 | Open weights |
-| **Claude Haiku 5.5** | Anthropic | Undisclosed (proprietary) | 1M tokens | 2026-10-07 | Proprietary |
-| **GLM-5.4** | Z.ai (Zhipu AI) | 750B (28 looped layers reused across 2 iterations; active count undisclosed) | 1M tokens | 2026-11-23 | Proprietary |
-| **SubQ Savant 1.4** | Subquadratic | Undisclosed; third-party estimate ~800B total / ~49B active (±40) | 4M tokens | 2026-12-02 | Proprietary |
+| **Big Pickle** | Undisclosed stealth model | Undisclosed (stealth preview) | Undisclosed | Free preview, 2026 | Proprietary free preview |
+| **DeepSeek V4.1 Flash 1214 Free** | DeepSeek-AI | 763B total (552B backbone + ~196B Engram + ~14B DSpark); 8B active prefill / 16B decode | 1M tokens | 2026-09-10; 1214 checkpoint 2026-12-14 | Open weights (MIT) |
+| **Flint 1.1 Free** | Undisclosed (OpenCode free preview) | Undisclosed | Undisclosed | Free preview, 2026 | Proprietary free preview |
+| **Hy4 flash Free** | Undisclosed (OpenCode free preview) | Undisclosed | Undisclosed | Free preview, 2026 | Proprietary free preview |
+| **Iceman Free** | Undisclosed stealth model | Undisclosed (stealth preview) | Undisclosed | Free preview, 2026 | Proprietary free preview |
+| **MiMo-V2.6-Flash Free** | Xiaomi MiMo | 309B total · 15B active (Mixture-of-Experts) | 1M tokens | 2026-09-21 | Open weights |
+| **Nemotron 3.5 Lightning Free** | NVIDIA | 30B total · 3B active (LatentMoE) | 1M tokens | 2026-08-11 | OpenMDW 1.1 |
+| **Nemotron 3.5 Super VL Free** | NVIDIA | 120B total · 12B active | 1M tokens | 2026-10-14 | OpenMDW 1.1 |
+| **SubQ Savant 1.4 Free** | Subquadratic | Undisclosed; third-party estimate ~800B total / ~49B active (±40) | 4M tokens | 2026-12-02 | Proprietary |
 
 All runs use the **opencode** harness with the same prompt and a fresh workspace. Model specifications are compiled from vendor documentation and model cards; see `benchmark/models.json` for sources and pricing.
 <!-- MODELS:END -->
 
 ## Run conditions and budget
 
-Every proposed model runs under the same enforced conditions, documented in `benchmark/models.json` and [`CONTRIBUTING.md`](CONTRIBUTING.md):
+Every active free-route model runs under the same enforced conditions, documented in `benchmark/models.json` and [`CONTRIBUTING.md`](CONTRIBUTING.md):
 
 | Limit | Value |
 | --- | --- |
 | Harness | `opencode` CLI, fresh workspace, one agent at a time |
-| Model API budget | **$5.00 per agent run**, tracked across retries; runner stops at the cap |
-| Wall clock | 40 minutes per attempt, up to 2 attempts sharing the budget |
+| Model API spend | **$0** — free OpenCode routes only, no paid fallback; a $5.00 per-run safety cap is still metered from local sessions |
+| Wall clock | 40 minutes; **one attempt per model per UTC day**; no automatic retry |
 | Machine | Linux x64, 2 vCPU, 2 GiB RAM, headless Chromium on SwiftShader (no GPU) |
-| Deliverable | standalone offline `index.html` plus source, README and screenshot; testing is part of the budget and clock |
-| Evaluation | automated Playwright probe + independent `muse-ember-1.1-free` vision-model frame audit (excluded from the agent's $5.00 budget) |
+| Deliverable | standalone offline `index.html` plus source, README and screenshot; testing is part of the clock |
+| Evaluation | automated Playwright probe + strict independent `muse-ember-1.1-free` vision audit (one audit per result; free-tier limits apply) |
 
-Paid models share one OpenCode Go allowance: 5-hour rolling limit is 20% of the monthly allowance, weekly limit 50% (resets Monday 00:00 UTC), monthly 100%. The runner reads the usage endpoint and never prints keys: paid runs start only below 70% rolling and 40% weekly, and stop at 85% rolling or 48% weekly. Free routes such as SubQ Savant 1.4 Free are exempt. Run `node benchmark/usage.mjs` to inspect the current meters and guard status without exposing credentials.
+Free OpenCode routes have separate daily request limits set by OpenCode Console (not numerically published; SubQ Savant 1.4 Free has its own daily request limit). The runner enforces one agent at a time and one attempt per model per UTC day, detects `FreeUsageLimitError` / HTTP 429 in the session log, and pauses remaining free runs until the UTC day resets without retrying or falling back to a paid model. Inspect paid Go usage for reference with `node benchmark/usage.mjs`; no paid Go allowance is used by the active free-only roster.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, sequential run commands, model submissions, evaluation changes and website sync rules.
 
-## The benchmark prompt
+## The benchmark prompt (v2)
 
-[`benchmark/prompt.md`](benchmark/prompt.md) is the complete, self-contained task. It asks for:
+[`benchmark/prompt.md`](benchmark/prompt.md) is the complete v2 task. It asks for:
 
 - A handcrafted 2–3 km Normandie-inspired point-to-point route (forest → farmland → half-timbered village → hills → gorge → lake-valley finish vista) with rich, believable scenery continuing past the finish line.
-- At least six original period sports cars with distinct, realistic silhouettes and balanced stats; original names and branding only.
+- At least six original period sports cars with distinct silhouettes, **complete bodies** (roofs, glass, panels, bumpers, lights and four attached round wheels) and correct wheel transforms — wheels rotate only around their axle in the travel direction and front wheels steer plausibly.
+- **Finished shaders and materials on every visible surface** and **complete, grounded objects** — no placeholder/debug surfaces, missing faces, holes, floating or half-built scenery.
 - Enjoyable handling, AI opponents, difficulty levels, car-to-car and **real scenery collisions** (solid rocks/trees/buildings, soft foliage, knockable props, no invisible walls), and a complete race loop from garage to results and back.
 - Wind-swept grass, reeds and leaves; visible wildlife; layered synthesized car audio and region-aware nature ambience.
 - A standalone, offline `index.html` that runs from `file://`, with mobile touch controls, robust startup/error handling, LOW_FX fallback and no console errors.
 
-Each result is evaluated automatically in headless Chromium and scored out of 100 across eight dimensions. Scores, evidence screenshots and per-check notes are produced by [`benchmark/evaluate.mjs`](benchmark/evaluate.mjs), [`benchmark/scoring.mjs`](benchmark/scoring.mjs) and an independent vision-model frame audit from [`benchmark/visual-judge.mjs`](benchmark/visual-judge.mjs) using Muse Ember 1.1 Free (not a benchmarked model), with no human review step — see [`benchmark/rubric.md`](benchmark/rubric.md).
+Each result is evaluated automatically in headless Chromium and scored out of 100 across eight dimensions. The v2 evaluator captures menu, race-start, throttle-motion, later-driving, car close-up, steering and mobile frames. Scores, evidence screenshots and per-check notes are produced by [`benchmark/evaluate.mjs`](benchmark/evaluate.mjs), [`benchmark/scoring.mjs`](benchmark/scoring.mjs) and the strict independent vision audit from [`benchmark/visual-judge.mjs`](benchmark/visual-judge.mjs) using Muse Ember 1.1 Free (not a benchmarked model), with no human review step. The audit strictly caps incomplete car bodies, missing roofs/parts, wrong-axis/frozen wheels, incomplete shaders, incomplete or floating objects, broken camera/gameplay and steering, and menu/race mismatches — see [`benchmark/rubric.md`](benchmark/rubric.md).
 
-## Baseline result
+## Free-route cohort
 
-**[Play Route 2000 — Normandie](results/deepseek-v4.1-flash-1214/index.html)** (single 611 KB offline HTML, no server needed).
-
-- **Model:** DeepSeek V4.1 Flash · **Run:** 1214 · **Model ID:** `opencode-go/deepseek-v4.1-flash`
-- Folder: [`results/deepseek-v4.1-flash-1214/`](results/deepseek-v4.1-flash-1214/) — standalone build, source, build script, screenshot, `metadata.json` and `README.md`.
-- An earlier baseline snapshot (three cars, no scenery physics, static nature). It is preserved as the first leaderboard run; its known gaps against prompt v1 are listed in the result README.
+Active runs: `big-pickle`, `deepseek-v4.1-flash-free`, `flint-1.1-free`, `hy4-flash-free`, `iceman-free`, `mimo-v2.6-flash-free`, `nemotron-3.5-lightning-free`, `nemotron-3.5-super-vl-free` and `subq-savant-1.4-free`. All run with prompt v2 on the `opencode` harness in fresh workspaces. Results are published under `results/<slug>/` only when the model delivers a usable standalone game; see the generated leaderboard above for current status, scores and playable builds.
 
 ## Powered by Threadrun
 
@@ -96,8 +98,8 @@ benchmark/run-benchmark.mjs     sequential runner: run agent → evaluate → pu
 benchmark/evaluate.mjs          headless Chromium evaluator + evidence screenshots
 benchmark/scoring.mjs           deterministic source/runtime scoring checks and vision caps
 benchmark/visual-judge.mjs      independent vision-language model frame audit (muse-ember-1.1-free via opencode)
-benchmark/budget.mjs            OpenCode Go usage guard + $5 per-run budget metering
-benchmark/usage.mjs             read usage meters and guard status without printing keys
+benchmark/budget.mjs            free-tier limit detection + $5 per-run safety cap metering
+benchmark/usage.mjs             read paid Go usage meters and guard status without printing keys (reference only)
 CONTRIBUTING.md                 contribution, run and website-sync guide
 benchmark/publish.mjs           publishes leaderboard data, README and Threadrun copies
 benchmark/register.mjs          legacy helper to manually register a run
@@ -113,12 +115,12 @@ Each `results/<model-slug>/` folder is self-contained: `index.html` is the playa
 2. Run it sequentially through the same harness, then evaluate and publish it automatically:
 
 ```bash
-node benchmark/run-benchmark.mjs --work /work/bench --only my-model-v1
+node benchmark/run-benchmark.mjs --work /work/bench --only my-free-model-v2
 ```
 
-The runner gives the model [`benchmark/prompt.md`](benchmark/prompt.md) in an empty workspace through the `opencode` CLI, adopts the delivered game into `results/<slug>/`, runs `benchmark/evaluate.mjs` in headless Chromium, writes `metadata.json`, and refreshes the leaderboard, README tables and Threadrun copies. Runs execute one at a time and resume automatically: completed runs are skipped, complete work-directory deliverables are adopted, and missing runs are launched sequentially. On the low-memory benchmark machine the work directory stays on disk at `/work/bench`.
+The runner gives the model [`benchmark/prompt.md`](benchmark/prompt.md) v2 in an empty workspace through the `opencode` CLI, adopts the delivered game into `results/<slug>/`, runs `benchmark/evaluate.mjs` in headless Chromium, writes `metadata.json`, and refreshes the leaderboard, README tables and Threadrun copies. Runs execute one at a time on free routes only: one attempt per model per UTC day, stop and pause on HTTP 429 / `FreeUsageLimitError`, no paid fallback. Completed runs are skipped; complete work-directory deliverables are adopted; remaining free runs wait for the UTC reset. On the low-memory benchmark machine the work directory stays on disk at `/work/bench`.
 
-To score existing results again without re-running agents: `node benchmark/run-benchmark.mjs --work /work/bench --rescore`. To re-run only a missing/failed model: `--only <slug>`. Never hand-edit a score; change scoring logic in `scoring.mjs`/`rubric.md` and rescore all runs.
+To score existing results again without re-running agents: `node benchmark/run-benchmark.mjs --work /work/bench --rescore`. To run only a missing/failed free model next UTC day: `--only <slug>`. Never hand-edit a score; change scoring logic in `scoring.mjs`/`rubric.md` and rescore all runs.
 
 ### Landing page and GitHub Pages
 

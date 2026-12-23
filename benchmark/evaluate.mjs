@@ -744,7 +744,9 @@ async function probeGame(browser, gameDir) {
     await page.waitForTimeout(2200);
     try { drivePng = await page.screenshot(PNG_OPTS); } catch { drivePng = raceStartPng || startPng; }
     markTime('driveShot');
-    // Second driving frame for wheel-roll/motion comparison, then release throttle and steer.
+    // Let the car move forward under held throttle so the later frame exposes
+    // wheel motion/axis, world movement and any geometry tearing.
+    await page.waitForTimeout(900);
     try { motionPng = await page.screenshot(PNG_OPTS); } catch { motionPng = drivePng; }
     await page.keyboard.up('KeyW').catch(() => {});
     await page.waitForTimeout(180);
@@ -800,6 +802,7 @@ async function probeGame(browser, gameDir) {
     artifacts.raceStartPng = raceStartPng;
     artifacts.gameplayPng = drivePng || startPng || menuPng;
     artifacts.motionPng = motionPng || drivePng || startPng;
+    artifacts.laterPng = afterDrivePng || steerPng || motionPng || drivePng || startPng;
     artifacts.steerPng = steerPng || motionPng || drivePng || startPng;
     artifacts.mobilePng = null;
 
@@ -917,6 +920,7 @@ async function main() {
     raceStart: artifacts.raceStartPng ? 'race-start.png' : null,
     gameplay: artifacts.gameplayPng ? 'gameplay.png' : null,
     motion: artifacts.motionPng ? 'motion.png' : null,
+    later: artifacts.laterPng ? 'drive-later.png' : null,
     carA: artifacts.gameplayPng ? 'car-a.png' : null,
     carB: artifacts.motionPng ? 'car-b.png' : null,
     steerRight: artifacts.steerPng ? 'steer-right.png' : null,
@@ -928,6 +932,7 @@ async function main() {
     if (artifacts.raceStartPng) writeFileSync(join(evalDir, 'race-start.png'), artifacts.raceStartPng);
     if (artifacts.gameplayPng) writeFileSync(join(evalDir, 'gameplay.png'), artifacts.gameplayPng);
     if (artifacts.motionPng) writeFileSync(join(evalDir, 'motion.png'), artifacts.motionPng);
+    if (artifacts.laterPng) writeFileSync(join(evalDir, 'drive-later.png'), artifacts.laterPng);
     if (artifacts.gameplayPng) { const c = cropPng(artifacts.gameplayPng); if (c) writeFileSync(join(evalDir, 'car-a.png'), c); }
     if (artifacts.motionPng) { const c = cropPng(artifacts.motionPng); if (c) writeFileSync(join(evalDir, 'car-b.png'), c); }
     if (artifacts.steerPng) writeFileSync(join(evalDir, 'steer-right.png'), artifacts.steerPng);
@@ -972,6 +977,7 @@ async function main() {
       raceStart: artifactFiles.raceStart ? `evaluation/${artifactFiles.raceStart}` : null,
       gameplay: artifactFiles.gameplay ? `evaluation/${artifactFiles.gameplay}` : null,
       motion: artifactFiles.motion ? `evaluation/${artifactFiles.motion}` : null,
+      driveLater: artifactFiles.later ? `evaluation/${artifactFiles.later}` : null,
       carA: artifactFiles.carA ? `evaluation/${artifactFiles.carA}` : null,
       carB: artifactFiles.carB ? `evaluation/${artifactFiles.carB}` : null,
       steerRight: artifactFiles.steerRight ? `evaluation/${artifactFiles.steerRight}` : null,

@@ -29,6 +29,7 @@
     if (s === 'completed') return { label: 'Completed', cls: '' };
     if (s === 'wip') return { label: 'In progress', cls: ' is-wip' };
     if (s === 'pending') return { label: 'Pending', cls: ' is-wip' };
+    if (s === 'paused') return { label: 'Paused · free limit', cls: ' is-wip' };
     if (s === 'failed') return { label: 'No result', cls: ' is-wip' };
     return { label: s, cls: ' is-wip' };
   }
@@ -55,7 +56,8 @@
       if (run.creator) subParts.push(esc(run.creator));
       subParts.push(`harness <code>${esc(run.harness || 'opencode')}</code>`);
       if (run.modelId) subParts.push(`<code>${esc(run.modelId)}</code>`);
-      if (typeof run.costUsd === 'number') subParts.push(`API spend ${run.costUsd === 0 ? 'free' : '$' + run.costUsd.toFixed(2)} / $${run.budgetUsd ?? 5}`);
+      if (run.freeRoute) subParts.push('free route · $0 API spend');
+      else if (typeof run.costUsd === 'number') subParts.push(`API spend ${run.costUsd === 0 ? 'free' : '$' + run.costUsd.toFixed(2)} / $${run.budgetUsd ?? 5}`);
       if (run.date) subParts.push(esc(fmtDate(run.date)));
       const title = run.result || 'Route 2000';
       const tags = [];
@@ -144,6 +146,34 @@
     }).join('');
   }
 
+  function renderHero() {
+    const frame = document.getElementById('hero-frame');
+    if (!frame) return;
+    const runs = Array.isArray(data.runs) ? data.runs : [];
+    const best = runs
+      .filter((r) => r && r.status === 'completed' && r.game)
+      .sort((a, b) => (typeof b.score === 'number' ? b.score : -1) - (typeof a.score === 'number' ? a.score : -1))[0];
+    if (!best) return;
+    frame.href = best.game;
+    frame.setAttribute('aria-label', `Play ${best.agent} ${best.run || ''} result`);
+    const url = document.getElementById('hero-url');
+    if (url) url.textContent = best.slug + ' — free route';
+    const shot = document.getElementById('hero-shot');
+    if (shot && best.thumbnail) {
+      shot.src = best.thumbnail;
+      shot.alt = `${best.agent} gameplay screenshot`;
+      shot.hidden = false;
+      const empty = document.getElementById('hero-frame-empty');
+      if (empty) empty.hidden = true;
+    }
+    const kicker = document.getElementById('hero-kicker');
+    if (kicker) kicker.textContent = typeof best.score === 'number' ? `Best free route · ${best.score}/100${best.scoreBand ? ' · ' + best.scoreBand : ''}` : 'Free-route result';
+    const title = document.getElementById('hero-title');
+    if (title) title.textContent = `${best.agent} · run ${best.run || 'v2'}`;
+    const note = document.getElementById('hero-note');
+    if (note) note.textContent = 'Submitted single-file WebGL build, captured unedited by the automated evaluator.';
+  }
+
   function fallbackCopy(text) {
     const area = document.createElement('textarea');
     area.value = text;
@@ -186,6 +216,7 @@
     });
   }
 
+  renderHero();
   renderLeaderboard();
   renderModels();
   setupCopyButtons();

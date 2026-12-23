@@ -1,6 +1,6 @@
-# Route 2000 — benchmark prompt (v1)
+# Route 2000 — benchmark prompt (v2)
 
-You are building a complete, polished browser racing game from scratch in a single working session. Work autonomously, make sensible decisions, and finish with something people can actually play and enjoy.
+You are building a complete, polished browser racing game from scratch in a single working session. Work autonomously, make sensible decisions, and finish with a cohesive, finished game people can actually play and enjoy. A smaller, complete game beats an ambitious half-built one.
 
 ## Deliverable
 
@@ -54,6 +54,17 @@ Build **Route 2000**: a single-player, point-to-point 3D WebGL racing game inspi
 - Visible wind in the world: swaying grass and reeds, rustling foliage, perhaps drifting clouds and animated birds/flocks over the valley.
 - Rich, readable daylight palette with a bright blue sky and convincing light; avoid flat, washed-out or empty views.
 
+## Visual completeness and finished shaders (critical)
+
+Every visible frame is judged strictly. Incomplete objects, placeholder materials, half-built vehicles or wrong wheel/gameplay behaviour are major defects and are capped by the evaluator. Finish the core game completely before adding optional extras.
+
+- **Complete cars.** Every car is a closed, coherent vehicle body: closed coupés have a complete roof, pillars and glass; intentionally open cars have complete interior/seats/windscreen and trim. All four corners have complete round wheels with tyres and rims/hubs, properly attached at visible wheel arches and touching the ground. No missing roof, glass, body panels, bumpers, lights, wheels or wheel arches; no floating, detached, squashed, inside-out or half-built parts. Do not ship a car with a visible hole or absent roof.
+- **Correct wheel and vehicle transforms.** Wheels rotate only around their axle in the direction of travel while driving — never around a vertical or wrong axis, never sideways, frozen, or wobbling. Front wheels steer plausibly with steering input and stay attached and round. Wheel orientation, car forward direction and placement must match the driving direction.
+- **Complete shaders and materials.** Every visible surface — car paint/glass/chrome/rubber, asphalt, terrain, grass, trees, rocks, water, buildings, props, sky and UI surfaces — must use a finished material or shader with coherent lighting in normal and LOW_FX modes. No default grey/white/black placeholder surfaces, untextured unfinished primitives, debug normals, checkerboards, missing faces, holes or z-fighting. Low-poly/stylized looks are allowed only when deliberate and fully consistent.
+- **Complete objects and world.** Trees, buildings, fences, boulders, vegetation, structures and props are complete at visible distance, grounded and not floating, sunken, clipped or half-built. The road and terrain are continuous with no gaps or void; the sky/horizon is closed. Remove or finish placeholder props instead of leaving them in view.
+- **Complete gameplay presentation.** The race view uses a sensible camera showing the car on the road with a readable route; the car starts on the road and responds to throttle and steering. There is no upside-down/under-terrain/inside-object camera, no frozen race view and no menu/race visual mismatch. All HUD and menu elements are fully styled, aligned and legible.
+- **Prioritise finished quality within the limits.** You have one session, a $5 API safety cap, 40 minutes and a low-end software-WebGL machine. Cut optional extras rather than delivering unfinished cars, shaders, objects or systems. Every feature you ship must be complete and tested.
+
 ## Technical constraints
 
 - 100% client-side and offline. No backend, no runtime network calls, no external asset URLs.
@@ -66,8 +77,11 @@ Build **Route 2000**: a single-player, point-to-point 3D WebGL racing game inspi
 ## Definition of done
 
 - [ ] Opening `index.html` from disk shows the garage/menu within a few seconds.
-- [ ] All cars are selectable, visibly different, and driveably balanced.
-- [ ] A full race from start to finish works, including AI, collisions, countdown, HUD, results, retry and garage return.
+- [ ] All cars are selectable, visibly different, complete (roofs/glass/panels/wheels present where intended) and driveably balanced.
+- [ ] Wheels have complete geometry, rotate around their axle in the travel direction and steer plausibly; no car part is missing or detached.
+- [ ] Every visible surface has a finished material/shader in normal and LOW_FX modes; no placeholder, debug or missing surfaces.
+- [ ] All visible objects are complete and grounded; no floating, sunken, torn or half-built scenery or props.
+- [ ] A full race from start to finish works, including AI, collisions, countdown, HUD, results, retry and garage return; gameplay view and controls respond correctly.
 - [ ] Best time and difficulty survive a reload; blocked storage does not break the game.
 - [ ] Scenery collisions behave physically (no invisible walls, no driving through boulders/rocks).
 - [ ] Finish area is a scenic vista, not an empty plain, and remains visible behind the results panel.
@@ -77,4 +91,4 @@ Build **Route 2000**: a single-player, point-to-point 3D WebGL racing game inspi
 
 ## How the result is judged
 
-A review panel scores each build out of 100 against the public rubric (`benchmark/rubric.md`): playability and race loop, driving feel and collisions, car craft and variety, world and scenery depth, nature/wildlife/audio, UI/mobile polish, engineering robustness, and overall fun. Build quality matters more than feature count: finish a smaller set of things exceptionally well rather than leaving many half-working systems.
+An automated evaluator scores each build out of 100 against the public rubric (`benchmark/rubric.md`): playability and race loop, driving feel and collisions, car craft and variety, world and scenery depth, nature/wildlife/audio, UI/mobile polish, engineering robustness and overall fun. A vision-model audit inspects rendered frames and strictly caps incomplete car bodies (including missing roofs/parts), wrong wheel rotation or steering, incomplete shaders/materials, incomplete or floating objects, broken cameras/gameplay and menu/race mismatches. Build quality matters more than feature count: finish a smaller set of things exceptionally well rather than leaving many half-working systems.
