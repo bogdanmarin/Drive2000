@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c2f52">
+<title>Route 2000 — Normandie point-to-point racer</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="menu" class="overlay">
+  <div class="brand">
+    <div class="brand-stripe"></div>
+    <div><h1>ROUTE 2000</h1><div class="sub">Normandie · Point-to-point · 2,97 km</div></div>
+  </div>
+  <div class="menu-panel">
+    <div class="menu-top">
+      <div class="car-cards" id="carCards"></div>
+      <div class="car-detail" id="carDetail"></div>
+    </div>
+    <div class="menu-bottom">
+      <div class="pills" id="diffPills"></div>
+      <button class="btn-primary" id="startBtn">Start race</button>
+      <div class="best-line" id="bestLine"></div>
+      <div class="help">
+        <span><b>Drive</b> <kbd>W</kbd><kbd>↑</kbd> throttle · <kbd>S</kbd><kbd>↓</kbd> brake / reverse · <kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> steer · <kbd>Space</kbd> handbrake</span>
+        <span><b>Game</b> <kbd>C</kbd> camera · <kbd>R</kbd> reset to road · <kbd>M</kbd> mute · <kbd>Esc</kbd> pause</span>
+        <span><b>Touch</b> on-screen steering, gas, brake and handbrake appear automatically</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div class="progress"><div class="fill" id="progressFill"></div><div class="flag"></div><div id="progressDots"></div></div>
+  <div class="hud-top">
+    <div class="pos-box"><span class="lbl">Pos</span><span id="posNum">4</span><small id="posTotal">/4</small></div>
+    <div class="times"><div id="raceTime">0:00.00</div><div class="bt" id="bestTime">Best --:--.--</div></div>
+    <div class="section-name" id="sectionName">Forêt de la Hêtre</div>
+  </div>
+  <div class="hud-buttons">
+    <button id="btnSound" title="Mute (M)">♪</button>
+    <button id="btnCam" title="Camera (C)">Cam</button>
+    <button id="btnReset" title="Reset to road (R)">Rst</button>
+    <button id="btnPause" title="Pause (Esc)">❚❚</button>
+  </div>
+  <canvas id="minimap" width="340" height="340"></canvas>
+  <div class="hud-bottom">
+    <div class="dash">
+      <div class="speed"><span id="speedVal">0</span><small>km/h</small></div>
+      <div class="gear"><span id="gearVal">1</span><small>Gear</small></div>
+      <div class="rpm"><div class="bar" id="rpmBar"></div><div class="redline"></div></div>
+    </div>
+  </div>
+  <div id="hint" class="hidden">Press <b>R</b> to reset to the road</div>
+</div>
+<div id="touch" class="hidden">
+  <div class="tc tc-l"><button class="tcbtn" id="tcLeft">◀</button><button class="tcbtn" id="tcRight">▶</button></div>
+  <div class="tc tc-r"><button class="tcbtn small" id="tcHB">HB</button><button class="tcbtn brk" id="tcBrake">BRAKE</button><button class="tcbtn gas" id="tcGas">GAS</button></div>
+</div>
+
+<div id="countdown" class="overlay hidden"><div id="countNum">3</div></div>
+
+<div id="pause" class="overlay hidden">
+  <div class="panel">
+    <h2>Paused</h2><div class="sub">Route 2000</div>
+    <div class="row">
+      <button class="btn-primary" id="resumeBtn">Resume</button>
+      <button class="btn-secondary" id="restartBtn">Restart</button>
+      <button class="btn-secondary" id="garageBtn">Garage</button>
+    </div>
+  </div>
+</div>
+
+<div id="results" class="panel hidden">
+  <h2>Arrivée</h2><div class="sub" id="resSub">Belvédère des Bruyères</div>
+  <div class="big-pos"><span id="resPos">1</span><span id="resPosTxt">st place</span></div>
+  <div class="res-grid">
+    <span>Time</span><span id="resTime">0:00.00</span>
+    <span>Gap to winner</span><span id="resGap">—</span>
+    <span>Car</span><span id="resCar">—</span>
+    <span>Difficulty</span><span id="resDiff">—</span>
+  </div>
+  <div class="newbest hidden" id="resNewBest">New best time</div>
+  <table id="resTable"></table>
+  <div class="row">
+    <button class="btn-primary" id="againBtn">Race again</button>
+    <button class="btn-secondary" id="toGarageBtn">Garage</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="webgl-error" class="hidden">
+  <div class="box">
+    <h2>Route 2000 needs WebGL</h2>
+    <p id="webgl-error-msg">Your browser could not start 3D graphics (WebGL). Please enable hardware acceleration or try a recent version of Chrome, Edge, Firefox or Safari.</p>
+  </div>
+</div>
+<noscript><div>Route 2000 is a 3D racing game and needs JavaScript to run. Please enable JavaScript and reload the page.</div></noscript>
+
+<script>/*__JS__*/</script>
+</body>
+</html>

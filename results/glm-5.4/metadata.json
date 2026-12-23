@@ -1,0 +1,62 @@
+{
+  "slug": "glm-5.4",
+  "agent": "GLM-5.4",
+  "run": "v1",
+  "profile": "glm-5.4",
+  "modelId": "opencode-go/glm-5.4",
+  "model": {
+    "name": "GLM-5.4",
+    "creator": "Z.ai (Zhipu AI)",
+    "parameters": "750B (28 looped layers reused across 2 iterations; active count undisclosed)"
+  },
+  "provider": "Z.ai (Zhipu AI)",
+  "harness": "opencode",
+  "date": "2026-12-23",
+  "prompt": "benchmark/prompt.md",
+  "promptVersion": "v1",
+  "status": "completed",
+  "result": "Route 2000 — Normandie",
+  "summary": "Route 2000 result built by GLM-5.4 through opencode.",
+  "game": "index.html",
+  "standaloneBytes": 651474,
+  "screenshot": "evaluation/gameplay.png",
+  "source": {
+    "entry": "index.html",
+    "build": "see README.md",
+    "outputs": [
+      "index.html"
+    ]
+  },
+  "evaluation": {
+    "method": "automated-playwright-v1",
+    "score": 60,
+    "band": "Solid",
+    "evaluatedAt": "2026-12-23T16:24:41.990Z",
+    "report": "evaluation/evaluation.json",
+    "breakdown": {
+      "playability": 15,
+      "driving": 15,
+      "cars": 13.6,
+      "world": 12,
+      "natureAudio": 10,
+      "uiMobile": 9.3,
+      "engineering": 9.7,
+      "fun": 8.1
+    }
+  },
+  "runInfo": {
+    "harness": "opencode",
+    "date": "2026-12-23",
+    "capturedAt": "2026-12-23T11:51:54.377Z",
+    "attempts": 1,
+    "agentExit": null,
+    "agentSignal": "SIGTERM",
+    "timeout": true,
+    "elapsedSeconds": 2400,
+    "log": "../bench/logs/glm-5.4.log"
+  },
+  "budget": {
+    "usd": 5,
+    "spentUsd": 2.92
+  }
+}

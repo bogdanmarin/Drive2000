@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>Route 2000 — Normandie Road Race</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<noscript>
+  <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#101820;color:#f2ead8;padding:30px;text-align:center;font-family:sans-serif;font-size:18px;">
+    Route 2000 needs JavaScript to run. Please enable JavaScript in your browser and reload the page.
+  </div>
+</noscript>
+
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <div id="loading">
+    <div class="title">Route 2000</div>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="hud-timers">
+      <div class="label">Time</div>
+      <div id="timer">0:00.000</div>
+      <div class="label">Best</div>
+      <div id="best">--:--.---</div>
+    </div>
+
+    <div id="hud-top">
+      <div id="section-name">Forest Lane</div>
+      <div id="progress"><div id="progress-fill"></div></div>
+    </div>
+
+    <div id="position">P1/4</div>
+
+    <div id="hud-buttons">
+      <button class="hud-btn" id="btn-cam">CAM</button>
+      <button class="hud-btn" id="btn-mute">SND</button>
+      <button class="hud-btn" id="btn-reset">RST</button>
+      <button class="hud-btn" id="btn-pause">II</button>
+    </div>
+
+    <div id="hud-bottom">
+      <canvas id="minimap" width="168" height="168"></canvas>
+      <div id="cluster">
+        <div class="row">
+          <div id="speed">0</div>
+          <div id="speed-unit">KM/H</div>
+          <div id="gear">1</div>
+        </div>
+        <div id="rpm-bar"><div id="rpm-fill"></div></div>
+      </div>
+    </div>
+
+    <div id="fx-badge"></div>
+
+    <div id="touch">
+      <div id="touch-left">
+        <button class="touch-btn" id="t-left">◄</button>
+        <button class="touch-btn" id="t-right">►</button>
+      </div>
+      <div id="touch-right">
+        <button class="touch-btn" id="t-hand">HAND</button>
+        <button class="touch-btn" id="t-brake">BRAKE</button>
+        <button class="touch-btn big" id="t-gas">GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu">
+    <div id="menu-scroll">
+      <div id="menu-header">
+        <div id="title-block">
+          <div class="kicker">Championnat de Normandie · 1957 – 1997</div>
+          <h1>Route <span>2000</span></h1>
+          <p>A point-to-point road race through forest lanes, farmland sweepers, a half-timbered village,
+             a rocky gorge and a silver lake. Choose your machine, set your class, and chase the belvédère.</p>
+        </div>
+      </div>
+
+      <div id="menu-body">
+        <div>
+          <div class="kicker" style="letter-spacing:.28em;font-size:11px;color:var(--accent-2);margin:0 0 10px 2px;">The Garage</div>
+          <div id="garage-cars"></div>
+          <div id="controls-help">
+            <div class="keys">
+              <div><b>W / ↑</b> Accelerate</div>
+              <div><b>S / ↓</b> Brake · Reverse</div>
+              <div><b>A D / ← →</b> Steer</div>
+              <div><b>Space</b> Handbrake</div>
+              <div><b>C</b> Camera</div>
+              <div><b>R</b> Reset to road</div>
+              <div><b>M</b> Mute</div>
+              <div><b>Esc</b> Pause</div>
+            </div>
+            <div style="margin-top:8px;">Touch: on-screen steering, throttle, brake and handbrake appear automatically.</div>
+          </div>
+        </div>
+
+        <div id="car-detail">
+          <h2 id="car-name">Ravello 2500 Sport</h2>
+          <div id="car-year">1957</div>
+          <span id="car-era">The rounded grand tourer</span>
+          <p id="car-desc">Hand-beaten aluminium over a tubular frame.</p>
+
+          <div class="stat-row">
+            <span>Top speed</span>
+            <div class="stat-bar"><i id="stat-top-fill" style="width:66%"></i></div>
+            <span class="stat-val" id="stat-top">198 km/h</span>
+          </div>
+          <div class="stat-row">
+            <span>Accel</span>
+            <div class="stat-bar"><i id="stat-accel-fill" style="width:60%"></i></div>
+            <span class="stat-val" id="stat-accel">8.4s</span>
+          </div>
+          <div class="stat-row">
+            <span>Grip</span>
+            <div class="stat-bar"><i id="stat-grip-fill" style="width:63%"></i></div>
+            <span class="stat-val" id="stat-grip">6.3/10</span>
+          </div>
+
+          <div id="race-setup">
+            <div class="kicker" style="letter-spacing:.28em;font-size:11px;color:var(--accent-2);">Class</div>
+            <div id="difficulty">
+              <button data-diff="rookie">Rookie</button>
+              <button data-diff="club" class="selected">Club</button>
+              <button data-diff="pro">Pro</button>
+            </div>
+            <button id="btn-start">Start Race</button>
+            <div id="best-label">Best: —</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="menu-vista">
+      <div id="vista-caption">Select a car — it appears on the forecourt</div>
+    </div>
+  </div>
+
+  <div id="pause-overlay" class="hidden">
+    <div class="panel">
+      <h2>Paused</h2>
+      <div class="sub">Time <span id="pause-time">0:00.000</span></div>
+      <button class="primary" id="btn-resume">Resume</button>
+      <button id="btn-quit">Back to Garage</button>
+    </div>
+  </div>
+
+  <div id="results" class="hidden">
+    <div id="results-title">FINISHED</div>
+    <div id="results-pos">P1</div>
+    <div id="results-time">0:00.000</div>
+    <div id="results-best">Best —</div>
+    <div id="results-car">—</div>
+    <div class="btn-row">
+      <button class="primary" id="btn-again">Race Again</button>
+      <button id="btn-garage">Garage</button>
+    </div>
+  </div>
+
+  <div id="finish-banner" class="hidden">Finish</div>
+  <div id="countdown"></div>
+
+  <div id="toast"><div id="toast-inner"></div></div>
+
+  <div id="nogl">
+    <div class="panel">
+      <h2>WebGL unavailable</h2>
+      <div class="sub">Route 2000 needs WebGL to render 3D graphics.<br>
+        Please try a different browser (Chrome, Edge, Firefox, Safari) or enable
+        hardware acceleration in your browser settings.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

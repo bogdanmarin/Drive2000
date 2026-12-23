@@ -3,7 +3,7 @@
 
   const data = window.BENCHMARK_DATA && Array.isArray(window.BENCHMARK_DATA.runs)
     ? window.BENCHMARK_DATA
-    : { runs: [], updated: '' };
+    : { runs: [], profiles: [], updated: '' };
 
   const esc = (value) => String(value == null ? '' : value)
     .replace(/&/g, '&amp;')
@@ -14,7 +14,7 @@
 
   const fmtDate = (iso) => {
     if (!iso) return '';
-    const parts = String(iso).split('-').map(Number);
+    const parts = String(iso).slice(0, 10).split('-').map(Number);
     if (parts.length !== 3 || parts.some((n) => !isFinite(n))) return String(iso);
     const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
     try {
@@ -24,40 +24,56 @@
     }
   };
 
+  function statusMeta(status) {
+    const s = String(status || 'completed').toLowerCase();
+    if (s === 'completed') return { label: 'Completed', cls: '' };
+    if (s === 'wip') return { label: 'In progress', cls: ' is-wip' };
+    if (s === 'pending') return { label: 'Pending', cls: ' is-wip' };
+    if (s === 'failed') return { label: 'No result', cls: ' is-wip' };
+    return { label: s, cls: ' is-wip' };
+  }
+
   function renderLeaderboard() {
     const body = document.getElementById('leaderboard-body');
     if (!body) return;
     const runs = data.runs.filter((r) => r && r.slug);
 
     if (!runs.length) {
-      body.innerHTML = '<tr><td colspan="7" class="table-empty">No runs registered yet. Add the first result with <code>benchmark/register.mjs</code>.</td></tr>';
+      body.innerHTML = '<tr><td colspan="7" class="table-empty">No runs registered yet.</td></tr>';
       return;
     }
 
     body.innerHTML = runs.map((run, i) => {
       const slug = String(run.slug);
-      const game = run.game || `results/${slug}/index.html`;
-      const status = String(run.status || 'completed').toLowerCase();
-      const isDone = status === 'completed' || status === 'reviewed' || status === 'scored';
-      const statusLabel = status === 'wip' ? 'In progress' : isDone ? 'Completed' : esc(status);
-      const scoreText = typeof run.score === 'number' && isFinite(run.score)
-        ? `<b>${esc(run.score)}</b><small> / 100</small>`
+      const game = run.game || null;
+      const sm = statusMeta(run.status);
+      const hasScore = typeof run.score === 'number' && isFinite(run.score);
+      const scoreText = hasScore
+        ? `<b>${esc(run.score)}</b><small> / 100</small>${run.scoreBand ? `<span class="lb-band">${esc(run.scoreBand)}</span>` : ''}`
         : '<span class="unrated">Not scored</span>';
       const subParts = [];
-      if (run.provider) subParts.push(esc(run.provider));
+      if (run.creator) subParts.push(esc(run.creator));
+      subParts.push(`harness <code>${esc(run.harness || 'opencode')}</code>`);
       if (run.modelId) subParts.push(`<code>${esc(run.modelId)}</code>`);
+      if (typeof run.costUsd === 'number') subParts.push(`API spend ${run.costUsd === 0 ? 'free' : '$' + run.costUsd.toFixed(2)} / $${run.budgetUsd ?? 5}`);
       if (run.date) subParts.push(esc(fmtDate(run.date)));
       const title = run.result || 'Route 2000';
+      const tags = [];
+      if (run.baseline) tags.push('<span class="lb-run-chip is-baseline">baseline</span>');
+      if (run.run !== undefined && run.run !== null && run.run !== '') tags.push(`<span class="lb-run-chip">run ${esc(run.run)}</span>`);
       const summary = run.summary ? `<span class="lb-result-summary">${esc(run.summary)}</span>` : '';
-      const runChip = run.run !== undefined && run.run !== null && run.run !== ''
-        ? `<span class="lb-run-chip">run ${esc(run.run)}</span>`
-        : '';
+      const rank = typeof run.rank === 'number' && hasScore ? String(run.rank).padStart(2, '0') : '—';
+
+      const playCell = game
+        ? `<a class="btn btn-gold" href="${esc(game)}" aria-label="Play ${esc(run.agent || slug)} ${esc(run.run || '')}">Play <span aria-hidden="true">▶</span></a>
+           ${run.source ? `<a class="lb-source" href="${esc(run.source)}">source &amp; evaluation</a>` : ''}`
+        : `<span class="lb-no-play">${run.status === 'failed' ? 'No playable result' : 'Run pending'}</span>`;
 
       return `
         <tr>
-          <td class="lb-rank">${String(i + 1).padStart(2, '0')}</td>
+          <td class="lb-rank">${rank}</td>
           <td class="lb-agent">
-            <span class="lb-agent-main"><strong>${esc(run.agent || slug)}</strong>${runChip}</span>
+            <span class="lb-agent-main"><strong>${esc(run.agent || slug)}</strong>${tags.join(' ')}</span>
             <span class="lb-sub">${subParts.join(' · ')}</span>
           </td>
           <td class="lb-run col-run">${esc(run.run || '—')}</td>
@@ -65,23 +81,67 @@
             <span class="lb-result-title">${esc(title)}</span>
             ${summary}
           </td>
-          <td class="col-status"><span class="status-pill${isDone ? '' : ' is-wip'}">${statusLabel}</span></td>
-          <td class="lb-score col-score" title="${typeof run.score === 'number' ? 'Score against the benchmark rubric' : 'Not yet reviewed against the rubric'}">${scoreText}</td>
-          <td class="lb-play">
-            <a class="btn btn-gold" href="${esc(game)}" aria-label="Play ${esc(run.agent || slug)} run ${esc(run.run || '')}">Play <span aria-hidden="true">→</span></a>
-            <a class="lb-source" href="${esc(run.source || `results/${slug}/`)}">source folder</a>
-          </td>
+          <td class="col-status"><span class="status-pill${sm.cls}">${esc(sm.label)}</span></td>
+          <td class="lb-score col-score" title="${hasScore ? `Automated score: ${run.score}/100 (${esc(run.scoreBand || '')})` : 'Not scored'}">${scoreText}</td>
+          <td class="lb-play">${playCell}</td>
         </tr>`;
     }).join('');
 
-    // reflect counts and freshness elsewhere on the page
-    const playable = runs.filter((r) => r.game !== false).length;
+    const playable = runs.filter((r) => r.game).length;
+    const scored = runs.filter((r) => typeof r.score === 'number' && isFinite(r.score)).length;
+    const modelsEl = document.getElementById('stat-models');
     const runsEl = document.getElementById('stat-runs');
-    const resultsEl = document.getElementById('stat-results');
-    if (runsEl) runsEl.textContent = String(runs.length);
-    if (resultsEl) resultsEl.textContent = String(playable);
+    if (modelsEl) modelsEl.textContent = String((data.profiles || []).length || new Set(runs.map((r) => r.profile || r.agent)).size);
+    if (runsEl) runsEl.textContent = String(scored);
     const updatedEl = document.getElementById('updated-date');
     if (updatedEl && (data.updated || runs[0].date)) updatedEl.textContent = fmtDate(data.updated || runs[0].date);
+  }
+
+  function renderModels() {
+    const grid = document.getElementById('model-grid');
+    if (!grid) return;
+    const profiles = Array.isArray(data.profiles) ? data.profiles : [];
+    if (!profiles.length) {
+      grid.innerHTML = '<p class="table-empty">No model specifications published yet.</p>';
+      return;
+    }
+    grid.innerHTML = profiles.map((p) => {
+      const hasBest = typeof p.bestScore === 'number';
+      const bestRun = (data.runs || []).find((r) => r.slug === p.bestRunSlug && r.game);
+      const source = Array.isArray(p.sources) && p.sources[0] ? p.sources[0] : '';
+      const specs = [
+        ['Creator', p.creator],
+        ['Parameters', p.parameters],
+        ['Architecture', p.architecture],
+        ['Context', p.context],
+        ['Max output', p.maxOutput],
+        ['Released', p.released],
+        ['License', p.license],
+        ['Input', p.input],
+        ['Pricing', p.pricing],
+      ].filter(([, v]) => v);
+      return `
+        <article class="model-card">
+          <div class="model-card-top">
+            <span class="model-creator">${esc(p.creator || '')}</span>
+            <span class="model-runs">${esc(p.completedRuns || 0)} run${p.completedRuns === 1 ? '' : 's'} · harness <code>${esc(data.harness?.name || 'opencode')}</code></span>
+          </div>
+          <h3>${esc(p.name || p.key)}</h3>
+          <p class="model-param-line">${esc(p.parameters || '')}</p>
+          <dl class="model-specs">
+            ${specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+          </dl>
+          <div class="model-card-foot">
+            <div class="model-best">
+              ${hasBest ? `<span>Best automated score</span><b>${esc(p.bestScore)}<small>/100</small></b>` : '<span>Automated score</span><b class="model-pending">Pending</b>'}
+            </div>
+            <div class="model-links">
+              ${bestRun ? `<a class="btn btn-small btn-gold" href="${esc(bestRun.game)}">Play best run <span aria-hidden="true">→</span></a>` : ''}
+              ${source ? `<a class="model-source" href="${esc(source)}" target="_blank" rel="noopener">Spec source ↗</a>` : ''}
+            </div>
+          </div>
+        </article>`;
+    }).join('');
   }
 
   function fallbackCopy(text) {
@@ -127,5 +187,6 @@
   }
 
   renderLeaderboard();
+  renderModels();
   setupCopyButtons();
 })();

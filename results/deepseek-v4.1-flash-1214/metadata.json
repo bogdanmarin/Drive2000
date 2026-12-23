@@ -2,7 +2,7 @@
   "slug": "deepseek-v4.1-flash-1214",
   "agent": "DeepSeek V4.1 Flash",
   "run": "1214",
-  "provider": "opencode",
+  "provider": "DeepSeek-AI",
   "modelId": "opencode-go/deepseek-v4.1-flash",
   "date": "2026-12-23",
   "prompt": "benchmark/prompt.md",
@@ -11,7 +11,7 @@
   "result": "Route 2000 — Normandie",
   "game": "index.html",
   "standaloneBytes": 625266,
-  "screenshot": "screenshot.jpg",
+  "screenshot": "evaluation/gameplay.png",
   "source": {
     "entry": "src/main.js",
     "build": "npm install && npm run build",
@@ -34,8 +34,38 @@
     "Scenery objects such as rocks and bushes are not yet solid collision volumes; the road-edge barrier is an invisible limit",
     "Finish area is sparse and the results overlay covers the scene"
   ],
-  "review": {
-    "score": null,
-    "notes": "Baseline run awaiting independent scoring against benchmark/rubric.md."
+  "profile": "deepseek-v4.1-flash",
+  "model": {
+    "name": "DeepSeek V4.1 Flash",
+    "creator": "DeepSeek-AI",
+    "parameters": "763B total (552B backbone + ~196B Engram + ~14B DSpark); 8B active prefill / 16B decode"
+  },
+  "harness": "opencode",
+  "summary": "A single-file WebGL point-to-point racing game set on an original Normandie-inspired route: a forest sprint opens into patchwork farmland, a half-timbered village with a church spire, rolling hills and a rocky gorge before the finish.",
+  "evaluation": {
+    "method": "automated-playwright-v1",
+    "score": 86,
+    "band": "Strong",
+    "evaluatedAt": "2026-12-23T16:20:37.400Z",
+    "report": "evaluation/evaluation.json",
+    "breakdown": {
+      "playability": 15,
+      "driving": 13,
+      "cars": 10.2,
+      "world": 12.4,
+      "natureAudio": 7.9,
+      "uiMobile": 9.5,
+      "engineering": 9.5,
+      "fun": 8.8
+    }
+  },
+  "runInfo": {
+    "harness": "opencode",
+    "date": "2026-12-23",
+    "capturedAt": "2026-12-23T10:53:21.338Z"
+  },
+  "budget": {
+    "usd": 5,
+    "spentUsd": 1.69
   }
 }

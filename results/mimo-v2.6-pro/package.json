@@ -1,0 +1,17 @@
+{
+  "name": "route-2000",
+  "version": "1.0.0",
+  "description": "Route 2000 — a point-to-point 3D WebGL road racing game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

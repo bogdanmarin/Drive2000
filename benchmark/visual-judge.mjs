@@ -1,0 +1,292 @@
+#!/usr/bin/env node
+/**
+ * Computer-vision audit for a Route 2000 result.
+ *
+ * Sends the evaluator's frame sequence (menu, race start, throttle, steering,
+ * phone layout) to an independent vision-language model through the opencode
+ * CLI, and asks for a strict JSON verdict. The evaluator uses that verdict to
+ * override optimistic source-only signals and to cap visually broken builds.
+ *
+ * Usage:
+ *   node benchmark/visual-judge.mjs --slug mimo-v2.6-pro
+ *   VISUAL_JUDGE_MODEL=opencode/muse-ember-1.1-free node benchmark/visual-judge.mjs --dir /path/result
+ */
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
+import { fetchGoUsage, isFreeRoute } from './budget.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const VISUAL_JUDGE_PROMPT_VERSION = 'route2000-visual-judge-v1';
+export const DEFAULT_VISUAL_JUDGE_MODEL = process.env.VISUAL_JUDGE_MODEL || 'opencode/muse-ember-1.1-free';
+
+export const REQUIRED_FIELDS = {
+  gameplay_recognizable_3d_racer: 'boolean',
+  menu_race_consistent: 'boolean|null',
+  car_on_road_at_throttle: 'boolean',
+  throttle_motion_detected: 'boolean',
+  vehicle_geometry_correct: 'boolean',
+  wheels_roll_direction_correct: 'boolean|null',
+  wheels_steer_plausible: 'boolean|null',
+  steering_response_correct: 'boolean|null',
+  graphics_quality: 'score',
+  vehicle_detail: 'score',
+  scene_quality: 'score',
+  ui_quality: 'score',
+  issues: 'array',
+  summary: 'string',
+};
+
+function stripAnsi(text) {
+  return String(text || '').replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, '');
+}
+
+export function parseJudgeJson(raw) {
+  const clean = stripAnsi(raw);
+  const candidates = [];
+  const start = clean.lastIndexOf('<<<JUDGE_JSON>>>');
+  const end = clean.lastIndexOf('<<<END_JUDGE_JSON>>>');
+  if (start !== -1 && end !== -1 && end > start) candidates.push(clean.slice(start + '<<<JUDGE_JSON>>>'.length, end).trim());
+  const fenced = [...clean.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map((m) => m[1].trim()).filter(Boolean);
+  candidates.push(...fenced.reverse());
+  const allBraces = [];
+  for (let i = clean.lastIndexOf('{'); i >= 0; i--) {
+    if (clean[i] !== '{') continue;
+    let depth = 0, inString = false, escaped = false;
+    for (let j = i; j < clean.length; j++) {
+      const ch = clean[j];
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (ch === '\\') escaped = true;
+        else if (ch === '"') inString = false;
+      } else if (ch === '"') inString = true;
+      else if (ch === '{') depth++;
+      else if (ch === '}' && --depth === 0) {
+        allBraces.push(clean.slice(i, j + 1));
+        break;
+      }
+    }
+    if (allBraces.length >= 3) break;
+  }
+  candidates.push(...allBraces);
+  let lastError = '';
+  for (const body of candidates) {
+    if (!body) continue;
+    try {
+      const candidate = JSON.parse(body);
+      if (candidate && typeof candidate === 'object' && !Array.isArray(candidate) && 'graphics_quality' in candidate) {
+        return normalizeVerdict(candidate);
+      }
+    } catch (err) {
+      lastError = String(err.message || err);
+    }
+  }
+  throw new Error(`Judge response did not contain valid verdict JSON${lastError ? ` (${lastError})` : ''}`);
+}
+
+export function normalizeVerdict(raw) {
+  const out = {};
+  const boolOrNull = (value, key) => {
+    if (value === true || value === false || value === null) return value;
+    if (typeof value === 'string') {
+      const v = value.trim().toLowerCase();
+      if (v === 'true') return true;
+      if (v === 'false') return false;
+      if (v === 'null' || v === 'unknown' || v === 'n/a' || v === 'not determinable') return null;
+    }
+    return undefined;
+  };
+  for (const [key, type] of Object.entries(REQUIRED_FIELDS)) {
+    const value = raw?.[key];
+    if (type === 'boolean') {
+      const b = boolOrNull(value, key);
+      if (b === undefined || b === null) throw new Error(`Judge field ${key} must be boolean`);
+      out[key] = b;
+    } else if (type === 'boolean|null') {
+      const b = boolOrNull(value, key);
+      if (b === undefined) throw new Error(`Judge field ${key} must be boolean or null`);
+      out[key] = b;
+    } else if (type === 'score') {
+      const n = Number(value);
+      if (!Number.isFinite(n)) throw new Error(`Judge field ${key} must be a number`);
+      out[key] = Math.max(0, Math.min(10, Math.round(n * 10) / 10));
+    } else if (type === 'array') {
+      if (!Array.isArray(value)) throw new Error(`Judge field ${key} must be an array`);
+      out[key] = value.map((item) => String(item).slice(0, 220)).slice(0, 10);
+    } else if (type === 'string') {
+      out[key] = String(value == null ? '' : value).slice(0, 600);
+    }
+  }
+  return out;
+}
+
+export function visualJudgePrompt(frames) {
+  const manifest = frames.map((frame, index) => `${index + 1}. ${frame.name} (${frame.description})`).join('\n');
+  return `You are an independent computer-vision judge for a benchmark of AI-built browser 3D racing games. Judge ONLY what is visible in the attached game screenshots. Do not reward promises, source code, or hidden features. Be sceptical and precise.
+
+You will receive ${frames.length} frames from one build:
+${manifest}
+
+The game is a browser racing game. The required controls are W / ArrowUp for throttle, S / ArrowDown for brake, A/D or ArrowLeft/ArrowRight for steering, with touch equivalents. The captures come from a desktop browser (1024x576) and a phone viewport (390x844).
+
+Inspect the frames and answer these visual-correctness questions strictly from evidence:
+- gameplay_recognizable_3d_racer: Is the main race frame a recognizable third-person/perspective 3D racing game with a car and a road/track? A blank, broken, 2D, or mostly empty frame is false.
+- menu_race_consistent: Does the menu/garage frame look like the same product and quality as the race frame (same art direction, UI polish and rendering quality)? If the menu looks polished and the race is broken/blurry/primitive, or vice versa, or they look like different games, false. If no menu.png is attached, return null and note that the menu frame is missing.
+- car_on_road_at_throttle: In gameplay.png (captured after a straight throttle hold), is the car on the paved road or at its edge, aligned with the driving direction? Deep grass/fields, underwater, a stopped countdown frame or a car facing a wall is false. Use the close-up car-a.png as supporting evidence.
+- throttle_motion_detected: Compare race-start.png/gameplay.png/car-a.png with car-b.png (throttle held, moving forward expected). Did the car visibly move forward or otherwise respond to throttle (position/scenery change, speed/RPM/timer progress)? If the car and HUD are frozen at 0 speed/time in the later frame, return false.
+- vehicle_geometry_correct: Does the car read as a coherent period sports car with proper proportions, four wheels attached on the ground at sensible positions, body/glass/lights not visibly broken, inside-out, squashed, or backwards? Low-poly is fine if correct.
+- wheels_roll_direction_correct: Compare car-a.png and car-b.png (same close-up region while throttle is held and the car moves forward). Do the wheels appear to roll forward in the direction of travel as the car advances? Return false if wheels clearly spin backward, stay frozen while the car slides, or wobble around the wrong axis. Return null if the wheels are too small, hidden or the frames do not let you tell.
+- wheels_steer_plausible: Compare the straight and steering frames/close-ups. Do the visible wheels remain round, attached and aligned with the body, and do the front wheels turn in the same direction as the car (right when steering right)? Look carefully for wheels pointing backwards, counter-steering, wheels in the air/inside the body or visibly wrong wheel steering. Use null only if you genuinely cannot see the wheels.
+- steering_response_correct: In steer-right.png (after pressing D / steer right), did the car/camera/road view respond to the right rather than to the left or with a teleport/explosion? Use null if the steering effect is not visually determinable.
+- graphics_quality (0-10): overall rendered image quality, lighting, geometry, textures, artifacts, obvious low-res/low-FX problems, and whether it looks like a finished game.
+- vehicle_detail (0-10): car silhouette, wheels/arches, glass, lights, trim, proportions and material quality.
+- scene_quality (0-10): road, terrain, vegetation/buildings, sky/lighting, depth and composition.
+- ui_quality (0-10): legibility, layout, HUD/menu/mobile design and overlap/clipping.
+
+Scoring guidance: 0-3 broken/unacceptable, 4-5 rough prototype, 6-7 solid, 8-9 polished, 10 exemplary. A missing or frozen game gets 0. A car deep in a field, wheels clearly backwards or misaligned, or menu/race style mismatch are major defects. Do not be generous; this audit corrects optimistic feature-count scores.
+
+Return exactly one JSON object between these markers and nothing else after the closing marker:
+<<<JUDGE_JSON>>>
+{
+  "gameplay_recognizable_3d_racer": <true or false>,
+  "menu_race_consistent": <true, false, or null>,
+  "car_on_road_at_throttle": <true or false>,
+  "throttle_motion_detected": <true or false>,
+  "vehicle_geometry_correct": <true or false>,
+  "wheels_roll_direction_correct": <true, false, or null>,
+  "wheels_steer_plausible": <true, false, or null>,
+  "steering_response_correct": <true, false, or null>,
+  "graphics_quality": <0-10 number>,
+  "vehicle_detail": <0-10 number>,
+  "scene_quality": <0-10 number>,
+  "ui_quality": <0-10 number>,
+  "issues": ["specific visible defect"],
+  "summary": "one sentence visual verdict"
+}
+<<<END_JUDGE_JSON>>>
+
+Use booleans or null only where allowed. Do not call tools or inspect files; use only the attached images.`;
+}
+
+export function judgeFrameManifest(evalDir) {
+  const defs = [
+    ['menu.png', 'the garage/menu before starting a race'],
+    ['race-start.png', 'immediately after starting; early race/countdown edge'],
+    ['gameplay.png', 'holding throttle straight for about 2 seconds'],
+    ['car-a.png', 'close-up crop of the car shortly after throttle begins'],
+    ['car-b.png', 'the same close-up crop a moment later while still moving forward'],
+    ['steer-right.png', 'after pressing D / steer right'],
+    ['mobile.png', 'phone viewport (390x844) after starting'],
+  ];
+  return defs.filter(([name]) => existsSync(join(evalDir, name))).map(([name, description]) => ({ name, path: join(evalDir, name), description }));
+}
+
+function runOpencodeJudge(model, frames, prompt, timeoutMs) {
+  return new Promise((resolveRun, rejectRun) => {
+    const tempDir = mkdtempSync(join(tmpdir(), 'route2000-judge-'));
+    const args = ['run', prompt, '--model', model, '--dir', tempDir, '--auto', '--title', 'Route 2000 visual audit'];
+    for (const frame of frames) args.push('--file', frame.path);
+    const child = spawn(process.env.OPENCODE_BIN || 'opencode', args, {
+      cwd: tempDir,
+      env: { ...process.env, TMPDIR: tempDir, TMP: tempDir, TEMP: tempDir, CI: '1' },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stdout = '', stderr = '', timedOut = false;
+    child.stdout.on('data', (chunk) => { stdout += chunk; });
+    child.stderr.on('data', (chunk) => { stderr += chunk; });
+    const timer = setTimeout(() => {
+      timedOut = true;
+      try { child.kill('SIGTERM'); } catch { /* ignore */ }
+      setTimeout(() => { try { child.kill('SIGKILL'); } catch { /* ignore */ } }, 4000).unref();
+    }, timeoutMs);
+    child.on('error', (err) => {
+      clearTimeout(timer);
+      rmSync(tempDir, { recursive: true, force: true });
+      rejectRun(err);
+    });
+    child.on('close', (code, signal) => {
+      clearTimeout(timer);
+      rmSync(tempDir, { recursive: true, force: true });
+      resolveRun({ code, signal, timedOut, stdout, stderr });
+    });
+  });
+}
+
+export async function runVisualJudge({ evalDir, slug = '', model = DEFAULT_VISUAL_JUDGE_MODEL, timeoutMs = 150000, attempts = 2 } = {}) {
+  const frames = judgeFrameManifest(evalDir);
+  if (frames.length < 2) {
+    return { ok: false, error: 'Not enough evaluation frames for visual audit', model, promptVersion: VISUAL_JUDGE_PROMPT_VERSION, frames: frames.map((f) => f.name) };
+  }
+  try {
+    if (!isFreeRoute(model)) {
+      const usage = await fetchGoUsage();
+      const weekly = Number(usage?.weekly?.percent) || 0;
+      const rolling = Number(usage?.rolling?.percent) || 0;
+      if (usage?.weekly?.status === 'rate-limited' || usage?.rolling?.status === 'rate-limited' || weekly >= 49 || rolling >= 90) {
+        return { ok: false, model, harness: 'opencode', promptVersion: VISUAL_JUDGE_PROMPT_VERSION, frames: frames.map((f) => f.name), error: `OpenCode Go guard deferred visual audit (rolling ${rolling}%, weekly ${weekly}%)` };
+      }
+    }
+  } catch (err) {
+    return { ok: false, model, harness: 'opencode', promptVersion: VISUAL_JUDGE_PROMPT_VERSION, frames: frames.map((f) => f.name), error: `Visual judge guard unavailable: ${String(err.message || err)}` };
+  }
+  const prompt = visualJudgePrompt(frames);
+  const started = Date.now();
+  let lastError = '';
+  let raw = '';
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      const result = await runOpencodeJudge(model, frames, prompt, timeoutMs);
+      raw = `${result.stdout}\n${result.stderr}`;
+      if (result.timedOut) throw new Error('visual judge timed out');
+      if (result.code !== 0) throw new Error(`visual judge exited ${result.code}${result.signal ? ` (${result.signal})` : ''}`);
+      const verdict = parseJudgeJson(result.stdout || result.stderr);
+      return {
+        ok: true,
+        model,
+        harness: 'opencode',
+        promptVersion: VISUAL_JUDGE_PROMPT_VERSION,
+        frames: frames.map((f) => f.name),
+        latencyMs: Date.now() - started,
+        attempts: attempt,
+        verdict,
+      };
+    } catch (err) {
+      lastError = String(err && err.message || err);
+    }
+  }
+  return {
+    ok: false,
+    model,
+    harness: 'opencode',
+    promptVersion: VISUAL_JUDGE_PROMPT_VERSION,
+    frames: frames.map((f) => f.name),
+    latencyMs: Date.now() - started,
+    error: lastError,
+    rawTail: stripAnsi(raw).slice(-3000),
+  };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const argv = process.argv.slice(2);
+  const arg = (name) => {
+    const i = argv.indexOf(`--${name}`);
+    return i >= 0 ? argv[i + 1] : undefined;
+  };
+  const slug = arg('slug');
+  const dir = arg('dir') ? resolve(arg('dir')) : slug ? join(root, 'results', slug) : null;
+  if (!dir) {
+    console.error('Usage: node benchmark/visual-judge.mjs --slug <slug> | --dir <result-folder>');
+    process.exit(1);
+  }
+  const evalDir = join(dir, 'evaluation');
+  runVisualJudge({ evalDir, slug }).then((result) => {
+    if (!process.argv.includes('--no-write')) {
+      mkdirSync(evalDir, { recursive: true });
+      writeFileSync(join(evalDir, 'visual-judge.json'), JSON.stringify(result, null, 2) + '\n');
+    }
+    console.log(JSON.stringify(result, null, 2));
+    process.exit(result.ok ? 0 : 1);
+  });
+}

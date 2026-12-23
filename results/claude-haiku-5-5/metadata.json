@@ -1,0 +1,17 @@
+{
+  "slug": "claude-haiku-5-5",
+  "agent": "Claude Haiku 5.5",
+  "run": "v1",
+  "profile": "claude-haiku-5-5",
+  "modelId": "opencode-go/claude-haiku-5-5",
+  "provider": "Anthropic",
+  "harness": "opencode",
+  "date": "2026-12-23",
+  "prompt": "benchmark/prompt.md",
+  "promptVersion": "v1",
+  "status": "failed",
+  "result": "No usable deliverable",
+  "summary": "No playable result: two opencode attempts under claude-haiku-5-5 exited without delivering a usable index.html; actual API spend $0.10 of $5.00. Paid retries are paused by the OpenCode Go weekly allowance guard.",
+  "error": "Two opencode attempts produced no usable standalone index.html (provider output limit ended both sessions before a build). Actual spend $0.0989 of the $5.00 budget.",
+  "budget": { "usd": 5, "spentUsd": 0.1 }
+}

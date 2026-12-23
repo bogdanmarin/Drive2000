@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Route 2000 — AI Agent Game-Building Benchmark</title>
-  <meta name="description" content="Route 2000 is an open benchmark for AI coding agents: one clear prompt, one complete offline 3D racing game, one leaderboard. Play every result and support the project." />
+  <meta name="description" content="Route 2000 is an open benchmark for AI coding agents: one prompt, a complete offline 3D racing game, automated scoring and a playable leaderboard. Play every result and compare models." />
   <meta name="theme-color" content="#070b08" />
   <meta property="og:title" content="Route 2000 — AI Agent Game-Building Benchmark" />
-  <meta property="og:description" content="One prompt. A complete playable 3D racing game. See how each model performs on the Route 2000 benchmark." />
+  <meta property="og:description" content="One prompt. A complete playable 3D racing game. Every run is evaluated automatically and published as a playable result." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="results/deepseek-v4.1-flash-1214/screenshot.jpg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -24,6 +24,8 @@
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#leaderboard">Leaderboard</a>
+        <a href="#models">Models</a>
+        <a href="#conditions">Conditions</a>
         <a href="#prompt">Prompt</a>
         <a href="#method">Method</a>
         <a href="#donate">Donate</a>
@@ -42,8 +44,9 @@
         <h1>One prompt.<br /><span>A whole racing game.</span></h1>
         <p class="lead">
           Route 2000 asks a single question of frontier coding agents: can they build a complete,
-          polished, offline 3D racing game from one clear brief? Every model gets the same prompt
-          and a fresh workspace. Every result is playable right here.
+          polished, offline 3D racing game from one clear brief? Every model gets the same prompt,
+          a fresh workspace and the same <code>opencode</code> harness. Every result is playable and
+          scored automatically against the public rubric in headless Chromium, with an independent vision-model frame audit.
         </p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#leaderboard">See the leaderboard</a>
@@ -61,16 +64,16 @@
             <dd>1</dd>
           </div>
           <div>
-            <dt>Models run</dt>
+            <dt>Models</dt>
+            <dd id="stat-models">5</dd>
+          </div>
+          <div>
+            <dt>Runs scored</dt>
             <dd id="stat-runs">1</dd>
           </div>
           <div>
-            <dt>Results playable</dt>
-            <dd id="stat-results">1</dd>
-          </div>
-          <div>
-            <dt>Runtime</dt>
-            <dd>100% offline</dd>
+            <dt>Scoring</dt>
+            <dd>Automated</dd>
           </div>
         </dl>
       </div>
@@ -102,8 +105,9 @@
             <h2>Leaderboard</h2>
           </div>
           <p class="section-note">
-            Same prompt, same rubric, one folder per model run. Scores are filled in after an independent
-            review against the <a href="benchmark/rubric.md">public rubric</a>.
+            Same prompt, same <code>opencode</code> harness, same rubric. Each delivered build is loaded
+            from disk in headless Chromium, exercised, reviewed frame-by-frame by an independent vision model, and scored against the
+            <a href="benchmark/rubric.md">public rubric</a>. Click any run to play it yourself.
           </p>
         </header>
 
@@ -138,11 +142,91 @@
 
         <div class="next-run">
           <div>
-            <span class="next-kicker">Next on the grid</span>
-            <p>Run the prompt on another model and publish it in its own <code>results/&lt;model&gt;/</code> folder.</p>
+            <span class="next-kicker">Reproducible pipeline</span>
+            <p>Proposed models run one at a time through <code>benchmark/run-benchmark.mjs</code>, then are evaluated and published automatically.</p>
           </div>
-          <a class="btn btn-small btn-ghost" href="#method">How to add a result</a>
+          <a class="btn btn-small btn-ghost" href="#method">See the pipeline</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="models">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">Model specs</p>
+            <h2>The models on the grid</h2>
+          </div>
+          <p class="section-note">
+            Creator, parameter scale, architecture, context window and release facts for every model
+            entered. Every run — baseline included — used the <code>opencode</code> coding-agent harness.
+          </p>
+        </header>
+        <div class="model-grid" id="model-grid">
+          <p class="table-empty">Loading model specifications…</p>
+        </div>
+        <p class="models-foot">
+          Specifications are compiled from vendor documentation and model cards; sources and pricing are
+          listed in <a href="benchmark/models.json"><code>benchmark/models.json</code></a>. Scores reflect observed
+          builds, not model size. The independent visual audit uses Muse Ember 1.1 Free, which is not one of the benchmarked models.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="conditions">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">Run conditions</p>
+            <h2>Same limits for every model.</h2>
+          </div>
+          <p class="section-note">
+            Every proposed run uses the same <code>opencode</code> harness, fresh workspace and fixed
+            prompt, and is enforced under the same API budget, time and hardware limits.
+            Nothing is tuned per model.
+          </p>
+        </header>
+        <div class="constraint-grid">
+          <article class="constraint-card">
+            <span class="constraint-kicker">Model API budget</span>
+            <b class="constraint-value">$5.00</b>
+            <h3>Per agent run, retries included</h3>
+            <p>The runner meters the OpenCode session cost and stops the agent at the cap. Every run records actual spend against the $5.00 budget.</p>
+          </article>
+          <article class="constraint-card">
+            <span class="constraint-kicker">Wall clock</span>
+            <b class="constraint-value">40 min</b>
+            <h3>Per attempt, up to 2 attempts</h3>
+            <p>A timed-out or empty attempt can be retried once; retries draw from the same $5.00 budget and fresh workspace.</p>
+          </article>
+          <article class="constraint-card">
+            <span class="constraint-kicker">Machine</span>
+            <b class="constraint-value">2 vCPU · 2 GiB</b>
+            <h3>Low-end Linux, software WebGL</h3>
+            <p>Headless Chromium on SwiftShader, no GPU, one agent at a time, work directory on disk. Testing is part of the budget and clock.</p>
+          </article>
+          <article class="constraint-card">
+            <span class="constraint-kicker">Delivery</span>
+            <b class="constraint-value">1 offline file</b>
+            <h3>Fresh workspace, same prompt</h3>
+            <p>No seed repository and no follow-up hints. The game must be a standalone <code>index.html</code>; npm and the model API are available during the run only.</p>
+          </article>
+        </div>
+        <div class="go-guard">
+          <h3>OpenCode Go allowance guard</h3>
+          <p>
+            Paid models share one OpenCode Go allowance. The 5-hour rolling limit is 20% of the monthly allowance,
+            the weekly limit is 50% (resets Monday 00:00 UTC), and the monthly limit is 100%. The runner reads the
+            usage endpoint before and during paid runs: paid runs start only when rolling usage is below <strong>70%</strong>
+            and weekly usage is below <strong>40%</strong>; in-run guards stop at rolling <strong>85%</strong> or weekly
+            <strong>48%</strong>, whichever comes first with the $5.00 budget. Free routes such as SubQ Savant 1.4 Free do not
+            draw on the paid allowance. <a href="https://opencode.ai/docs/console/go/" target="_blank" rel="noopener">OpenCode Go limits ↗</a>
+          </p>
+        </div>
+        <p class="conditions-foot">
+          <a class="btn btn-gold" href="https://github.com/bogdanmarin/Drive2000/blob/main/CONTRIBUTING.md">Contribution guide</a>
+          <a class="btn btn-ghost" href="https://github.com/bogdanmarin/Drive2000">Benchmark source</a>
+        </p>
       </div>
     </section>
 
@@ -161,7 +245,7 @@
             <li>Fresh workspace, one session, no seed repo, no hints</li>
             <li>Original brands, cars, art and audio only</li>
             <li>Single-file offline deliverable tested from <code>file://</code></li>
-            <li>Judged on playability, craft, world, audio, mobile and robustness</li>
+            <li>Scored automatically on playability, craft, world, audio, mobile and robustness</li>
           </ul>
           <div class="prompt-actions">
             <button class="btn btn-gold btn-copy" id="copy-prompt" type="button" data-copy-target="prompt-text">
@@ -270,30 +354,31 @@ A review panel scores each build out of 100 against the public rubric (`benchmar
             <h2>How a run becomes a result</h2>
           </div>
           <p class="section-note">
-            Designed so anyone can reproduce a run, submit a model and audit a score.
+            One reproducible pipeline runs each proposed model in turn, evaluates the delivered build
+            and publishes the playable result. Scores come from the automated evaluator alone.
           </p>
         </header>
 
         <ol class="steps">
           <li class="step-card">
             <span class="step-num">01</span>
-            <h3>Give the prompt</h3>
-            <p>Hand the agent <code>benchmark/prompt.md</code> in an empty working folder and let it build in one session.</p>
+            <h3>Run the prompt</h3>
+            <p>Each proposed model gets an empty workspace, <code>benchmark/prompt.md</code> and the <code>opencode</code> CLI. Runs execute one at a time on a low-memory machine.</p>
           </li>
           <li class="step-card">
             <span class="step-num">02</span>
             <h3>Capture the result</h3>
-            <p>Place the delivered game in <code>results/&lt;model-slug&gt;/</code> with its standalone <code>index.html</code>, source and screenshot.</p>
+            <p>The delivered game is copied into <code>results/&lt;slug&gt;/</code> with its standalone <code>index.html</code>, source, README and screenshot.</p>
           </li>
           <li class="step-card">
             <span class="step-num">03</span>
-            <h3>Register &amp; publish</h3>
-            <p>Run <code>node benchmark/register.mjs</code> with the model and run label. The leaderboard updates from <code>data/agents.json</code>.</p>
+            <h3>Evaluate automatically</h3>
+            <p><code>benchmark/evaluate.mjs</code> opens the build from <code>file://</code> in headless Chromium, starts and drives a race, probes mobile and Web Audio, then sends the menu, throttle, steering, car close-up and phone frames to an independent vision-language judge (Muse Ember 1.1 Free). The combined evidence is scored against the 100-point rubric.</p>
           </li>
           <li class="step-card">
             <span class="step-num">04</span>
-            <h3>Review &amp; score</h3>
-            <p>Play the build on desktop and mobile, audit the source and award up to 100 points using the rubric.</p>
+            <h3>Publish playable results</h3>
+            <p><code>benchmark/publish.mjs</code> writes scores, metadata, playable builds and model specs to this leaderboard and the Threadrun site automatically.</p>
           </li>
         </ol>
 
@@ -352,17 +437,17 @@ A review panel scores each build out of 100 against the public rubric (`benchmar
             </span>
           </a>
           <div class="powered-copy">
-            <p class="eyebrow">The harness behind the leaderboard</p>
-            <h2>Run agents that finish<br /><span>the whole job.</span></h2>
+            <p class="eyebrow">Benchmark infrastructure</p>
+            <h2>opencode runs the agents.<br /><span>Threadrun hosts the proof.</span></h2>
             <p>
-              Route 2000 is built and benchmarked on <strong>Threadrun</strong> — the agent harness for
-              long-horizon work. Give a coding agent a real workspace, a live browser, memory and a schedule,
-              and one clear prompt can become a complete, repeatable build.
+              Every benchmark run executes through the <strong>opencode</strong> coding-agent harness, one
+              model at a time, in a fresh workspace. The playable leaderboard is published on
+              <strong>Threadrun</strong>, the home for long-horizon agents and their real work.
             </p>
             <ul class="powered-points">
-              <li><b>Sandboxed workspaces</b> with live view and toolchains</li>
-              <li><b>Memory, threads &amp; loops</b> that outlive a single chat</li>
-              <li><b>Your models, tools &amp; MCP servers</b> in one runner</li>
+              <li><b>Harness:</b> <code>opencode</code> CLI on every run</li>
+              <li><b>Scoring:</b> automated headless-Chromium play test, vision-model frame audit and source audit</li>
+              <li><b>Output:</b> a playable build and honest score for every proposed model</li>
             </ul>
             <a class="btn btn-gold" href="https://threadrun.dev" target="_blank" rel="noopener">
               Explore threadrun.dev <span aria-hidden="true">→</span>
@@ -384,7 +469,7 @@ A review panel scores each build out of 100 against the public rubric (`benchmar
               scanning the QR code with your phone.
             </p>
             <ul class="donate-points">
-              <li>Funds new model runs and review time</li>
+              <li>Funds new model runs, automated evaluation and hosting</li>
               <li>Keeps every result free, offline and playable</li>
               <li>No account or sign-up needed on this site</li>
             </ul>
@@ -395,13 +480,19 @@ A review panel scores each build out of 100 against the public rubric (`benchmar
             </div>
             <figcaption>
               <span class="qr-badge" aria-hidden="true">Scan to donate</span>
-              Open your phone camera or payment app and point it at the code.
+              <span>Open your phone camera or payment app and point it at the code, or use the link below.</span>
+              <a class="donate-url" href="https://www.paypal.com/qrcodes/p2pqrc/BWAG89RZCHBPE" target="_blank" rel="noopener">https://www.paypal.com/qrcodes/p2pqrc/BWAG89RZCHBPE</a>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
   </main>
+
+  <div class="floating-cta" role="group" aria-label="Quick actions">
+    <a class="floating-btn floating-donate" href="https://www.paypal.com/qrcodes/p2pqrc/BWAG89RZCHBPE" target="_blank" rel="noopener">Donate</a>
+    <a class="floating-btn floating-contact" href="mailto:contact@growth-connections.com?subject=%5BThreadrun%5D%20LLMs%20Benchmark%20feature%20request&amp;body=Hi%2C%20I%27d%20like%20to%20request%3A%0A%0A">Contact Us</a>
+  </div>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
@@ -417,6 +508,7 @@ A review panel scores each build out of 100 against the public rubric (`benchmar
         <a href="#leaderboard">Leaderboard</a>
         <a href="benchmark/prompt.md">Prompt</a>
         <a href="benchmark/rubric.md">Rubric</a>
+        <a href="#models">Model specs</a>
         <a href="results/deepseek-v4.1-flash-1214/index.html">Baseline build</a>
         <a href="https://threadrun.dev" rel="noopener" target="_blank">threadrun.dev →</a>
         <a href="https://github.com/bogdanmarin/Drive2000" rel="noopener" target="_blank">GitHub →</a>

@@ -1,0 +1,635 @@
+{
+  "schema": 1,
+  "method": "automated-playwright-v1",
+  "evaluatedAt": "2026-12-23T16:20:37.400Z",
+  "score": 86,
+  "band": "Strong",
+  "pointsBeforeCaps": 86.3,
+  "caps": [],
+  "penalties": [],
+  "dimensions": {
+    "playability": {
+      "label": "Playability & race loop",
+      "max": 15,
+      "score": 15,
+      "checks": [
+        {
+          "label": "Loads from file:// with a visible game surface",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "canvasCount": 1
+          }
+        },
+        {
+          "label": "Rendering loop is active (WebGL draw calls / animation frames)",
+          "earned": 3,
+          "max": 3,
+          "evidence": {
+            "drawCalls": 10916,
+            "drawDelta": 10129,
+            "raf": 60,
+            "rafDelta": 55,
+            "hasWebGL": true
+          }
+        },
+        {
+          "label": "Start control found and race begins",
+          "earned": 3,
+          "max": 3,
+          "evidence": {
+            "startFound": true,
+            "startMethod": "click:START RACE",
+            "raceChanged": true
+          }
+        },
+        {
+          "label": "Keyboard input produces a live driving response",
+          "earned": 3,
+          "max": 3,
+          "evidence": {
+            "inputChanged": true,
+            "imageDiff": 0.303
+          }
+        },
+        {
+          "label": "Race-loop states present (countdown, pause, results, retry, garage)",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "present": [
+              "countdown",
+              "pause",
+              "results",
+              "retry",
+              "garage"
+            ]
+          }
+        },
+        {
+          "label": "Best time / difficulty persistence",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "localStorage": true,
+            "guarded": true
+          }
+        },
+        {
+          "label": "Camera modes and reset/recover controls",
+          "earned": 1,
+          "max": 1
+        }
+      ]
+    },
+    "driving": {
+      "label": "Driving feel, AI & collisions",
+      "max": 15,
+      "score": 13,
+      "checks": [
+        {
+          "label": "Live throttle/steering input changes the run",
+          "earned": 4,
+          "max": 4,
+          "evidence": {
+            "inputChanged": true
+          }
+        },
+        {
+          "label": "Handling model signals (handbrake, steering, surfaces, gears, cameras)",
+          "earned": 3,
+          "max": 3,
+          "evidence": {
+            "present": [
+              "handbrake",
+              "steering",
+              "off-road",
+              "drift/slip",
+              "rpm/gears",
+              "cameras",
+              "reset"
+            ]
+          }
+        },
+        {
+          "label": "AI opponents, lane behaviour and difficulty",
+          "earned": 4,
+          "max": 4,
+          "evidence": {
+            "present": [
+              "opponents",
+              "lanes/avoidance",
+              "rubber band/pace",
+              "difficulty"
+            ]
+          }
+        },
+        {
+          "label": "Car-to-car and physical scenery collisions with feedback",
+          "earned": 2,
+          "max": 4,
+          "evidence": {
+            "flags": {
+              "generic": true,
+              "carToCar": true,
+              "scenery": false,
+              "foliage": false,
+              "knockable": false,
+              "feedback": true
+            },
+            "points": {
+              "generic": 0.5,
+              "carToCar": 1,
+              "scenery": 0,
+              "foliageOrKnockable": 0,
+              "feedback": 0.5
+            }
+          }
+        }
+      ]
+    },
+    "cars": {
+      "label": "Car craft & variety",
+      "max": 15,
+      "score": 10.2,
+      "checks": [
+        {
+          "label": "Garage size (prompt asks for at least six cars)",
+          "earned": 4,
+          "max": 8,
+          "evidence": {
+            "runtimeCards": 3,
+            "staticEstimate": 3,
+            "usedCount": 3
+          }
+        },
+        {
+          "label": "Period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)",
+          "earned": 3.2,
+          "max": 4,
+          "evidence": {
+            "matched": 11,
+            "of": 11,
+            "visualJudgeVehicleDetail": 6,
+            "componentPoints": {
+              "static": 2,
+              "visual": 1.2
+            }
+          }
+        },
+        {
+          "label": "Exposed car statistics (top speed, acceleration, grip/handling)",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "matched": 3
+          }
+        },
+        {
+          "label": "Period span / era variety (1950s–1990s)",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "distinctYears": 4
+          }
+        }
+      ]
+    },
+    "world": {
+      "label": "World, route & scenery",
+      "max": 15,
+      "score": 12.4,
+      "checks": [
+        {
+          "label": "Normandie route regions and landmark set",
+          "earned": 6.4,
+          "max": 7,
+          "evidence": {
+            "present": [
+              "forest",
+              "farmland",
+              "village",
+              "church",
+              "hills",
+              "gorge",
+              "road",
+              "hedges",
+              "props",
+              "terrain"
+            ]
+          }
+        },
+        {
+          "label": "Rendered scene richness (colour, contrast, detail, light)",
+          "earned": 3,
+          "max": 5,
+          "evidence": {
+            "visualJudgeScene": 6,
+            "visualJudgeGraphics": 6,
+            "componentScore": 3
+          }
+        },
+        {
+          "label": "Route readability (progress, sections, finish, minimap)",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "cues": 4
+          }
+        },
+        {
+          "label": "Road and terrain construction",
+          "earned": 1,
+          "max": 1
+        }
+      ]
+    },
+    "natureAudio": {
+      "label": "Nature, atmosphere & audio",
+      "max": 10,
+      "score": 7.9,
+      "checks": [
+        {
+          "label": "Synthesized Web Audio graph (context, sources, filters, depth)",
+          "earned": 5,
+          "max": 5,
+          "evidence": {
+            "contexts": 1,
+            "started": 20,
+            "oscillators": 12,
+            "bufferSources": 8,
+            "filters": 13,
+            "waveshapers": 0,
+            "nodeTypes": 5
+          }
+        },
+        {
+          "label": "Nature vocabulary and ambience (grass, reeds, trees, birds, insects, wind)",
+          "earned": 1.9,
+          "max": 2.5,
+          "evidence": {
+            "present": [
+              "grass",
+              "wind",
+              "foliage",
+              "wildlife",
+              "flowers",
+              "trees"
+            ]
+          }
+        },
+        {
+          "label": "Sky, sun, fog, clouds and shadows",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "matched": 5
+          }
+        },
+        {
+          "label": "Visible wind animation and wildlife in the world",
+          "earned": 0,
+          "max": 1.5
+        }
+      ]
+    },
+    "uiMobile": {
+      "label": "UI, HUD & mobile",
+      "max": 10,
+      "score": 9.5,
+      "checks": [
+        {
+          "label": "Driving HUD (speed, gear, RPM, time, position, progress, minimap, best, section)",
+          "earned": 3,
+          "max": 3,
+          "evidence": {
+            "present": [
+              "speed",
+              "gear",
+              "rpm",
+              "time",
+              "position",
+              "progress",
+              "minimap",
+              "best",
+              "section"
+            ]
+          }
+        },
+        {
+          "label": "Menu (garage, difficulty, controls help, stats, start)",
+          "earned": 1.5,
+          "max": 1.5,
+          "evidence": {
+            "present": [
+              "garage/menu",
+              "difficulty",
+              "controls help",
+              "car stats",
+              "start action"
+            ]
+          }
+        },
+        {
+          "label": "No horizontal overflow at a 390×844 phone viewport",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "overflowPx": 0
+          }
+        },
+        {
+          "label": "Visible touch controls and touch input handlers",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "touchControls": 8,
+            "labels": [
+              "SND",
+              "CAM",
+              "RST",
+              "Steer left",
+              "Steer right",
+              "Handbrake",
+              "Brake",
+              "Accelerate"
+            ],
+            "hasTouchEvents": true
+          }
+        },
+        {
+          "label": "Responsive viewport + media queries",
+          "earned": 1,
+          "max": 1
+        },
+        {
+          "label": "Visual UI quality (vision judge clarity, layout, overlap)",
+          "earned": 1,
+          "max": 1.5,
+          "evidence": {
+            "visualJudgeUi": 7
+          }
+        }
+      ]
+    },
+    "engineering": {
+      "label": "Engineering & robustness",
+      "max": 10,
+      "score": 9.5,
+      "checks": [
+        {
+          "label": "Standalone single-file HTML loaded directly from disk",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "externalTags": [],
+            "extraRequests": []
+          }
+        },
+        {
+          "label": "No runtime network requests",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "requests": []
+          }
+        },
+        {
+          "label": "Clean console and no uncaught page errors during the probe",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "pageErrors": [],
+            "consoleErrors": []
+          }
+        },
+        {
+          "label": "Reasonable build size and load time",
+          "earned": 0.5,
+          "max": 1,
+          "evidence": {
+            "htmlSize": 625266,
+            "loadMs": 24870
+          }
+        },
+        {
+          "label": "Friendly WebGL failure / fallback handling",
+          "earned": 1,
+          "max": 1
+        },
+        {
+          "label": "Software-renderer / LOW_FX mode",
+          "earned": 1,
+          "max": 1
+        },
+        {
+          "label": "Safe localStorage access",
+          "earned": 1,
+          "max": 1
+        },
+        {
+          "label": "Error handling, visible failure UI and noscript",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "errorHandler": true,
+            "errorToast": true,
+            "noscript": true
+          }
+        },
+        {
+          "label": "README and readable source/build files delivered",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "readme": true,
+            "sourceFiles": 10,
+            "packageJson": true,
+            "buildScript": true
+          }
+        }
+      ]
+    },
+    "fun": {
+      "label": "Fun, polish & originality",
+      "max": 10,
+      "score": 8.8,
+      "checks": [
+        {
+          "label": "Scene looks rich and finished (rendered capture)",
+          "earned": 1.8,
+          "max": 3,
+          "evidence": {
+            "visualJudgeGraphics": 6,
+            "visualJudgeScene": 6,
+            "visualJudgeVehicle": 6
+          }
+        },
+        {
+          "label": "Motion, responsive driving and visible race changes",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "rafDelta": 55,
+            "drawDelta": 10129,
+            "imageDiffDrive": 0.303,
+            "raceChanged": true
+          }
+        },
+        {
+          "label": "Layered engine, tyre, impact and ambience synthesis",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "nodeTypes": 5,
+            "started": 20
+          }
+        },
+        {
+          "label": "Finishing touches (particles, shake, FOV, easing, sky, shadows, results)",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "present": [
+              "particles",
+              "shake",
+              "fov/lean",
+              "animation/easing",
+              "sky shader/lighting",
+              "shadows",
+              "error toast/toast"
+            ]
+          }
+        },
+        {
+          "label": "Original identity / no visible real manufacturer branding",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "visibleTrademark": false
+          }
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Only 3 car(s) detected; prompt asks for at least six.",
+    "Visual judge: Low-poly trees are simple stacked cones and faceted blobs with repetitive flat shading",
+    "Visual judge: Roadside verges and sky are plain and featureless",
+    "Visual judge: Wheels and hubs are mostly hidden from the direct rear chase view, so rolling and front-wheel steering cannot be verified",
+    "Visual judge: Countdown numeral obscures the NORMANDIE gantry sign at race start"
+  ],
+  "signals": {
+    "loaded": true,
+    "hasWebGL": true,
+    "startFound": true,
+    "startMethod": "click:START RACE",
+    "raceChanged": true,
+    "inputChanged": true,
+    "carCards": 3,
+    "staticCarEstimate": 3,
+    "touchControls": 8,
+    "externalResources": 0,
+    "networkRequests": 0,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "loadMs": 24870,
+    "htmlSize": 625266,
+    "audio": {
+      "contexts": 1,
+      "started": 20,
+      "oscillators": 12,
+      "bufferSources": 8
+    },
+    "visualQuality": 0.4,
+    "screenshotDiffStart": 0.951,
+    "screenshotDiffDrive": 0.303,
+    "screenshotDiffRaceDrive": 0.452,
+    "visualJudgeOk": true,
+    "visualJudge": {
+      "graphics": 6,
+      "vehicle": 6,
+      "scene": 6,
+      "ui": 7,
+      "flags": {
+        "racer": true,
+        "consistent": true,
+        "onRoad": true,
+        "throttleMotion": true,
+        "vehicle": true,
+        "wheelsRoll": null,
+        "wheelsSteer": null,
+        "steering": null
+      }
+    }
+  },
+  "visualAudit": {
+    "ok": true,
+    "model": "opencode/muse-ember-1.1-free",
+    "harness": "opencode",
+    "promptVersion": "route2000-visual-judge-v1",
+    "latencyMs": 18871,
+    "frames": [
+      "menu.png",
+      "race-start.png",
+      "gameplay.png",
+      "car-a.png",
+      "car-b.png",
+      "steer-right.png",
+      "mobile.png"
+    ],
+    "verdict": {
+      "gameplay_recognizable_3d_racer": true,
+      "menu_race_consistent": true,
+      "car_on_road_at_throttle": true,
+      "throttle_motion_detected": true,
+      "vehicle_geometry_correct": true,
+      "wheels_roll_direction_correct": null,
+      "wheels_steer_plausible": null,
+      "steering_response_correct": null,
+      "graphics_quality": 6,
+      "vehicle_detail": 6,
+      "scene_quality": 6,
+      "ui_quality": 7,
+      "issues": [
+        "Low-poly trees are simple stacked cones and faceted blobs with repetitive flat shading",
+        "Roadside verges and sky are plain and featureless",
+        "Wheels and hubs are mostly hidden from the direct rear chase view, so rolling and front-wheel steering cannot be verified",
+        "Countdown numeral obscures the NORMANDIE gantry sign at race start",
+        "Mobile speedometer overlaps the player car and large touch buttons cover much of the lower view",
+        "No clear lateral movement to the right is visible in the steer-right frame compared with straight driving"
+      ],
+      "summary": "A recognizable, coherent low-poly 3D racer with consistent polished menu/HUD and clear throttle motion, limited by simple repetitive scenery and a rear view that hides wheel behaviour."
+    }
+  },
+  "extra": {
+    "startMethod": "click:START RACE",
+    "loadError": null,
+    "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "timings": {
+      "gotoLoad": 25549,
+      "menuWait": 3811,
+      "menuState": 80,
+      "menuShot": 11254,
+      "startFlow": 15836,
+      "raceWait": 36624,
+      "driveShot": 11644,
+      "driveHold": 18780,
+      "mobilePass": 47368
+    },
+    "visualJudgePromptVersion": "route2000-visual-judge-v1"
+  },
+  "slug": "deepseek-v4.1-flash-1214",
+  "game": "results/deepseek-v4.1-flash-1214/index.html",
+  "artifacts": {
+    "menu": "evaluation/menu.png",
+    "raceStart": "evaluation/race-start.png",
+    "gameplay": "evaluation/gameplay.png",
+    "motion": "evaluation/motion.png",
+    "carA": "evaluation/car-a.png",
+    "carB": "evaluation/car-b.png",
+    "steerRight": "evaluation/steer-right.png",
+    "mobile": "evaluation/mobile.png",
+    "visualJudge": "evaluation/visual-judge.json"
+  }
+}

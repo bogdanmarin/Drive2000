@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "model": "opencode/muse-ember-1.1-free",
+  "harness": "opencode",
+  "promptVersion": "route2000-visual-judge-v1",
+  "frames": [
+    "menu.png",
+    "race-start.png",
+    "gameplay.png",
+    "car-a.png",
+    "car-b.png",
+    "steer-right.png",
+    "mobile.png"
+  ],
+  "latencyMs": 28375,
+  "attempts": 1,
+  "verdict": {
+    "gameplay_recognizable_3d_racer": true,
+    "menu_race_consistent": false,
+    "car_on_road_at_throttle": false,
+    "throttle_motion_detected": true,
+    "vehicle_geometry_correct": true,
+    "wheels_roll_direction_correct": null,
+    "wheels_steer_plausible": null,
+    "steering_response_correct": null,
+    "graphics_quality": 3,
+    "vehicle_detail": 3,
+    "scene_quality": 2,
+    "ui_quality": 4,
+    "issues": [
+      "No paved road surface is visible in the race frames; the car drives across a flat green grass field marked only by sparse posts.",
+      "The car is shown in side profile across the frame while the camera and scenery move forward into the scene, so it is not aligned with the direction of travel.",
+      "Race rendering is heavily pixelated with LOW FX and a reduced-resolution notice, sharply below the polished menu presentation.",
+      "Large blurred white dust blobs obscure the lower centre of steer-right.png.",
+      "Mobile HUD elements overlap at the top, touch controls are clipped at the right edge, and the mobile minimap box is empty.",
+      "The car body is a flat slab with minimal trim or glass, odd vertical stacks behind the cockpit, and featureless wheel hubs showing no visible roll or steering detail.",
+      "The performance toast overlaps menu text at the bottom of menu.png."
+    ],
+    "summary": "A recognizable but severely degraded 3D racer whose car drives off-road across an empty grass field in pixelated low-FX rendering, with inconsistent menu quality and broken mobile HUD overlap."
+  }
+}
