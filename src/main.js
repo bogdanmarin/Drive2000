@@ -12,6 +12,39 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
 
+function storageGet(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function storageSet(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+function showError(msg) {
+  const box = document.getElementById('error-toast');
+  if (box) { box.textContent = msg; box.classList.add('show'); }
+}
+function showFatal(msg) {
+  const fatal = document.getElementById('fatal');
+  if (fatal) { fatal.textContent = msg; fatal.hidden = false; }
+  const cards = document.getElementById('car-cards');
+  if (cards) cards.style.display = 'none';
+  const cta = document.querySelector('.menu-cta');
+  if (cta) cta.style.display = 'none';
+  const label = document.querySelector('.field-label');
+  if (label) label.style.display = 'none';
+  const btn = document.getElementById('start-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'UNAVAILABLE'; btn.style.opacity = '0.5'; }
+  const overlay = document.getElementById('overlay');
+  if (overlay) overlay.classList.add('show');
+  showError(msg);
+}
+window.addEventListener('error', (e) => {
+  if (e && e.message) showError('Error: ' + e.message);
+});
+window.addEventListener('unhandledrejection', (e) => {
+  const r = e && e.reason;
+  showError('Error: ' + (r && r.message ? r.message : String(r || 'unknown')));
+});
+
 // ============================================================
 // RENDERER / SCENE
 // ============================================================
@@ -30,7 +63,13 @@ const LOW_FX = (detectSoftwareGL() && !params.has('hq')) || params.has('lowfx');
 const forcedPR = parseFloat(params.get('pr')) || 0;
 
 const canvas = document.getElementById('game');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: !LOW_FX, powerPreference: 'high-performance' });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !LOW_FX, powerPreference: 'high-performance' });
+} catch (err) {
+  showFatal('3D graphics (WebGL) could not start in this browser. Enable hardware acceleration or open this file in a recent Chrome, Edge, Firefox or Safari.');
+  throw err;
+}
 const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 820;
 renderer.setPixelRatio(LOW_FX ? 1 : Math.min(window.devicePixelRatio || 1, forcedPR || (isMobile ? 1.5 : 1.6)));
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -82,8 +121,12 @@ scene.add(sun);
 scene.add(sun.target);
 
 // reflections for car paint
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+try {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+} catch (e) {
+  console.warn('Route 2000: environment reflections unavailable', e);
+}
 
 // ============================================================
 // WORLD
@@ -239,6 +282,7 @@ let raceTime = 0;
 let countdownT = 0;
 let countdownShown = null;
 let messageTimer = 0;
+let messageOverride = '';
 let currentSection = '';
 let finishShown = false;
 let shake = 0;
@@ -246,7 +290,7 @@ let camMode = 0;
 let camPos = new THREE.Vector3();
 let camLook = new THREE.Vector3();
 let camFov = 58;
-let bestTime = parseFloat(localStorage.getItem('route2000.best.normandie') || '0') || 0;
+let bestTime = parseFloat(storageGet('route2000.best.normandie') || '0') || 0;
 
 const ZERO_INPUT = { steer: 0, gas: false, brake: false, handbrake: false };
 
@@ -325,8 +369,9 @@ function buildMenu() {
 }
 
 function showMessage(text, dur = 1.6) {
-  el.message.textContent = text;
+  messageOverride = text;
   messageTimer = dur;
+  hudCache.msg = null;
 }
 
 // ============================================================
@@ -344,12 +389,14 @@ function resetRace() {
   countdownShown = null;
   finishShown = false;
   messageTimer = 0;
+  messageOverride = '';
   currentSection = '';
   paused = false;
   shake = 0;
   el.countdown.classList.remove('show');
 
   const startS = START_S - 26;
+  currentSection = sectionFor(startS / track.total);
   const p = track.sampleAtS(startS);
   const yaw = Math.atan2(-p.tx, -p.tz);
   Object.assign(player, {
@@ -382,13 +429,18 @@ function resetRace() {
 }
 
 function startRace() {
-  audio.init();
-  resetRace();
-  state = 'countdown';
-  el.overlay.classList.remove('show');
-  el.result.classList.remove('show');
-  el.pause.classList.remove('show');
-  paused = false;
+  try {
+    audio.init();
+    resetRace();
+    state = 'countdown';
+    el.overlay.classList.remove('show');
+    el.result.classList.remove('show');
+    el.pause.classList.remove('show');
+    paused = false;
+  } catch (err) {
+    state = 'menu';
+    showFatal('Could not start the race: ' + (err && err.message ? err.message : err));
+  }
 }
 
 function togglePause() {
@@ -431,7 +483,7 @@ function finishRace() {
   const isBest = !bestTime || raceTime < bestTime;
   if (isBest) {
     bestTime = raceTime;
-    try { localStorage.setItem('route2000.best.normandie', String(bestTime)); } catch {}
+    storageSet('route2000.best.normandie', String(bestTime));
   }
   const suffix = ['st', 'nd', 'rd', 'th'][Math.min(player.rank - 1, 3)];
   el.resultTitle.textContent = player.rank === 1 ? 'Victory!' : 'Normandie Complete';
@@ -766,7 +818,8 @@ function updateHud(force = false) {
     el.progressFill.style.width = progPct + '%';
   }
   if (messageTimer > 0) messageTimer -= 1 / 60;
-  const msg = player.offRoad && state === 'racing' ? 'OFF ROAD' : currentSection;
+  let msg = player.offRoad && state === 'racing' ? 'OFF ROAD' : currentSection;
+  if (messageTimer > 0 && messageOverride) msg = messageOverride;
   if (hudCache.msg !== msg) { hudCache.msg = msg; el.message.textContent = msg; }
   el.message.classList.toggle('warn', player.offRoad && state === 'racing');
 }
@@ -809,6 +862,8 @@ function simulate(dt, ts) {
     if (countdownT <= 0) {
       state = 'racing';
       raceTime = 0;
+      const touchDevice = window.matchMedia('(pointer: coarse)').matches;
+      showMessage(touchDevice ? 'Hold A to accelerate' : 'Hold W / \u2191 to accelerate', 2.6);
       el.countdown.textContent = 'GO!';
       el.countdown.classList.remove('pop');
       void el.countdown.offsetWidth;

@@ -6,13 +6,16 @@ export class GameAudio {
   }
 
   init() {
-    if (this.ctx) {
-      if (this.ctx.state === 'suspended') this.ctx.resume();
-      return;
-    }
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
     try {
+      if (this.ctx) {
+        if (this.ctx.state === 'suspended') {
+          const p = this.ctx.resume();
+          if (p && p.catch) p.catch(() => {});
+        }
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
       const ctx = new AC();
       this.ctx = ctx;
       this.master = ctx.createGain();

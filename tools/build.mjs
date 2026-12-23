@@ -17,13 +17,21 @@ await build({
   logLevel: 'warning',
 });
 
-const html = readFileSync(join(root, 'index.html'), 'utf8');
+const html = readFileSync(join(root, 'src/index.template.html'), 'utf8');
 const css = readFileSync(join(root, 'styles.css'), 'utf8');
 const js = readFileSync(join(root, 'dist/game.js'), 'utf8');
-const single = html
-  .replace('<link rel="stylesheet" href="./styles.css" />', () => `<style>\n${css}\n</style>`)
-  .replace('<script src="./dist/game.js"></script>', () => `<script>\n${js}\n</script>`);
 
+const cssTag = '<link rel="stylesheet" href="./styles.css" />';
+const jsTag = '<script src="./dist/game.js"></script>';
+if (!html.includes(cssTag) || !html.includes(jsTag)) {
+  throw new Error('template is missing the css/js tags');
+}
+const single = html
+  .replace(cssTag, () => `<style>\n${css}\n</style>`)
+  .replace(jsTag, () => `<script>\n${js}\n</script>`);
+
+// standalone builds everywhere: root index.html, dist/index.html and route2000.html
 writeFileSync(join(root, 'dist/index.html'), single);
 writeFileSync(join(root, 'route2000.html'), single);
-console.log('built dist/game.js, dist/index.html, route2000.html (' + (single.length / 1024).toFixed(0) + ' KB)');
+writeFileSync(join(root, 'index.html'), single);
+console.log('built dist/game.js, dist/index.html, index.html, route2000.html (' + (single.length / 1024).toFixed(0) + ' KB)');
