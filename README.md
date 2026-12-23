@@ -36,11 +36,19 @@ Results are judged out of 100 across eight dimensions — see [`benchmark/rubric
 - Folder: [`results/deepseek-v4.1-flash-1214/`](results/deepseek-v4.1-flash-1214/) — standalone build, source, build script, screenshot, `metadata.json` and `README.md`.
 - An earlier baseline snapshot (three cars, no scenery physics, static nature). It is preserved as the first leaderboard run; its known gaps against prompt v1 are listed in the result README.
 
+## Powered by Threadrun
+
+<p align="center">
+  <a href="https://threadrun.dev"><img src="assets/threadrun-mark.svg" width="72" alt="Threadrun" /></a>
+</p>
+
+Route 2000 is built and benchmarked on **[Threadrun](https://threadrun.dev)** — the agent harness for long-horizon work. Threadrun gives coding agents sandboxed workspaces with live view and toolchains, persistent memory, reusable threads and scheduled loops, and lets you bring your own models, tools and MCP servers. The same harness that produced the baseline game is what makes a one-prompt, repeatable benchmark practical.
+
 ## Repository layout
 
 ```
 index.html                      benchmark landing page (leaderboard, prompt, donate QR)
-assets/                         benchmark.css, benchmark.js, favicon, donate-qr.png
+assets/                         benchmark.css, benchmark.js, favicon, threadrun-mark, donate-qr.png
 data/agents.json                machine-readable list of runs
 data/agents.js                  same data loaded by the landing page (works on file://)
 benchmark/prompt.md             the benchmark prompt given to every model
