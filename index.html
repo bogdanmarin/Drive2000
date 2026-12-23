@@ -10,7 +10,7 @@
   <meta property="og:description" content="One prompt. A complete playable 3D racing game. Free-route models are evaluated automatically and published as playable results." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/benchmark.css?v=20261223b" />
+  <link rel="stylesheet" href="assets/benchmark.css?v=20261223c" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -113,7 +113,7 @@
             Same v2 prompt, same <code>opencode</code> harness, same rubric and free routes only. Each delivered
             build is loaded from disk in headless Chromium, exercised, reviewed frame-by-frame by an independent
             vision model for incomplete cars, shaders, objects, wrong wheel rotation or broken gameplay, and scored
-            against the <a href="benchmark/rubric.md">public rubric</a>. Click any completed run to play it yourself.
+            against the <a href="benchmark/rubric.md">public rubric</a>. Click any completed run to play it, or open its evaluation report for the full breakdown.
           </p>
         </header>
 
@@ -144,6 +144,26 @@
               <a href="https://github.com/bogdanmarin/Drive2000/tree/main/results">benchmark repository</a>.
             </p>
           </noscript>
+        </div>
+
+        <div class="scorecard-panel" id="scorecard">
+          <div class="scorecard-head">
+            <div>
+              <p class="eyebrow">evaluation.json</p>
+              <h3>Rubric scores by model</h3>
+            </div>
+            <p>Dimension scores and the overall score are read directly from each run's <code>evaluation.json</code>. Open a model to see its full report, caps, penalties, probe signals, captured frames and raw JSON.</p>
+          </div>
+          <div class="scorecard-scroll">
+            <table class="scorecard-table" aria-label="Automated scores by rubric dimension">
+              <thead>
+                <tr id="scorecard-head"><th scope="col">Model</th></tr>
+              </thead>
+              <tbody id="scorecard-body">
+                <tr><td class="table-empty">Loading score breakdown…</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="next-run">
@@ -539,6 +559,6 @@ An automated evaluator scores each build out of 100 against the public rubric (`
   </footer>
 
   <script src="data/agents.js"></script>
-  <script src="assets/benchmark.js"></script>
+  <script src="assets/benchmark.js?v=20261223c"></script>
 </body>
 </html>

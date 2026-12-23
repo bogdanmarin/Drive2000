@@ -896,3 +896,60 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .conditions-foot { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
 @media (max-width: 1080px) { .constraint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .constraint-grid { grid-template-columns: 1fr; } .conditions-foot .btn { flex: 1 1 auto; } }
+
+
+/* ---------- Evaluation scorecard ---------- */
+.scorecard-panel {
+  margin-top: 16px; border-radius: var(--radius-lg); border: 1px solid var(--panel-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.022));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.scorecard-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  padding: 18px 22px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-wrap: wrap;
+}
+.scorecard-head .eyebrow { margin: 0 0 5px; }
+.scorecard-head h3 { margin: 0; font-family: var(--serif); font-size: 25px; font-weight: 500; line-height: 1.05; color: var(--ink); }
+.scorecard-head p { margin: 0; max-width: 58ch; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.scorecard-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.scorecard-table { width: 100%; min-width: 1060px; border-collapse: collapse; font-size: 12px; }
+.scorecard-table thead th {
+  padding: 11px 12px; text-align: left; white-space: nowrap;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+  color: var(--muted); background: rgba(0, 0, 0, 0.22); border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.scorecard-table thead th:first-child, .scorecard-table tbody th:first-child { padding-left: 22px; }
+.scorecard-table thead th:last-child, .scorecard-table tbody td:last-child { padding-right: 22px; }
+.scorecard-table tbody tr { border-bottom: 1px solid rgba(255, 255, 255, 0.065); }
+.scorecard-table tbody tr:last-child { border-bottom: none; }
+.scorecard-table tbody tr:hover { background: rgba(232, 196, 107, 0.04); }
+.scorecard-model { text-align: left; padding: 14px 14px 14px 22px; vertical-align: middle; min-width: 170px; }
+.scorecard-model > span, .scorecard-model > a { display: block; font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.15; color: var(--ink); text-decoration: none; }
+.scorecard-model > a:hover { color: var(--gold-2); }
+.scorecard-model small { display: block; margin-top: 4px; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.scorecard-cell { padding: 13px 12px; vertical-align: middle; white-space: nowrap; border-bottom: 1px solid rgba(255, 255, 255, 0.065); }
+.scorecard-cell:last-of-type { border-bottom: none; }
+.sc-val { display: inline-flex; align-items: baseline; gap: 2px; color: var(--gold-2); font-family: var(--mono); }
+.sc-val b { font-size: 15px; font-weight: 600; }
+.sc-val small { color: var(--muted); font-size: 9.5px; }
+.sc-bar { display: block; width: 72px; height: 4px; margin-top: 5px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+.sc-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--green)); }
+.scorecard-cell.sc-empty { color: var(--muted); }
+.scorecard-overall { padding: 13px 14px; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(255, 255, 255, 0.065); }
+.scorecard-table tbody tr:last-child .scorecard-overall { border-bottom: none; }
+.scorecard-overall a { text-decoration: none; }
+.scorecard-overall a:hover .sc-val b { color: #fff; }
+.scorecard-overall .sc-val { justify-content: flex-end; }
+.scorecard-overall .sc-val b { font-size: 19px; }
+.sc-band { display: block; margin-top: 3px; color: var(--green); font-size: 9.5px; font-weight: 600; letter-spacing: 0.04em; }
+.scorecard-total-head { text-align: right !important; }
+.scorecard-empty { padding: 13px 12px; color: var(--muted); text-align: center; }
+.lb-eval-link { display: block; margin-top: 6px; color: var(--gold-2); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; }
+.lb-eval-link:hover { color: #fff; text-decoration: underline; }
+.lb-eval-link + .lb-source { margin-top: 3px; }
+@media (max-width: 760px) {
+  .scorecard-head { padding: 16px; align-items: flex-start; gap: 10px; }
+  .scorecard-head h3 { font-size: 23px; }
+  .scorecard-table { min-width: 940px; }
+}

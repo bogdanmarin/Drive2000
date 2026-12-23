@@ -311,6 +311,57 @@
       "evaluationMethod": "automated-playwright-v2",
       "evaluatedAt": "2026-12-23T19:21:33.348Z",
       "evaluation": "results/big-pickle/evaluation/evaluation.json",
+      "evaluationPage": "results/big-pickle/evaluation.html",
+      "dimensions": [
+        {
+          "key": "playability",
+          "label": "Playability & race loop",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "driving",
+          "label": "Driving feel, AI & collisions",
+          "score": 14,
+          "max": 15
+        },
+        {
+          "key": "cars",
+          "label": "Car craft & variety",
+          "score": 13,
+          "max": 15
+        },
+        {
+          "key": "world",
+          "label": "World, route & scenery",
+          "score": 10.5,
+          "max": 15
+        },
+        {
+          "key": "natureAudio",
+          "label": "Nature, atmosphere & audio",
+          "score": 10,
+          "max": 10
+        },
+        {
+          "key": "uiMobile",
+          "label": "UI, HUD & mobile",
+          "score": 7.1,
+          "max": 10
+        },
+        {
+          "key": "engineering",
+          "label": "Engineering & robustness",
+          "score": 9.7,
+          "max": 10
+        },
+        {
+          "key": "fun",
+          "label": "Fun, polish & originality",
+          "score": 7.2,
+          "max": 10
+        }
+      ],
       "visualAudit": {
         "ok": true,
         "model": "opencode/muse-ember-1.1-free",
@@ -438,6 +489,57 @@
       "evaluationMethod": "automated-playwright-v2",
       "evaluatedAt": "2026-12-23T19:19:46.880Z",
       "evaluation": "results/deepseek-v4.1-flash-free/evaluation/evaluation.json",
+      "evaluationPage": "results/deepseek-v4.1-flash-free/evaluation.html",
+      "dimensions": [
+        {
+          "key": "playability",
+          "label": "Playability & race loop",
+          "score": 11,
+          "max": 15
+        },
+        {
+          "key": "driving",
+          "label": "Driving feel, AI & collisions",
+          "score": 11.5,
+          "max": 15
+        },
+        {
+          "key": "cars",
+          "label": "Car craft & variety",
+          "score": 14.3,
+          "max": 15
+        },
+        {
+          "key": "world",
+          "label": "World, route & scenery",
+          "score": 12.6,
+          "max": 15
+        },
+        {
+          "key": "natureAudio",
+          "label": "Nature, atmosphere & audio",
+          "score": 9.3,
+          "max": 10
+        },
+        {
+          "key": "uiMobile",
+          "label": "UI, HUD & mobile",
+          "score": 8.5,
+          "max": 10
+        },
+        {
+          "key": "engineering",
+          "label": "Engineering & robustness",
+          "score": 8.7,
+          "max": 10
+        },
+        {
+          "key": "fun",
+          "label": "Fun, polish & originality",
+          "score": 8.5,
+          "max": 10
+        }
+      ],
       "visualAudit": {
         "ok": false,
         "model": "opencode/muse-ember-1.1-free",
@@ -484,6 +586,8 @@
       "evaluationMethod": null,
       "evaluatedAt": null,
       "evaluation": null,
+      "evaluationPage": null,
+      "dimensions": null,
       "visualAudit": null,
       "notes": [],
       "caps": [],
@@ -515,6 +619,8 @@
       "evaluationMethod": null,
       "evaluatedAt": null,
       "evaluation": null,
+      "evaluationPage": null,
+      "dimensions": null,
       "visualAudit": null,
       "notes": [],
       "caps": [],
@@ -546,6 +652,8 @@
       "evaluationMethod": null,
       "evaluatedAt": null,
       "evaluation": null,
+      "evaluationPage": null,
+      "dimensions": null,
       "visualAudit": null,
       "notes": [],
       "caps": [],
@@ -577,6 +685,8 @@
       "evaluationMethod": null,
       "evaluatedAt": null,
       "evaluation": null,
+      "evaluationPage": null,
+      "dimensions": null,
       "visualAudit": null,
       "notes": [],
       "caps": [],
@@ -608,6 +718,8 @@
       "evaluationMethod": null,
       "evaluatedAt": null,
       "evaluation": null,
+      "evaluationPage": null,
+      "dimensions": null,
       "visualAudit": null,
       "notes": [],
       "caps": [],
@@ -639,6 +751,8 @@
       "evaluationMethod": null,
       "evaluatedAt": null,
       "evaluation": null,
+      "evaluationPage": null,
+      "dimensions": null,
       "visualAudit": null,
       "notes": [],
       "caps": [],
@@ -670,6 +784,8 @@
       "evaluationMethod": null,
       "evaluatedAt": null,
       "evaluation": null,
+      "evaluationPage": null,
+      "dimensions": null,
       "visualAudit": null,
       "notes": [],
       "caps": [],

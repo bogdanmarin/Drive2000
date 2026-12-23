@@ -10,7 +10,8 @@
  * Outputs:
  *   data/agents.json / agents.js   Drive2000 landing leaderboard
  *   README.md marker sections      leaderboard + model specs
- *   <threadrun>/site/benchmark/    playable builds, screenshots, data.js
+ *   results/<slug>/evaluation.html readable evaluation report from evaluation.json
+ *   <threadrun>/site/benchmark/    playable builds, screenshots, evaluation pages, data.js
  *
  * Usage:
  *   node benchmark/publish.mjs
@@ -18,8 +19,9 @@
  *   node benchmark/publish.mjs --no-threadrun
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, statSync, rmSync } from 'node:fs';
-import { dirname, extname, join, relative, resolve } from 'node:path';
+import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { collectEvidence, renderEvaluationPage } from './evaluation-page.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(readFileSync(join(root, 'benchmark', 'models.json'), 'utf8'));
@@ -113,6 +115,10 @@ function buildRun(run) {
     evaluationMethod: evaluation?.method || null,
     evaluatedAt: evaluation?.evaluatedAt || null,
     evaluation: evaluation ? `results/${run.slug}/evaluation/evaluation.json` : null,
+    evaluationPage: evaluation ? `results/${run.slug}/evaluation.html` : null,
+    dimensions: evaluation?.dimensions ? Object.entries(evaluation.dimensions).map(([key, dim]) => ({
+      key, label: dim.label || key, score: dim.score, max: dim.max,
+    })) : null,
     visualAudit: evaluation?.visualAudit ? {
       ok: !!evaluation.visualAudit.ok,
       model: evaluation.visualAudit.model || null,
@@ -191,18 +197,50 @@ mkdirSync(join(root, 'data'), { recursive: true });
 writeFileSync(join(root, 'data', 'agents.json'), JSON.stringify(data, null, 2) + '\n');
 writeFileSync(join(root, 'data', 'agents.js'), 'window.BENCHMARK_DATA = ' + JSON.stringify(data, null, 2) + ';\n');
 
+// Human-readable per-result evaluation reports (generated from evaluation.json).
+let evaluationPagesWritten = 0;
+for (const run of runs) {
+  if (!run.evaluationPage) continue;
+  const dir = join(root, 'results', run.slug);
+  const evaluation = readJson(join(dir, 'evaluation', 'evaluation.json'), null);
+  if (!evaluation) continue;
+  const metadata = readJson(join(dir, 'metadata.json'), {}) || {};
+  const evidence = collectEvidence(evaluation, dir, 'evaluation/');
+  const html = renderEvaluationPage({
+    run,
+    evaluation,
+    metadata,
+    evidence,
+    page: {
+      backHref: '../../index.html#leaderboard',
+      playHref: 'index.html',
+      rubricHref: '../../benchmark/rubric.md',
+      rawJsonHref: 'evaluation/evaluation.json',
+      judgeHref: isFile(join(dir, 'evaluation', 'visual-judge.json')) ? 'evaluation/visual-judge.json' : null,
+      repoHref: `https://github.com/bogdanmarin/Drive2000/tree/main/results/${run.slug}`,
+      siteLabel: 'Route 2000 leaderboard',
+    },
+  });
+  writeFileSync(join(dir, 'evaluation.html'), html);
+  evaluationPagesWritten++;
+}
+
 // README marker sections
 const readmePath = join(root, 'README.md');
 if (existsSync(readmePath)) {
   let readme = readFileSync(readmePath, 'utf8');
   const tableRows = runs.map((run) => {
-    const play = run.game ? `[Play](${run.game})` : '—';
     const score = run.score == null ? '—' : `${run.score}/100`;
     const spend = typeof run.costUsd === 'number' ? (run.costUsd === 0 ? 'free' : `$${run.costUsd.toFixed(2)}`) + ` / $${run.budgetUsd ?? budgetUsd}` : '—';
     const rank = run.status === 'completed' ? String(run.rank).padStart(2, '0') : '—';
-    return `| ${rank} | ${mdCell(run.agent)} | ${mdCell(run.creator)} | ${run.harness} | ${mdCell(run.run)} · ${run.date} | ${mdCell(run.result)} | ${spend} | ${score} | ${play} · [source](${run.source || '#'}) |`;
+    const links = [
+      run.game ? `[Play](${run.game})` : null,
+      run.evaluationPage ? `[evaluation](${run.evaluationPage})` : null,
+      `[source](${run.source || '#'})`,
+    ].filter(Boolean).join(' · ');
+    return `| ${rank} | ${mdCell(run.agent)} | ${mdCell(run.creator)} | ${run.harness} | ${mdCell(run.run)} · ${run.date} | ${mdCell(run.result)} | ${spend} | ${score} | ${links} |`;
   }).join('\n');
-  const leaderboardMd = `| # | Model | Creator | Harness | Run | Result | API spend | Score | Play / source |\n| -: | --- | --- | --- | --- | --- | ---: | ---: | --- |\n${tableRows}\n\nAutomated evaluator: \`${data.evaluation.method}\`. Scores are out of 100 and reflect the public [rubric](benchmark/rubric.md); every result is scored from its delivered folder without manual review.`;
+  const leaderboardMd = `| # | Model | Creator | Harness | Run | Result | API spend | Score | Play / evaluation / source |\n| -: | --- | --- | --- | --- | --- | ---: | ---: | --- |\n${tableRows}\n\nAutomated evaluator: \`${data.evaluation.method}\`. Scores are out of 100 and reflect the public [rubric](benchmark/rubric.md); every result is scored from its delivered folder without manual review. Each scored run has a readable report at \`results/<slug>/evaluation.html\` generated from its \`evaluation/evaluation.json\`.`;
   if (/<!-- LEADERBOARD:START -->[\s\S]*?<!-- LEADERBOARD:END -->/.test(readme)) {
     readme = readme.replace(/<!-- LEADERBOARD:START -->[\s\S]*?<!-- LEADERBOARD:END -->/, `<!-- LEADERBOARD:START -->\n${leaderboardMd}\n<!-- LEADERBOARD:END -->`);
   }
@@ -221,14 +259,17 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
   const benchRoot = join(siteRoot, 'benchmark');
   const gamesDir = join(benchRoot, 'results');
   const shotsDir = join(benchRoot, 'shots');
+  const evaluationsDir = join(benchRoot, 'evaluations');
   mkdirSync(gamesDir, { recursive: true });
   mkdirSync(shotsDir, { recursive: true });
+  mkdirSync(evaluationsDir, { recursive: true });
   for (const doc of ['benchmark/prompt.md', 'benchmark/rubric.md', 'benchmark/models.json']) {
     const srcDoc = join(root, doc);
     if (existsSync(srcDoc)) copyFileSync(srcDoc, join(benchRoot, doc.split('/').pop()));
   }
 
   const tRuns = [];
+  const evalSlugs = new Set();
   for (const run of runs) {
     let gameUrl = null;
     let thumbUrl = null;
@@ -244,22 +285,74 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
       copyFileSync(srcThumb, join(shotsDir, `${run.slug}${ext}`));
       thumbUrl = `benchmark/shots/${run.slug}${ext}`;
     }
+    let evaluationPageUrl = null;
+    let evaluationRawUrl = null;
+    if (run.evaluationPage) {
+      const srcDir = join(root, 'results', run.slug);
+      const evaluation = readJson(join(srcDir, 'evaluation', 'evaluation.json'), null);
+      if (evaluation) {
+        const evalOutDir = join(evaluationsDir, run.slug);
+        rmSync(evalOutDir, { recursive: true, force: true });
+        mkdirSync(evalOutDir, { recursive: true });
+        const artifacts = evaluation.artifacts || {};
+        for (const rel of Object.values(artifacts)) {
+          if (!rel || typeof rel !== 'string') continue;
+          const src = join(srcDir, rel);
+          if (isFile(src)) copyFileSync(src, join(evalOutDir, basename(rel)));
+        }
+        copyFileSync(join(srcDir, 'evaluation', 'evaluation.json'), join(evalOutDir, 'evaluation.json'));
+        if (isFile(join(srcDir, 'evaluation', 'visual-judge.json'))) {
+          copyFileSync(join(srcDir, 'evaluation', 'visual-judge.json'), join(evalOutDir, 'visual-judge.json'));
+        }
+        const base = `../evaluations/${run.slug}/`;
+        const html = renderEvaluationPage({
+          run,
+          evaluation,
+          metadata: readJson(join(srcDir, 'metadata.json'), {}) || {},
+          evidence: collectEvidence(evaluation, srcDir, base),
+          page: {
+            backHref: '../../benchmark.html#leaderboard',
+            playHref: `${run.slug}.html`,
+            rubricHref: '../rubric.md',
+            rawJsonHref: `${base}evaluation.json`,
+            judgeHref: isFile(join(evalOutDir, 'visual-judge.json')) ? `${base}visual-judge.json` : null,
+            repoHref: `https://github.com/bogdanmarin/Drive2000/tree/main/results/${run.slug}`,
+            siteLabel: 'LLMs Benchmark leaderboard',
+          },
+        });
+        writeFileSync(join(gamesDir, `${run.slug}-evaluation.html`), html);
+        evaluationPageUrl = `benchmark/results/${run.slug}-evaluation.html`;
+        evaluationRawUrl = `benchmark/evaluations/${run.slug}/evaluation.json`;
+        evalSlugs.add(run.slug);
+      }
+    }
     tRuns.push({
       ...run,
       gameUrl,
       thumbUrl,
+      evaluationPage: evaluationPageUrl,
+      evaluation: evaluationRawUrl,
+      visualAudit: run.visualAudit ? {
+        ...run.visualAudit,
+        report: run.visualAudit.report && evalSlugs.has(run.slug) ? `benchmark/evaluations/${run.slug}/visual-judge.json` : run.visualAudit.report,
+      } : null,
       sourceUrl: run.source ? `https://github.com/bogdanmarin/Drive2000/tree/main/${run.source.replace(/\/$/, '')}` : null,
     });
   }
   const validSlugs = new Set(runs.map((run) => run.slug));
   for (const entry of readdirSync(gamesDir)) {
     if (!entry.endsWith('.html')) continue;
-    const slug = entry.slice(0, -5);
-    if (!validSlugs.has(slug)) rmSync(join(gamesDir, entry), { force: true });
+    const isEval = entry.endsWith('-evaluation.html');
+    const slug = isEval ? entry.slice(0, -'-evaluation.html'.length) : entry.slice(0, -5);
+    if (isEval ? !evalSlugs.has(slug) : !validSlugs.has(slug)) rmSync(join(gamesDir, entry), { force: true });
   }
   for (const entry of readdirSync(shotsDir)) {
     const slug = entry.replace(/\.(png|jpe?g|webp)$/i, '');
     if (/\.(png|jpe?g|webp)$/i.test(entry) && !validSlugs.has(slug)) rmSync(join(shotsDir, entry), { force: true });
+  }
+  for (const entry of readdirSync(evaluationsDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    if (!evalSlugs.has(entry.name)) rmSync(join(evaluationsDir, entry.name), { recursive: true, force: true });
   }
   // Remove legacy baseline copy.
   rmSync(join(benchRoot, 'route2000.html'), { force: true });
@@ -276,4 +369,4 @@ console.log(`Published ${runs.length} runs (${completed.length} completed, ${dat
 for (const run of runs) {
   console.log(`  ${run.status === 'completed' ? String(run.rank).padStart(2, '0') : '--'} ${run.agent.padEnd(24)} ${run.harness.padEnd(8)} ${run.score == null ? '  —' : String(run.score).padStart(3)}/100  ${run.slug}`);
 }
-console.log(`Wrote data/agents.json, data/agents.js and README markers.${threadrunDir ? ` Synced ${threadrunSummary}.` : ''}`);
+console.log(`Wrote data/agents.json, data/agents.js, ${evaluationPagesWritten} evaluation page(s) and README markers.${threadrunDir ? ` Synced ${threadrunSummary}.` : ''}`);

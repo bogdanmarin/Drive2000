@@ -65,9 +65,13 @@
       const summary = run.summary ? `<span class="lb-result-summary">${esc(run.summary)}</span>` : '';
       const rank = typeof run.rank === 'number' && hasScore ? String(run.rank).padStart(2, '0') : '—';
 
+      const evalPage = run.evaluationPage || null;
+      const playLinks = [];
+      if (evalPage) playLinks.push(`<a class="lb-eval-link" href="${esc(evalPage)}">Evaluation report</a>`);
+      if (run.source) playLinks.push(`<a class="lb-source" href="${esc(run.source)}">source</a>`);
       const playCell = game
         ? `<a class="btn btn-gold" href="${esc(game)}" aria-label="Play ${esc(run.agent || slug)} ${esc(run.run || '')}">Play <span aria-hidden="true">▶</span></a>
-           ${run.source ? `<a class="lb-source" href="${esc(run.source)}">source &amp; evaluation</a>` : ''}`
+           ${playLinks.join('')}`
         : `<span class="lb-no-play">${run.status === 'failed' ? 'No playable result' : 'Run pending'}</span>`;
 
       return `
@@ -96,6 +100,60 @@
     if (runsEl) runsEl.textContent = String(scored);
     const updatedEl = document.getElementById('updated-date');
     if (updatedEl && (data.updated || runs[0].date)) updatedEl.textContent = fmtDate(data.updated || runs[0].date);
+  }
+
+  function renderScorecard() {
+    const head = document.getElementById('scorecard-head');
+    const body = document.getElementById('scorecard-body');
+    if (!head || !body) return;
+    const scored = (data.runs || []).filter((r) => r && typeof r.score === 'number' && Array.isArray(r.dimensions) && r.dimensions.length);
+    if (!scored.length) {
+      head.innerHTML = '<th scope="col">Model</th><th scope="col">Evaluation</th>';
+      body.innerHTML = '<tr><td colspan="2" class="table-empty">No scored dimensions published yet.</td></tr>';
+      return;
+    }
+    const dims = [];
+    const seen = new Set();
+    for (const run of scored) {
+      for (const dim of run.dimensions) {
+        if (!dim || !dim.key || seen.has(dim.key)) continue;
+        seen.add(dim.key);
+        dims.push({ key: dim.key, label: dim.label || dim.key, max: dim.max });
+      }
+    }
+    const short = {
+      playability: 'Playability',
+      driving: 'Driving',
+      cars: 'Cars',
+      world: 'World',
+      natureAudio: 'Nature & audio',
+      uiMobile: 'UI & mobile',
+      engineering: 'Engineering',
+      fun: 'Fun & polish',
+    };
+    head.innerHTML = `<th scope="col">Model</th>${dims.map((d) => `<th scope="col" title="${esc(d.label)}">${esc(short[d.key] || d.label)}</th>`).join('')}<th scope="col" class="scorecard-total-head">Overall</th>`;
+    body.innerHTML = scored.map((run) => {
+      const evalHref = run.evaluationPage || null;
+      const byKey = {};
+      for (const d of run.dimensions || []) byKey[d.key] = d;
+      const cells = dims.map((d) => {
+        const val = byKey[d.key];
+        if (!val) return '<td class="scorecard-empty">—</td>';
+        const max = Number(val.max || d.max) || 0;
+        const num = Number(val.score);
+        if (!isFinite(num)) return '<td class="scorecard-empty">—</td>';
+        const pct = Math.max(0, Math.min(100, max > 0 ? (num / max) * 100 : 0));
+        const display = Number.isInteger(num) ? String(num) : num.toFixed(1);
+        return `<td class="scorecard-cell"><span class="sc-val"><b>${esc(display)}</b><small>/${esc(max)}</small></span><span class="sc-bar" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></span></td>`;
+      }).join('');
+      const name = evalHref ? `<a href="${esc(evalHref)}">${esc(run.agent || run.slug)}</a>` : esc(run.agent || run.slug);
+      const overall = `<span class="sc-val"><b>${esc(run.score)}</b><small>/100</small></span><small class="sc-band">${esc(run.scoreBand || '')}</small>`;
+      return `<tr>
+        <th scope="row" class="scorecard-model"><span>${name}</span><small>Rank ${esc(run.rank)} · harness ${esc(run.harness || 'opencode')}</small></th>
+        ${cells}
+        <td class="scorecard-overall">${evalHref ? `<a href="${esc(evalHref)}" aria-label="Open evaluation report for ${esc(run.agent || run.slug)}">${overall}</a>` : overall}</td>
+      </tr>`;
+    }).join('');
   }
 
   function renderModels() {
@@ -217,6 +275,7 @@
 
   renderHero();
   renderLeaderboard();
+  renderScorecard();
   renderModels();
   setupCopyButtons();
 })();

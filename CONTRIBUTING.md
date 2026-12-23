@@ -79,7 +79,7 @@ Runner behavior:
 
 1. Skips already scored runs; adopts a complete game already under `$BENCH_WORK_DIR/runs/<slug>/index.html`; otherwise invokes `opencode run` for the free-route entry, one at a time.
 2. Tracks metered session cost from the local OpenCode database and enforces a `$5.00` safety cap plus the free-tier one-attempt-per-UTC-day cadence; it stops immediately on HTTP `429` / `FreeUsageLimitError` and pauses remaining free runs until the UTC reset. No paid fallback is permitted. Failed/rate-limit reasons are recorded in logs and metadata.
-3. Copies the deliverable to `results/<slug>/` (excluding `node_modules` and caches), runs `benchmark/evaluate.mjs`, then updates `data/agents.*`, README tables and the Threadrun copies via `benchmark/publish.mjs`.
+3. Copies the deliverable to `results/<slug>/` (excluding `node_modules` and caches), runs `benchmark/evaluate.mjs`, then updates `data/agents.*`, README tables, readable evaluation pages and the Threadrun copies via `benchmark/publish.mjs`.
 
 Useful environment variables: `BENCH_WORK_DIR`, `OPENCODE_BIN`, `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH`, `VISUAL_JUDGE_MODEL` (default `opencode/muse-ember-1.1-free`, a free vision route; evaluator time is outside the agent budget), `THREADRUN_DIR`, `BENCH_MAX_ATTEMPTS`, `OPENCODE_DB`, `OPENCODE_AUTH_FILE`.
 
@@ -103,7 +103,7 @@ Proposed entries must end with a playable game and automated score. If a model f
 
 - Drive2000 landing: `index.html`, `assets/benchmark.js`, `assets/benchmark.css`, generated `data/agents.js`.
 - Threadrun benchmark page: `/work/threadrun/site/benchmark.html`, `site/benchmark.css`, `site/benchmark/leaderboard.js`, generated `site/benchmark/data.js`, `site/benchmark/results/*.html`, `site/benchmark/shots/*.png`.
-- `node benchmark/publish.mjs --threadrun /work/threadrun` regenerates data, README tables, playable copies, screenshots and model specs. Do not hand-edit those generated copies.
+- `node benchmark/publish.mjs --threadrun /work/threadrun` regenerates data, README tables, playable copies, readable `evaluation.html` reports (Drive and Threadrun), evidence assets, screenshots and model specs. Do not hand-edit those generated copies.
 - Run the Threadrun checks before committing site changes: `cd /work/threadrun && python3 scripts/docs.py && python3 scripts/check_site.py`. Verify desktop 1440×900 and mobile 390×844. Only site files should change — do not bump the app version or trigger release/images workflows for benchmark/site work.
 - Commit with a clear message and push each repo only when the change is complete.
 
@@ -111,7 +111,7 @@ Proposed entries must end with a playable game and automated score. If a model f
 
 - [ ] Active roster contains free routes only; `opencode` harness and run conditions unchanged for every entry; free-tier one-attempt-per-UTC-day and stop-on-rate-limit guards intact.
 - [ ] No API keys, auth files, credentials or generated caches in the diff.
-- [ ] `results/<slug>/` has standalone `index.html`, source, README, screenshot, `metadata.json`, `evaluation/evaluation.json`, evidence frames and `visual-judge.json` (or a documented failure).
+- [ ] `results/<slug>/` has standalone `index.html`, source, README, screenshot, `metadata.json`, `evaluation/evaluation.json`, evidence frames, `visual-judge.json` (or a documented failure) and the generated readable `evaluation.html`.
 - [ ] `node --check benchmark/*.mjs assets/benchmark.js` passes.
 - [ ] `python3 /work/threadrun/scripts/docs.py && python3 /work/threadrun/scripts/check_site.py` passes for site syncs.
 - [ ] All proposed runs are either completed with a score or honestly reported as failed/paused with the budget/allowance reason.
