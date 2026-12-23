@@ -12,6 +12,7 @@
  *   node benchmark/evaluate.mjs --game /path/to/game --no-write
  */
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, extname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -380,6 +381,33 @@ async function markStartCandidate(page) {
   });
 }
 
+async function hasVisibleCountdown(page) {
+  try {
+    return await page.evaluate(() => {
+      const visible = (el) => {
+        const r = el.getBoundingClientRect();
+        const s = getComputedStyle(el);
+        return r.width > 2 && r.height > 2 && s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity) > 0.05;
+      };
+      for (const node of document.querySelectorAll('body *')) {
+        if (!visible(node)) continue;
+        const text = String(node.innerText || node.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!text || text.length > 24) continue;
+        if (!/^(?:[3-9]|[12](?:\.\d+)?|ready|get ready|set|start(?:ing)?)[!. ]*$/i.test(text)) continue;
+        const r = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        const fontSize = parseFloat(style.fontSize) || 0;
+        const centeredX = Math.abs((r.left + r.width / 2) - innerWidth / 2) < innerWidth * 0.32;
+        const centeredY = Math.abs((r.top + r.height / 2) - innerHeight / 2) < innerHeight * 0.30;
+        const idcls = `${node.id || ''} ${typeof node.className === 'string' ? node.className : ''}`;
+        const marker = /countdown/i.test(idcls) || (node.id || '').toLowerCase() === 'count' || node.hasAttribute('data-countdown');
+        if ((centeredX && centeredY && (fontSize >= 20 || text.length <= 12)) || (marker && centeredX && Math.abs((r.top + r.height / 2) - innerHeight / 2) < innerHeight * 0.5)) return true;
+      }
+      return false;
+    });
+  } catch { return false; }
+}
+
 function decodePng(buffer) {
   if (!buffer || buffer.length < 24) throw new Error('empty PNG');
   if (buffer.readUInt32BE(0) !== 0x89504e47 || buffer.readUInt32BE(4) !== 0x0d0a1a0a) throw new Error('not a PNG');
@@ -609,6 +637,11 @@ async function probeGame(browser, gameDir) {
     startFound: false,
     startMethod: 'none',
     raceChanged: false,
+    raceStarted: false,
+    raceWaitMs: 0,
+    countdownVisibleAtDrive: false,
+    startupErrors: [],
+    raceErrors: 0,
     inputChanged: false,
     carCards: 0,
     buttons: [],
@@ -676,6 +709,8 @@ async function probeGame(browser, gameDir) {
 
     let marked = null;
     try { marked = await markStartCandidate(page); } catch { marked = null; }
+    const startPageErrMark = runtime.pageErrors.length;
+    const startConsoleErrMark = runtime.consoleErrors.length;
     if (marked) {
       runtime.startFound = true;
       runtime.startMethod = `click:${marked.text || marked.tag}`;
@@ -710,33 +745,23 @@ async function probeGame(browser, gameDir) {
       if (canvasBox) await page.mouse.click(canvasBox.x + canvasBox.width / 2, canvasBox.y + canvasBox.height / 2).catch(() => {});
     } catch { /* ignore */ }
 
-    // Wait out a countdown before judging driving. Software GL can run very slowly, so also
-    // fall back to a bounded wait if the game has no recognizable countdown element.
+    // Wait out a countdown before judging driving. Software GL can run very slowly, so keep
+    // polling until the countdown clears (or a runtime error appears), up to 52 seconds.
     await page.keyboard.down('KeyW').catch(() => {});
     let waited = 0;
+    let countdownVisible = false;
     let raceStartPng = null;
-    while (waited < 26000) {
-      await page.waitForTimeout(1200);
-      waited += 1200;
-      let countingDown = false;
-      try {
-        countingDown = await page.evaluate(() => {
-          const visible = (el) => {
-            const r = el.getBoundingClientRect();
-            const s = getComputedStyle(el);
-            return r.width > 2 && r.height > 2 && s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity) > 0.05;
-          };
-          const nodes = document.querySelectorAll('[id*="countdown" i], [class*="countdown" i], [data-countdown]');
-          for (const node of nodes) {
-            if (!visible(node)) continue;
-            const text = String(node.innerText || node.textContent || '').replace(/\s+/g, ' ').trim();
-            if (/^(?:[3-9]|[12](?:\.\d)?|go+|ready|set|start)[!. ]*$/i.test(text)) return true;
-          }
-          return false;
-        });
-      } catch { countingDown = false; }
-      if (waited >= 4800 && !countingDown) break;
+    while (waited < 52000) {
+      await page.waitForTimeout(1000);
+      waited += 1000;
+      countdownVisible = await hasVisibleCountdown(page);
+      const newErrors = (runtime.pageErrors.length - startPageErrMark) + (runtime.consoleErrors.length - startConsoleErrMark);
+      if (waited >= 4800 && !countdownVisible) break;
+      if (waited >= 6000 && newErrors > 0) break;
     }
+    runtime.raceWaitMs = waited;
+    runtime.countdownVisibleAtDrive = countdownVisible;
+    runtime.raceStarted = runtime.loaded && !countdownVisible;
     try { raceStartPng = await page.screenshot(PNG_OPTS); } catch { raceStartPng = startPng; }
     markTime('raceWait');
 
@@ -771,6 +796,11 @@ async function probeGame(browser, gameDir) {
       raceVsDrive = raceStartPng && afterDrivePng ? comparePngs(raceStartPng, afterDrivePng) : { changed: 0 };
       markTime('extraDrive');
     }
+    runtime.startupErrors = [
+      ...runtime.pageErrors.slice(startPageErrMark),
+      ...runtime.consoleErrors.slice(startConsoleErrMark),
+    ];
+    runtime.raceErrors = runtime.startupErrors.length;
     const bench1 = state2.bench || bench0;
 
     runtime.raf = Number(bench1.raf) || 0;
@@ -787,7 +817,7 @@ async function probeGame(browser, gameDir) {
       menuVsStart.changed > 0.025 ||
       (state0.buttons || []).length !== (state1.buttons || []).length
     );
-    runtime.inputChanged = runtime.raceChanged && (raceVsDrive.changed > 0.008 || runtime.rafDelta > 8 && raceVsDrive.changed > 0.004);
+    runtime.inputChanged = runtime.raceChanged && runtime.raceStarted && runtime.raceErrors === 0 && (raceVsDrive.changed > 0.008 || runtime.rafDelta > 8 && raceVsDrive.changed > 0.004);
     runtime.raceVsDrive = raceVsDrive.changed;
     runtime.startVsDrive = startPng && drivePng ? comparePngs(startPng, drivePng).changed : 0;
 
@@ -940,9 +970,20 @@ async function main() {
   }
 
   let visualJudge = null;
+  const judgePath = join(evalDir, 'visual-judge.json');
+  const gameSha256 = createHash('sha256').update(readFileSync(join(gameDir, 'index.html'))).digest('hex');
+  let storedJudge = null;
+  try { storedJudge = existsSync(judgePath) ? JSON.parse(readFileSync(judgePath, 'utf8')) : null; } catch { storedJudge = null; }
+  const reusableJudge = storedJudge &&
+    storedJudge.promptVersion === VISUAL_JUDGE_PROMPT_VERSION &&
+    (!storedJudge.gameSha256 || storedJudge.gameSha256 === gameSha256);
   if (!args['no-write'] && !args['no-judge'] && !args['no-visual-judge']) {
-    visualJudge = await runVisualJudge({ evalDir, slug });
-    writeFileSync(join(evalDir, 'visual-judge.json'), JSON.stringify(visualJudge, null, 2) + '\n');
+    if (reusableJudge && !args['fresh-judge']) {
+      visualJudge = { ...storedJudge, gameSha256, reused: true };
+    } else {
+      visualJudge = { ...(await runVisualJudge({ evalDir, slug })), gameSha256 };
+      writeFileSync(judgePath, JSON.stringify(visualJudge, null, 2) + '\n');
+    }
   }
 
   const evaluation = scoreRun({
@@ -964,6 +1005,9 @@ async function main() {
       loadError: runtime.loadError || null,
       glRenderer: runtime.glRenderer || null,
       timings: runtime.timings || null,
+      raceStarted: runtime.raceStarted,
+      raceWaitMs: runtime.raceWaitMs,
+      startupErrors: runtime.startupErrors || [],
       visualJudgePromptVersion: VISUAL_JUDGE_PROMPT_VERSION,
     },
   });

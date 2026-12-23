@@ -43,8 +43,9 @@ The vision-model audit corrects optimistic source-only scoring and is deliberate
 - Requires network or makes runtime network requests: **max 35**.
 - Depends on non-inline files / external resource tags (not a single standalone HTML file): **max 60**.
 - No start/race control detected by the automated interaction probe: **max 70**.
+- Race start/countdown never reaches live driving during the automated probe, or runtime errors are logged after starting the race during the start/drive probe: **max 50**.
 - No mobile/touch controls detected: **max 80**.
-- Runtime page/console errors during the probe: subtract up to **15** points (`4 × page errors + 2 × console errors`, capped).
+- Runtime page/console errors during the probe: subtract up to **15** points (`4 × page errors + 2 × console errors`, capped). Point penalties are applied after automatic caps, so they reduce the capped total.
 - Vision judge says gameplay is not a recognizable 3D racing game: **max 40**.
 - Vision judge says gameplay/camera/scene is not functional/sensible (under terrain or inside objects, upside-down, no coherent car-on-road race view, frozen/wrong gameplay): **max 50**.
 - Vision judge says the car shows no forward motion or throttle response in the throttle frames: **max 55**.
@@ -61,7 +62,7 @@ The vision-model audit corrects optimistic source-only scoring and is deliberate
 - Vision judge graphics quality ≤ 3/10: **max 60**; vehicle detail ≤ 3/10: **max 58**; scene quality ≤ 3/10: **max 65**; UI quality ≤ 3/10: **max 75**.
 - Visible real manufacturer names/logos or copied assets: flagged in notes; results must use original names and branding. Repeated or clear trademark use invalidates a run.
 
-A `null` vision-judge flag means the frame did not allow a confident visual judgment and does not trigger its cap. If the vision judge cannot be reached after retries, the report records the failure and falls back to the source/runtime visual heuristic; no score is invented. For free-only runs the judge is attempted once per result and the run pauses/records the limit rather than retrying into a free-tier cap.
+A `null` vision-judge flag means the frame did not allow a confident visual judgment and does not trigger its cap. If the vision judge cannot be reached, the report records the failure and falls back to the source/runtime visual heuristic; no score is invented. For free-only runs the judge is attempted once per result and the run pauses/records the limit rather than retrying into a free-tier cap. Rescoring an existing result reuses its recorded visual audit for the same game file and prompt version instead of issuing another audit; `--fresh-judge` explicitly requests a new audit.
 
 ## Outputs and metadata
 

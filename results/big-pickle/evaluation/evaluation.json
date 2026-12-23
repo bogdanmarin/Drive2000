@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "method": "automated-playwright-v2",
-  "evaluatedAt": "2026-12-23T17:42:55.964Z",
-  "score": 50,
+  "evaluatedAt": "2026-12-23T19:21:33.348Z",
+  "score": 46,
   "band": "Partial",
   "pointsBeforeCaps": 86.5,
   "caps": [
@@ -68,10 +68,10 @@
           "earned": 3,
           "max": 3,
           "evidence": {
-            "drawCalls": 25564,
-            "drawDelta": 24595,
-            "raf": 76,
-            "rafDelta": 72,
+            "drawCalls": 26687,
+            "drawDelta": 25639,
+            "raf": 79,
+            "rafDelta": 75,
             "hasWebGL": true
           }
         },
@@ -82,7 +82,10 @@
           "evidence": {
             "startFound": true,
             "startMethod": "click:START RACE",
-            "raceChanged": true
+            "raceChanged": true,
+            "raceStarted": true,
+            "raceWaitMs": 5000,
+            "startupErrors": 0
           }
         },
         {
@@ -91,7 +94,7 @@
           "max": 3,
           "evidence": {
             "inputChanged": true,
-            "imageDiff": 0.622
+            "imageDiff": 0.624
           }
         },
         {
@@ -304,10 +307,10 @@
           "max": 5,
           "evidence": {
             "contexts": 1,
-            "started": 21,
+            "started": 22,
             "oscillators": 10,
-            "bufferSources": 11,
-            "filters": 12,
+            "bufferSources": 12,
+            "filters": 13,
             "waveshapers": 0,
             "nodeTypes": 4
           }
@@ -451,7 +454,7 @@
           "max": 1,
           "evidence": {
             "htmlSize": 602160,
-            "loadMs": 1226
+            "loadMs": 1424
           }
         },
         {
@@ -515,9 +518,9 @@
           "earned": 2,
           "max": 2,
           "evidence": {
-            "rafDelta": 72,
-            "drawDelta": 24595,
-            "imageDiffDrive": 0.622,
+            "rafDelta": 75,
+            "drawDelta": 25639,
+            "imageDiffDrive": 0.624,
             "raceChanged": true
           }
         },
@@ -527,7 +530,7 @@
           "max": 2,
           "evidence": {
             "nodeTypes": 4,
-            "started": 21
+            "started": 22
           }
         },
         {
@@ -579,6 +582,10 @@
     "startFound": true,
     "startMethod": "click:START RACE",
     "raceChanged": true,
+    "raceStarted": true,
+    "raceWaitMs": 5000,
+    "countdownVisibleAtDrive": false,
+    "startupErrors": 0,
     "inputChanged": true,
     "carCards": 6,
     "staticCarEstimate": 6,
@@ -587,18 +594,18 @@
     "networkRequests": 0,
     "pageErrors": 0,
     "consoleErrors": 0,
-    "loadMs": 1226,
+    "loadMs": 1424,
     "htmlSize": 602160,
     "audio": {
       "contexts": 1,
-      "started": 21,
+      "started": 22,
       "oscillators": 10,
-      "bufferSources": 11
+      "bufferSources": 12
     },
     "visualQuality": 0.4,
     "screenshotDiffStart": 0.805,
-    "screenshotDiffDrive": 0.622,
-    "screenshotDiffRaceDrive": 0.255,
+    "screenshotDiffDrive": 0.624,
+    "screenshotDiffRaceDrive": 0.271,
     "visualJudgeOk": true,
     "visualJudge": {
       "graphics": 3,
@@ -628,6 +635,7 @@
     "model": "opencode/muse-ember-1.1-free",
     "harness": "opencode",
     "promptVersion": "route2000-visual-judge-v2",
+    "reused": true,
     "latencyMs": 26173,
     "frames": [
       "menu.png",
@@ -676,16 +684,19 @@
     "loadError": null,
     "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "timings": {
-      "gotoLoad": 1637,
-      "menuWait": 3804,
-      "menuState": 47,
-      "menuShot": 8411,
-      "startFlow": 4551,
-      "raceWait": 6927,
-      "driveShot": 4116,
-      "driveHold": 6039,
-      "mobilePass": 11301
+      "gotoLoad": 1938,
+      "menuWait": 3802,
+      "menuState": 66,
+      "menuShot": 6371,
+      "startFlow": 5602,
+      "raceWait": 7040,
+      "driveShot": 3918,
+      "driveHold": 6466,
+      "mobilePass": 11692
     },
+    "raceStarted": true,
+    "raceWaitMs": 5000,
+    "startupErrors": [],
     "visualJudgePromptVersion": "route2000-visual-judge-v2"
   },
   "slug": "big-pickle",

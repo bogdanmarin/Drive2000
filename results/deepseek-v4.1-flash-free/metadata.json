@@ -33,13 +33,13 @@
   },
   "evaluation": {
     "method": "automated-playwright-v2",
-    "score": 60,
-    "band": "Solid",
-    "evaluatedAt": "2026-12-23T18:51:23.841Z",
+    "score": 42,
+    "band": "Partial",
+    "evaluatedAt": "2026-12-23T19:19:46.880Z",
     "report": "evaluation/evaluation.json",
     "breakdown": {
-      "playability": 15,
-      "driving": 14,
+      "playability": 11,
+      "driving": 11.5,
       "cars": 14.3,
       "world": 12.6,
       "natureAudio": 9.3,

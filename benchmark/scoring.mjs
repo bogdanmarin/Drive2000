@@ -49,22 +49,25 @@ export function findExternalResources(html) {
     found.push({ kind, ref: value.slice(0, 160) });
   };
 
-  for (const m of html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi)) push('script', m[1]);
-  for (const m of html.matchAll(/<link\b[^>]*>/gi)) {
+  // Strip JavaScript bodies before scanning tags so template literals like `<img src="${...}">`
+  // inside inline scripts are not mistaken for real external resource tags.
+  const markup = html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, '$1</script>');
+  for (const m of markup.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi)) push('script', m[1]);
+  for (const m of markup.matchAll(/<link\b[^>]*>/gi)) {
     const tag = m[0];
     const rel = /\brel\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1] || '';
     if (!/(stylesheet|preload|modulepreload|prefetch|icon|manifest)/i.test(rel)) continue;
     const href = /\bhref\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1];
     push(`link:${rel || 'resource'}`, href);
   }
-  for (const m of html.matchAll(/<(?:img|source|audio|video|iframe)\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
+  for (const m of markup.matchAll(/<(?:img|source|audio|video|iframe)\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
     push('embedded-src', m[1]);
   }
 
   // Only inspect CSS regions for @import/url(): JavaScript contains URL(...) calls.
   const cssBlocks = [];
-  for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) cssBlocks.push(m[1]);
-  for (const m of html.matchAll(/\bstyle\s*=\s*["']([^"']*)["']/gi)) cssBlocks.push(m[1]);
+  for (const m of markup.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) cssBlocks.push(m[1]);
+  for (const m of markup.matchAll(/\bstyle\s*=\s*["']([^"']*)["']/gi)) cssBlocks.push(m[1]);
   for (const css of cssBlocks) {
     for (const m of css.matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)/gi)) push('css-import', m[1]);
     for (const m of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
@@ -330,6 +333,8 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
   const gameVisual = visuals.gameplay || visuals.menu || null;
   const visualScore = visualQuality(gameVisual);
 
+  const startupErrors = Array.isArray(rt.startupErrors) ? rt.startupErrors : [];
+  const raceStarted = rt.raceStarted !== false;
   const game = visualQuality(gameVisual);
   const audit = visualJudge && visualJudge.ok && visualJudge.verdict ? visualJudge.verdict : null;
   const imgDiffDrive = Number(visuals.diffDrive) || 0;
@@ -344,8 +349,8 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
     addCheck(checks, 'Loads from file:// with a visible game surface', loaded && (rt.canvasCount || 0) > 0 ? 2 : loaded ? 1 : 0, 2, { canvasCount: rt.canvasCount || 0 });
     const active = loaded && (drawCalls > 10 || (rt.canvasCount > 0 && rafDelta > 3 && hasWebGL));
     addCheck(checks, 'Rendering loop is active (WebGL draw calls / animation frames)', active ? 3 : loaded && rafDelta > 2 ? 1.5 : 0, 3, { drawCalls, drawDelta, raf, rafDelta, hasWebGL });
-    addCheck(checks, 'Start control found and race begins', rt.startFound ? (rt.raceChanged ? 3 : 1) : 0, 3, { startFound: !!rt.startFound, startMethod: rt.startMethod || 'none', raceChanged: !!rt.raceChanged });
-    const inputSignal = !!rt.inputChanged;
+    addCheck(checks, 'Start control found and race begins', rt.startFound ? (rt.raceChanged && raceStarted && startupErrors.length === 0 ? 3 : rt.raceChanged ? 1 : 0) : 0, 3, { startFound: !!rt.startFound, startMethod: rt.startMethod || 'none', raceChanged: !!rt.raceChanged, raceStarted, raceWaitMs: Number(rt.raceWaitMs) || 0, startupErrors: startupErrors.length });
+    const inputSignal = !!rt.inputChanged && raceStarted && startupErrors.length === 0;
     addCheck(checks, 'Keyboard input produces a live driving response', inputSignal ? 3 : rt.startFound ? 1 : 0, 3, { inputChanged: !!rt.inputChanged, imageDiff: imgDiffDrive });
     const loopCount = ['countdown', 'pause', 'results', 'retry', 'garage'].filter((key) => src.ui[key]).length;
     addCheck(checks, 'Race-loop states present (countdown, pause, results, retry, garage)', (loopCount / 5) * 2, 2, { present: Object.keys(src.ui).filter((k) => src.ui[k]) });
@@ -517,6 +522,8 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
     if (errors.network.length > 0) caps.push({ cap: 35, reason: 'Result made runtime network requests (must be 100% offline)' });
     else if (errors.extra.length > 0 || src.hasExternalTags) caps.push({ cap: 60, reason: 'Result depends on non-inline files and is not a single standalone HTML file' });
     if (!rt.startFound) caps.push({ cap: 70, reason: 'No start/race control was detected by the automated interaction probe' });
+    if (!raceStarted) caps.push({ cap: 50, reason: 'Race never cleared the start/countdown into live driving during the automated probe' });
+    if (startupErrors.length) caps.push({ cap: 50, reason: `Runtime errors occurred after starting the race during the automated probe (${startupErrors.slice(0, 2).join(' | ')})` });
   }
 
   if (audit) {
@@ -574,8 +581,8 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
   const hasTouch = (mobile.touchControls || 0) > 0 || src.engineering.touchEvents || src.engineering.touchControls;
   if (loaded && !hasTouch) caps.push({ cap: 80, reason: 'No mobile/touch controls detected' });
 
-  total = total - totalPenalty;
   for (const cap of caps) total = Math.min(total, cap.cap);
+  total = total - totalPenalty;
   const score = Math.max(0, Math.min(100, Math.round(total)));
 
   const notes = [];
@@ -605,6 +612,10 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
       startFound: !!rt.startFound,
       startMethod: rt.startMethod || 'none',
       raceChanged: !!rt.raceChanged,
+      raceStarted,
+      raceWaitMs: Number(rt.raceWaitMs) || 0,
+      countdownVisibleAtDrive: !!rt.countdownVisibleAtDrive,
+      startupErrors: startupErrors.length,
       inputChanged: !!rt.inputChanged,
       carCards: Number(rt.carCards) || 0,
       staticCarEstimate: src.carStaticEstimate,
@@ -642,6 +653,7 @@ export function scoreRun({ html, runtime, deliverable = {}, visuals = {}, visual
       model: visualJudge.model || null,
       harness: visualJudge.harness || 'opencode',
       promptVersion: visualJudge.promptVersion || null,
+      ...(visualJudge.reused ? { reused: true } : {}),
       latencyMs: visualJudge.latencyMs || null,
       frames: visualJudge.frames || [],
       ...(visualJudge.rateLimited ? { rateLimited: true } : {}),

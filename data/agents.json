@@ -87,7 +87,7 @@
         "big-pickle"
       ],
       "completedRuns": 1,
-      "bestScore": 50,
+      "bestScore": 46,
       "bestRunSlug": "big-pickle"
     },
     {
@@ -110,7 +110,7 @@
         "deepseek-v4.1-flash-free"
       ],
       "completedRuns": 1,
-      "bestScore": 60,
+      "bestScore": 42,
       "bestRunSlug": "deepseek-v4.1-flash-free"
     },
     {
@@ -278,61 +278,6 @@
   ],
   "runs": [
     {
-      "slug": "deepseek-v4.1-flash-free",
-      "agent": "DeepSeek V4.1 Flash 1214 Free",
-      "run": "v2",
-      "profile": "deepseek-v4.1-flash-free",
-      "creator": "DeepSeek-AI",
-      "modelId": "opencode/deepseek-v4.1-flash-free",
-      "harness": "opencode",
-      "date": "2026-12-23",
-      "status": "completed",
-      "proposed": true,
-      "freeRoute": true,
-      "result": "Route 2000 — Normandie",
-      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
-      "game": "results/deepseek-v4.1-flash-free/index.html",
-      "source": "results/deepseek-v4.1-flash-free/",
-      "thumbnail": "results/deepseek-v4.1-flash-free/evaluation/gameplay.png",
-      "score": 60,
-      "budgetUsd": 5,
-      "costUsd": 0,
-      "scoreBand": "Solid",
-      "scoreBreakdown": {
-        "playability": 15,
-        "driving": 14,
-        "cars": 14.3,
-        "world": 12.6,
-        "natureAudio": 9.3,
-        "uiMobile": 8.5,
-        "engineering": 8.7,
-        "fun": 8.5
-      },
-      "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-23T18:51:23.841Z",
-      "evaluation": "results/deepseek-v4.1-flash-free/evaluation/evaluation.json",
-      "visualAudit": {
-        "ok": false,
-        "model": "opencode/muse-ember-1.1-free",
-        "promptVersion": "route2000-visual-judge-v2",
-        "report": "results/deepseek-v4.1-flash-free/evaluation/visual-judge.json",
-        "verdict": null,
-        "error": "visual judge timed out"
-      },
-      "notes": [
-        "Result depends on non-inline files and is not a single standalone HTML file",
-        "1 external resource reference(s) found in the HTML."
-      ],
-      "caps": [
-        {
-          "cap": 60,
-          "reason": "Result depends on non-inline files and is not a single standalone HTML file"
-        }
-      ],
-      "knownGaps": [],
-      "rank": 1
-    },
-    {
       "slug": "big-pickle",
       "agent": "Big Pickle",
       "run": "v2",
@@ -349,7 +294,7 @@
       "game": "results/big-pickle/index.html",
       "source": "results/big-pickle/",
       "thumbnail": "results/big-pickle/evaluation/gameplay.png",
-      "score": 50,
+      "score": 46,
       "budgetUsd": 5,
       "costUsd": 0,
       "scoreBand": "Partial",
@@ -364,7 +309,7 @@
         "fun": 7.2
       },
       "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-23T17:42:55.964Z",
+      "evaluatedAt": "2026-12-23T19:21:33.348Z",
       "evaluation": "results/big-pickle/evaluation/evaluation.json",
       "visualAudit": {
         "ok": true,
@@ -454,6 +399,61 @@
         {
           "cap": 58,
           "reason": "Visual judge: vehicle detail is 2/10"
+        }
+      ],
+      "knownGaps": [],
+      "rank": 1
+    },
+    {
+      "slug": "deepseek-v4.1-flash-free",
+      "agent": "DeepSeek V4.1 Flash 1214 Free",
+      "run": "v2",
+      "profile": "deepseek-v4.1-flash-free",
+      "creator": "DeepSeek-AI",
+      "modelId": "opencode/deepseek-v4.1-flash-free",
+      "harness": "opencode",
+      "date": "2026-12-23",
+      "status": "completed",
+      "proposed": true,
+      "freeRoute": true,
+      "result": "Route 2000 — Normandie",
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
+      "game": "results/deepseek-v4.1-flash-free/index.html",
+      "source": "results/deepseek-v4.1-flash-free/",
+      "thumbnail": "results/deepseek-v4.1-flash-free/evaluation/gameplay.png",
+      "score": 42,
+      "budgetUsd": 5,
+      "costUsd": 0,
+      "scoreBand": "Partial",
+      "scoreBreakdown": {
+        "playability": 11,
+        "driving": 11.5,
+        "cars": 14.3,
+        "world": 12.6,
+        "natureAudio": 9.3,
+        "uiMobile": 8.5,
+        "engineering": 8.7,
+        "fun": 8.5
+      },
+      "evaluationMethod": "automated-playwright-v2",
+      "evaluatedAt": "2026-12-23T19:19:46.880Z",
+      "evaluation": "results/deepseek-v4.1-flash-free/evaluation/evaluation.json",
+      "visualAudit": {
+        "ok": false,
+        "model": "opencode/muse-ember-1.1-free",
+        "promptVersion": "route2000-visual-judge-v2",
+        "report": "results/deepseek-v4.1-flash-free/evaluation/visual-judge.json",
+        "verdict": null,
+        "error": "visual judge timed out"
+      },
+      "notes": [
+        "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93))",
+        "Console errors: TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)"
+      ],
+      "caps": [
+        {
+          "cap": 50,
+          "reason": "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93))"
         }
       ],
       "knownGaps": [],

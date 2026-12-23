@@ -11,8 +11,8 @@ Open **[`index.html`](index.html)** for the benchmark landing page: playable lea
 <!-- LEADERBOARD:START -->
 | # | Model | Creator | Harness | Run | Result | API spend | Score | Play / source |
 | -: | --- | --- | --- | --- | --- | ---: | ---: | --- |
-| 01 | DeepSeek V4.1 Flash 1214 Free | DeepSeek-AI | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 60/100 | [Play](results/deepseek-v4.1-flash-free/index.html) · [source](results/deepseek-v4.1-flash-free/) |
-| 02 | Big Pickle | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 50/100 | [Play](results/big-pickle/index.html) · [source](results/big-pickle/) |
+| 01 | Big Pickle | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 46/100 | [Play](results/big-pickle/index.html) · [source](results/big-pickle/) |
+| 02 | DeepSeek V4.1 Flash 1214 Free | DeepSeek-AI | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 42/100 | [Play](results/deepseek-v4.1-flash-free/index.html) · [source](results/deepseek-v4.1-flash-free/) |
 | — | Flint 1.1 Free | Undisclosed (OpenCode free preview) | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
 | — | Hy4 flash Free | Undisclosed (OpenCode free preview) | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
 | — | Iceman Free | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | — · [source](#) |
