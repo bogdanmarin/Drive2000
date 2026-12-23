@@ -60,11 +60,11 @@ window.BENCHMARK_DATA = {
   },
   "counts": {
     "runs": 9,
-    "completed": 2,
-    "playable": 2,
-    "scored": 2,
+    "completed": 3,
+    "playable": 3,
+    "scored": 3,
     "proposed": 9,
-    "proposedComplete": 2,
+    "proposedComplete": 3,
     "models": 9
   },
   "profiles": [
@@ -271,12 +271,110 @@ window.BENCHMARK_DATA = {
       "runSlugs": [
         "subq-savant-1.4-free"
       ],
-      "completedRuns": 0,
-      "bestScore": null,
-      "bestRunSlug": null
+      "completedRuns": 1,
+      "bestScore": 90,
+      "bestRunSlug": "subq-savant-1.4-free"
     }
   ],
   "runs": [
+    {
+      "slug": "subq-savant-1.4-free",
+      "agent": "SubQ Savant 1.4 Free",
+      "run": "v2",
+      "profile": "subq-savant-1.4-free",
+      "creator": "Subquadratic",
+      "modelId": "opencode/subq-savant-1.4-free",
+      "harness": "opencode",
+      "date": "2026-12-23",
+      "status": "completed",
+      "proposed": true,
+      "freeRoute": true,
+      "result": "Route 2000 — Normandie",
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
+      "game": "results/subq-savant-1.4-free/index.html",
+      "source": "results/subq-savant-1.4-free/",
+      "thumbnail": "results/subq-savant-1.4-free/evaluation/gameplay.png",
+      "score": 90,
+      "budgetUsd": 5,
+      "costUsd": 0,
+      "scoreBand": "Exceptional",
+      "scoreBreakdown": {
+        "playability": 15,
+        "driving": 13.5,
+        "cars": 13.9,
+        "world": 12,
+        "natureAudio": 10,
+        "uiMobile": 7.5,
+        "engineering": 9.7,
+        "fun": 8.2
+      },
+      "evaluationMethod": "automated-playwright-v2",
+      "evaluatedAt": "2026-12-23T20:46:17.977Z",
+      "evaluation": "results/subq-savant-1.4-free/evaluation/evaluation.json",
+      "evaluationPage": "results/subq-savant-1.4-free/evaluation.html",
+      "dimensions": [
+        {
+          "key": "playability",
+          "label": "Playability & race loop",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "driving",
+          "label": "Driving feel, AI & collisions",
+          "score": 13.5,
+          "max": 15
+        },
+        {
+          "key": "cars",
+          "label": "Car craft & variety",
+          "score": 13.9,
+          "max": 15
+        },
+        {
+          "key": "world",
+          "label": "World, route & scenery",
+          "score": 12,
+          "max": 15
+        },
+        {
+          "key": "natureAudio",
+          "label": "Nature, atmosphere & audio",
+          "score": 10,
+          "max": 10
+        },
+        {
+          "key": "uiMobile",
+          "label": "UI, HUD & mobile",
+          "score": 7.5,
+          "max": 10
+        },
+        {
+          "key": "engineering",
+          "label": "Engineering & robustness",
+          "score": 9.7,
+          "max": 10
+        },
+        {
+          "key": "fun",
+          "label": "Fun, polish & originality",
+          "score": 8.2,
+          "max": 10
+        }
+      ],
+      "visualAudit": {
+        "ok": false,
+        "model": "opencode/muse-ember-1.1-free",
+        "promptVersion": "route2000-visual-judge-v2",
+        "report": "results/subq-savant-1.4-free/evaluation/visual-judge.json",
+        "verdict": null,
+        "error": "visual judge timed out"
+      },
+      "notes": [],
+      "caps": [],
+      "knownGaps": [],
+      "rank": 1
+    },
     {
       "slug": "big-pickle",
       "agent": "Big Pickle",
@@ -453,7 +551,7 @@ window.BENCHMARK_DATA = {
         }
       ],
       "knownGaps": [],
-      "rank": 1
+      "rank": 2
     },
     {
       "slug": "deepseek-v4.1-flash-free",
@@ -559,7 +657,7 @@ window.BENCHMARK_DATA = {
         }
       ],
       "knownGaps": [],
-      "rank": 2
+      "rank": 3
     },
     {
       "slug": "flint-1.1-free",
@@ -592,7 +690,7 @@ window.BENCHMARK_DATA = {
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 3
+      "rank": 4
     },
     {
       "slug": "hy4-flash-free",
@@ -625,7 +723,7 @@ window.BENCHMARK_DATA = {
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 4
+      "rank": 5
     },
     {
       "slug": "iceman-free",
@@ -658,7 +756,7 @@ window.BENCHMARK_DATA = {
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 5
+      "rank": 6
     },
     {
       "slug": "mimo-v2.6-flash-free",
@@ -691,7 +789,7 @@ window.BENCHMARK_DATA = {
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 6
+      "rank": 7
     },
     {
       "slug": "nemotron-3.5-lightning-free",
@@ -724,7 +822,7 @@ window.BENCHMARK_DATA = {
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 7
+      "rank": 8
     },
     {
       "slug": "nemotron-3.5-super-vl-free",
@@ -733,39 +831,6 @@ window.BENCHMARK_DATA = {
       "profile": "nemotron-3.5-super-vl-free",
       "creator": "NVIDIA",
       "modelId": "opencode/nemotron-3.5-super-vl-free",
-      "harness": "opencode",
-      "date": "2026-12-23",
-      "status": "pending",
-      "proposed": true,
-      "freeRoute": true,
-      "result": "Route 2000 — Normandie",
-      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
-      "game": null,
-      "source": null,
-      "thumbnail": null,
-      "score": null,
-      "budgetUsd": 5,
-      "costUsd": null,
-      "scoreBand": null,
-      "scoreBreakdown": null,
-      "evaluationMethod": null,
-      "evaluatedAt": null,
-      "evaluation": null,
-      "evaluationPage": null,
-      "dimensions": null,
-      "visualAudit": null,
-      "notes": [],
-      "caps": [],
-      "knownGaps": [],
-      "rank": 8
-    },
-    {
-      "slug": "subq-savant-1.4-free",
-      "agent": "SubQ Savant 1.4 Free",
-      "run": "v2",
-      "profile": "subq-savant-1.4-free",
-      "creator": "Subquadratic",
-      "modelId": "opencode/subq-savant-1.4-free",
       "harness": "opencode",
       "date": "2026-12-23",
       "status": "pending",

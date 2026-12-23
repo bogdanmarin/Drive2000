@@ -11,15 +11,15 @@ Open **[`index.html`](index.html)** for the benchmark landing page: playable lea
 <!-- LEADERBOARD:START -->
 | # | Model | Creator | Harness | Run | Result | API spend | Score | Play / evaluation / source |
 | -: | --- | --- | --- | --- | --- | ---: | ---: | --- |
-| 01 | Big Pickle | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 46/100 | [Play](results/big-pickle/index.html) · [evaluation](results/big-pickle/evaluation.html) · [source](results/big-pickle/) |
-| 02 | DeepSeek V4.1 Flash 1214 Free | DeepSeek-AI | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 42/100 | [Play](results/deepseek-v4.1-flash-free/index.html) · [evaluation](results/deepseek-v4.1-flash-free/evaluation.html) · [source](results/deepseek-v4.1-flash-free/) |
+| 01 | SubQ Savant 1.4 Free | Subquadratic | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 90/100 | [Play](results/subq-savant-1.4-free/index.html) · [evaluation](results/subq-savant-1.4-free/evaluation.html) · [source](results/subq-savant-1.4-free/) |
+| 02 | Big Pickle | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 46/100 | [Play](results/big-pickle/index.html) · [evaluation](results/big-pickle/evaluation.html) · [source](results/big-pickle/) |
+| 03 | DeepSeek V4.1 Flash 1214 Free | DeepSeek-AI | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 42/100 | [Play](results/deepseek-v4.1-flash-free/index.html) · [evaluation](results/deepseek-v4.1-flash-free/evaluation.html) · [source](results/deepseek-v4.1-flash-free/) |
 | — | Flint 1.1 Free | Undisclosed (OpenCode free preview) | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
 | — | Hy4 flash Free | Undisclosed (OpenCode free preview) | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
 | — | Iceman Free | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
 | — | MiMo-V2.6-Flash Free | Xiaomi MiMo | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
 | — | Nemotron 3.5 Lightning Free | NVIDIA | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
 | — | Nemotron 3.5 Super VL Free | NVIDIA | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
-| — | SubQ Savant 1.4 Free | Subquadratic | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
 
 Automated evaluator: `automated-playwright-v2`. Scores are out of 100 and reflect the public [rubric](benchmark/rubric.md); every result is scored from its delivered folder without manual review. Each scored run has a readable report at `results/<slug>/evaluation.html` generated from its `evaluation/evaluation.json`.
 <!-- LEADERBOARD:END -->

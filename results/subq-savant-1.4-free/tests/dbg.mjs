@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ executablePath: '/opt/toolchains/browser/browsers/chromium-1187/chrome-linux/chrome', args: ['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 480, height: 270 } });
+page.on('pageerror', e => console.log('ERR', String(e).slice(0,300)));
+await page.goto('file:///work/bench/runs/subq-savant-1.4-free/index.html', { waitUntil: 'commit' });
+await page.waitForTimeout(15000);
+await page.click('#startBtn');
+await page.waitForTimeout(9000);
+const read = () => page.evaluate(() => { const d = window.__dbg; return { state: d.state, Ppos: d.P.pos.toArray().map(n=>+n.toFixed(1)), car: d.player.group.position.toArray().map(n=>+n.toFixed(1)), head: +d.P.heading.toFixed(2), vel: d.P.vel.length().toFixed(1), cam: d.camera.position.toArray().map(n=>+n.toFixed(1)), ai: d.ais.map(a=>a.pos.toArray().map(n=>+n.toFixed(0))) }; });
+console.log('before', await read());
+await page.keyboard.down('w');
+await page.waitForTimeout(4000);
+await page.keyboard.up('w');
+console.log('after', await read());
+await page.screenshot({ path: 'tests/dbg.png' });
+await browser.close();

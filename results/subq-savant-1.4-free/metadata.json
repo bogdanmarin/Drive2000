@@ -1,0 +1,82 @@
+{
+  "slug": "subq-savant-1.4-free",
+  "agent": "SubQ Savant 1.4 Free",
+  "run": "v2",
+  "profile": "subq-savant-1.4-free",
+  "modelId": "opencode/subq-savant-1.4-free",
+  "model": {
+    "name": "SubQ Savant 1.4 Free",
+    "creator": "Subquadratic",
+    "parameters": "Undisclosed; third-party estimate ~800B total / ~49B active (±40)"
+  },
+  "provider": "Subquadratic",
+  "harness": "opencode",
+  "date": "2026-12-23",
+  "prompt": "benchmark/prompt.md",
+  "promptVersion": "v2",
+  "status": "completed",
+  "result": "Route 2000 — Normandie",
+  "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
+  "game": "index.html",
+  "standaloneBytes": 596339,
+  "screenshot": "evaluation/gameplay.png",
+  "source": {
+    "entry": "index.html",
+    "build": "see README.md",
+    "outputs": [
+      "index.html"
+    ]
+  },
+  "budget": {
+    "usd": 5,
+    "spentUsd": 0
+  },
+  "evaluation": {
+    "method": "automated-playwright-v2",
+    "score": 90,
+    "band": "Exceptional",
+    "evaluatedAt": "2026-12-23T20:46:17.977Z",
+    "report": "evaluation/evaluation.json",
+    "breakdown": {
+      "playability": 15,
+      "driving": 13.5,
+      "cars": 13.9,
+      "world": 12,
+      "natureAudio": 10,
+      "uiMobile": 7.5,
+      "engineering": 9.7,
+      "fun": 8.2
+    }
+  },
+  "runInfo": {
+    "harness": "opencode",
+    "date": "2026-12-23",
+    "capturedAt": "2026-12-23T20:46:18.018Z",
+    "attempts": 1,
+    "agentExit": null,
+    "agentSignal": "SIGTERM",
+    "timeout": true,
+    "stopReason": "wall-clock timeout after 2400s",
+    "stopCode": "timeout",
+    "elapsedSeconds": 2400,
+    "costUsd": 0,
+    "budgetUsd": 5,
+    "guard": {
+      "start": {
+        "ok": true,
+        "free": true,
+        "budgetUsd": 5,
+        "spentUsd": 0,
+        "remainingUsd": 5,
+        "guard": "free-route"
+      },
+      "stop": {
+        "reason": "wall-clock timeout after 2400s",
+        "code": "timeout"
+      }
+    },
+    "freeRoute": true,
+    "rateLimited": false,
+    "log": "../bench/logs/subq-savant-1.4-free.log"
+  }
+}
