@@ -243,6 +243,7 @@ export function renderEvaluationPage({ run = {}, evaluation = {}, metadata = {},
   const rawJson = JSON.stringify(evaluation, null, 2);
   const backHref = page.backHref || '#leaderboard';
   const playHref = page.playHref || 'index.html';
+  const fixedHref = page.fixedHref || null;
   const rubricHref = page.rubricHref || '../../benchmark/rubric.md';
   const rawJsonHref = page.rawJsonHref || 'evaluation/evaluation.json';
   const judgeHref = page.judgeHref || null;
@@ -271,7 +272,8 @@ export function renderEvaluationPage({ run = {}, evaluation = {}, metadata = {},
     <a class="brand" href="${esc(backHref)}">Route 2000 · Evaluation report</a>
     <span>
       <a class="back" href="${esc(backHref)}">← ${esc(siteLabel)}</a>
-      <a class="play" href="${esc(playHref)}">Play build →</a>
+      ${fixedHref ? `<a class="play" href="${esc(fixedHref)}">Play after-fix build →</a>` : ''}
+      <a class="play" href="${esc(playHref)}">Play benchmark build →</a>
     </span>
   </div>
 </header>
@@ -285,7 +287,7 @@ export function renderEvaluationPage({ run = {}, evaluation = {}, metadata = {},
         <div class="tagrow">
           <span class="tag">Harness <strong>${esc(run.harness || 'opencode')}</strong></span>
           <span class="tag">Run <strong>${esc(run.run || 'v2')}</strong></span>
-          <span class="tag">Free route <strong>$0 API spend</strong></span>
+          <span class="tag">${run.freeRoute ? 'Free route <strong>$0 API spend</strong>' : (typeof run.costUsd === 'number' ? `Paid route <strong>$${esc(run.costUsd.toFixed(2))} / $${esc(run.budgetUsd ?? 5)}</strong>` : 'Paid route <strong>budget-capped</strong>')}</span>
           <span class="tag">Prompt <strong>v2</strong></span>
           <span class="tag">Score from <strong>evaluation.json</strong></span>
         </div>
@@ -354,7 +356,7 @@ export function renderEvaluationPage({ run = {}, evaluation = {}, metadata = {},
 <footer class="footer">
   <div class="wrap footer-inner">
     <span>Generated from <code>evaluation.json</code> by the Route 2000 publisher.</span>
-    <span><a href="${esc(backHref)}">Leaderboard</a> · <a href="${esc(playHref)}">Play ${esc(agent)}</a> · <a href="${esc(rubricHref)}">Rubric</a></span>
+    <span><a href="${esc(backHref)}">Leaderboard</a> · <a href="${esc(playHref)}">Play benchmark ${esc(agent)}</a>${fixedHref ? ` · <a href="${esc(fixedHref)}">Play after-fix ${esc(agent)}</a>` : ''} · <a href="${esc(rubricHref)}">Rubric</a></span>
   </div>
 </footer>
 </body>

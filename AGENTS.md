@@ -1,12 +1,13 @@
 # AGENTS.md — Route 2000 benchmark
 
-This repository is the public Route 2000 AI-agent game-building benchmark. One **v2** prompt asks a **free-route** model to build a complete, offline 3D racing game with complete cars, finished shaders and grounded objects; every delivered game is published playable and evaluated strictly and automatically. The site is also synced into the Threadrun website.
+This repository is the public Route 2000 AI-agent game-building benchmark. One **v2** prompt asks a coding model on a free or paid OpenCode route to build a complete, offline 3D racing game with complete cars, finished shaders and grounded objects; every delivered game is published playable (scored benchmark build plus optional after-fix build) and evaluated strictly and automatically. The site is also synced into the Threadrun website.
 
 ## End goal (definition of done)
 
-- Every active **free-route** model in `benchmark/models.json` has a playable standalone result under `results/<slug>/index.html` (or is honestly recorded as paused/failed with the free-tier reason).
+- Every active model in `benchmark/models.json` (free and paid routes) has a playable standalone result under `results/<slug>/index.html` (or is honestly recorded as paused/failed with the budget/rate-limit reason).
 - Every completed result has a fresh automated report at `results/<slug>/evaluation/evaluation.json` with a score out of 100, evidence screenshots and a strict vision verdict.
-- Paid models and legacy v1 results are removed from the repository and both sites.
+- Legacy v1 results are removed from the repository and both sites; active paid models run under the same $5.00 per-run cap.
+- Where a result has an after-fix playable build, it is stored separately as `results/<slug>/fixed.html` and linked beside the scored benchmark build; it never replaces or changes the benchmark score.
 - `data/agents.json` / `data/agents.js` and the Threadrun page (`site/benchmark.html`, `site/benchmark/data.js`, playable copies and screenshots) list all runs, scores, creators and model specifications.
 - Every run and page explicitly records the harness as **`opencode`**.
 - Both sites build/check cleanly and the changes are committed and pushed. Nothing asks the visitor to review, score or run a model.
@@ -15,7 +16,7 @@ This repository is the public Route 2000 AI-agent game-building benchmark. One *
 
 | Path | Job |
 | --- | --- |
-| `benchmark/prompt.md` | Fixed benchmark brief (v2) given to every free-route model. Do not change mid-benchmark; version any future revision and rerun all models. |
+| `benchmark/prompt.md` | Fixed benchmark brief (v2) given to every model. Do not change mid-benchmark; version any future revision and rerun all models. |
 | `benchmark/rubric.md` | Public 100-point rubric and automatic caps. Keep in sync with `scoring.mjs`. |
 | `benchmark/models.json` | Source of truth: harness, proposed runs, model specs, creator, pricing, source links. |
 | `benchmark/run-benchmark.mjs` | Sequential orchestrator: agent → adopt deliverable → evaluate → metadata → publish. |
@@ -23,7 +24,7 @@ This repository is the public Route 2000 AI-agent game-building benchmark. One *
 | `benchmark/evaluate.mjs` | Headless Chromium evaluator. Opens `file://`, starts/drives a race, probes audio/mobile/source, writes report and screenshots, then invokes the vision judge. |
 | `benchmark/visual-judge.mjs` | Sends menu/race/steer/mobile frames to an independent vision-language model (`muse-ember-1.1-free` via `opencode`) for a strict JSON visual verdict. |
 | `benchmark/publish.mjs` | Generates `data/agents.*`, README tables, readable `evaluation.html` reports from `evaluation.json`, and syncs playable builds/data/evaluation pages into Threadrun. |
-| `results/<slug>/` | One self-contained run: `index.html`, source, README, screenshot, `metadata.json`, `evaluation/`. |
+| `results/<slug>/` | One self-contained run: `index.html` (scored benchmark), optional `fixed.html` (after-fix play), source, README, screenshot, `metadata.json`, `evaluation/`. |
 | `index.html`, `assets/benchmark.*` | Drive2000 landing page (leaderboard + model cards). |
 | `AGENTS.md` | This file. |
 
@@ -45,15 +46,15 @@ The workspace has a **2 GB memory cgroup**, 2 CPUs and a small `/tmp`.
   ```
 - A runner lock lives at `/work/bench/runner.lock`. Use `--force-lock` only after confirming the recorded PID is gone.
 
-## Rule 1b: free-tier limits, budgets and allowance guards are hard limits
+## Rule 1b: rate limits, budgets and paid-route guards are hard limits
 
-- Active runs are **free OpenCode routes only**; paid models are removed and paid fallback is forbidden. Every active run records $0 API spend.
-- Every agent run still has a **$5.00 safety cap** tracked from local OpenCode session history; this is a guard, not a spend target.
-- OpenCode Console sets **unpublished daily request limits** for free models; SubQ Savant 1.4 Free has its own daily limit. The runner enforces one agent at a time, one attempt per model per UTC day, stops immediately on HTTP 429 / `FreeUsageLimitError` / free usage limit, records the reason and pauses all remaining free runs until the next UTC reset. Never bypass this by retrying the same day, switching to a paid model, or rotating accounts/keys.
-- Paid models, paid fallback and the paid OpenCode Go guard are removed. Free routes do not draw on any paid allowance.
+- Active runs include **free and paid OpenCode routes**. Free routes record $0 API spend; paid routes are metered and must stop at the **$5.00** per-run cap.
+- Every agent run has a **$5.00 safety cap** tracked from local OpenCode session history; this is a guard, not a spend target.
+- OpenCode Console sets **unpublished daily request limits** for free models; SubQ Savant 1.4 Free has its own daily limit. The runner enforces one agent at a time, one free-route attempt per model per UTC day, stops immediately on HTTP 429 / `FreeUsageLimitError` / free usage limit for free routes, records the reason and pauses all remaining free routes until the next UTC reset. Never bypass this by retrying the same day, switching a free route to a paid fallback, or rotating accounts/keys.
+- Paid models are explicit scheduled entries (for example `opencode-go/claude-haiku-5-5` with `"freeRoute": false`), metered from local session cost and stopped at the $5.00 cap. They are never started as an automatic fallback for a free route.
 - Never print, log, paste or commit API keys, auth files or tokens. Read credentials inside scripts only.
-- If a run is paused by a free-tier limit, leave remaining runs pending/paused and report the reason and reset time.
-- The exact free-tier guard and constraints must stay visible on the Drive2000 landing, the Threadrun benchmark page, `README.md` and `CONTRIBUTING.md`.
+- If a free run is paused by a free-tier limit, leave remaining free routes pending/paused and report the reason and reset time; paid entries are independent scheduled runs under the cap.
+- The exact free-tier guard and budget constraints must stay visible on the Drive2000 landing, the Threadrun benchmark page, `README.md` and `CONTRIBUTING.md`.
 
 ## Rule 2: harness is always `opencode`
 
@@ -69,10 +70,11 @@ Every run is executed headlessly through the `opencode` CLI (`opencode run --mod
 
 ## Rule 4: preserve the benchmark
 
-- Legacy paid models and their v1 results are removed from the repository, profiles, site rows and public Threadrun copies.
-- All active free-route models get the same `benchmark/prompt.md` v2, fresh workspace, no seed repository and the opencode harness. Harness notes are operational and never change the task.
-- Active free-route runs are the nine entries with `"proposed": true` and `"freeRoute": true`. Each gets one attempt per UTC day and must end as `completed` with a playable game and score, or honestly paused/failed with the free-tier reason. Never invent a result or rerun the same model within the same UTC day.
-- The free-tier guard pauses without retrying when OpenCode returns 429 / `FreeUsageLimitError`; resume remaining models after the UTC day resets.
+- Legacy v1 results are removed from the repository, profiles, site rows and public Threadrun copies.
+- All active models, free and paid, get the same `benchmark/prompt.md` v2, fresh workspace, no seed repository and the opencode harness. Harness notes are operational and never change the task.
+- Active runs are the entries with `"proposed": true` (free routes with `"freeRoute": true`, paid entries with `"freeRoute": false`). Each must end as `completed` with a playable game and score, or honestly paused/failed with the rate-limit or budget reason. Never invent a result. Free routes never get more than one attempt per model within the same UTC day.
+- The free-tier guard pauses free routes without retrying when OpenCode returns 429 / `FreeUsageLimitError`; resume remaining free routes after the UTC day resets. Paid entries run independently under the $5.00 cap.
+- Keep after-fix playable builds as separate `results/<slug>/fixed.html` files with notes in `metadata.json`; never edit the scored `index.html` or `evaluation.json` to ship a fix.
 - Model facts (creator, parameters, context, release, license, pricing, source URLs) live in `benchmark/models.json`; use vendor docs/model cards and keep sources attached. Undisclosed stealth models are marked undisclosed, not guessed.
 - Original game names only. The evaluator flags visible real manufacturer branding; do not add trademarks to results.
 
@@ -84,7 +86,7 @@ Every run is executed headlessly through the `opencode` CLI (`opencode run --mod
 # List configured runs and model IDs
 node benchmark/run-benchmark.mjs --work /work/bench --list
 
-# Run every incomplete free-route model one by one, evaluate and publish each
+# Run every incomplete model one by one, evaluate and publish each
 BENCH_WORK_DIR=/work/bench node benchmark/run-benchmark.mjs
 
 # Run only selected slugs
@@ -106,15 +108,15 @@ node benchmark/evaluate.mjs --slug big-pickle --no-judge
 node benchmark/publish.mjs --threadrun /work/threadrun
 ```
 
-Runner behavior: completed and evaluated results are skipped automatically; complete deliverables already in `/work/bench/runs/<slug>/` are adopted; missing runs are launched one at a time; `--rescore` re-evaluates existing games without rerunning agents; `--skip-evaluate` copies without scoring; `--no-publish` skips site sync. Free-route state is kept in `/work/bench/free-tier-state.json`; one attempt per model per UTC day and stop-on-rate-limit are enforced across restarts.
+Runner behavior: completed and evaluated results are skipped automatically; complete deliverables already in `/work/bench/runs/<slug>/` are adopted; missing runs are launched one at a time; `--rescore` re-evaluates existing games without rerunning agents; `--skip-evaluate` copies without scoring; `--no-publish` skips site sync. Free-route state is kept in `/work/bench/free-tier-state.json`; one attempt per free model per UTC day and stop-on-rate-limit are enforced across restarts; paid entries are metered and stopped at the $5.00 cap without blocking independent paid runs when free routes pause.
 
 Useful env vars: `BENCH_WORK_DIR`, `OPENCODE_BIN`, `PLAYWRIGHT_MODULE` (default `/opt/toolchains/browser/app/node_modules/playwright`), `CHROMIUM_PATH` (default `/opt/toolchains/browser/browsers/chromium-1187/chrome-linux/chrome`), `VISUAL_JUDGE_MODEL` (default `opencode/muse-ember-1.1-free`), `THREADRUN_DIR` (default `/work/threadrun`), `BENCH_MAX_ATTEMPTS`.
 
 ### Add or change a proposed model
 
-1. Add/update its profile and run entry in `benchmark/models.json` (unique slug; `profile`, `agent`, `run`, `modelId`, date, summary, `"freeRoute": true`, `"proposed": true`). Only genuine free OpenCode routes may be active; paid models are not allowed.
+1. Add/update its profile and run entry in `benchmark/models.json` (unique slug; `profile`, `agent`, `run`, `modelId`, date, summary, `"proposed": true`). Set `"freeRoute": true` only for genuine free OpenCode routes; set `"freeRoute": false` and `"paid": true` for billed routes such as `opencode-go/claude-haiku-5-5`.
 2. Run `node benchmark/run-benchmark.mjs --work /work/bench --only <slug>`.
-3. Ensure `results/<slug>/index.html` plus source/README are present, evaluation has a score, and `publish.mjs` lists it as completed.
+3. Ensure `results/<slug>/index.html` plus source/README are present, evaluation has a score, and `publish.mjs` lists it as completed; optional after-fix build `results/<slug>/fixed.html` is linked separately.
 
 ### Website / Threadrun sync
 

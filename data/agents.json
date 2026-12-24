@@ -19,12 +19,12 @@
       "modelId": "opencode/muse-ember-1.1-free",
       "harness": "opencode",
       "promptVersion": "route2000-visual-judge-v2",
-      "note": "Independent free vision-language model; not one of the benchmarked models. One audit per result. It reviews menu, race-start, throttle motion, steering, car close-ups and phone frames and returns a strict JSON visual verdict."
+      "note": "Independent vision-language model on a free route; not one of the benchmarked models. One audit per result. It reviews menu, race-start, throttle motion, steering, car close-ups and phone frames and returns a strict JSON visual verdict."
     }
   },
   "constraints": {
     "budgetUsdPerRun": 5,
-    "budgetNote": "Safety cap only; every active route is free and records $0 API spend.",
+    "budgetNote": "Per-run safety cap; free routes record $0 API spend, paid routes are metered from local session cost and stopped at the cap.",
     "wallClockSeconds": 2400,
     "maxAttempts": 1,
     "oneAgentAtATime": true,
@@ -36,7 +36,7 @@
     },
     "workspace": "Fresh empty directory per model; no seed repository; benchmark/run-benchmark.mjs enforces one agent at a time.",
     "freeTier": {
-      "onlyFreeModels": true,
+      "onlyFreeModels": false,
       "routes": [
         "opencode/big-pickle",
         "opencode/deepseek-v4.1-flash-free",
@@ -49,23 +49,29 @@
         "opencode/subq-savant-1.4-free"
       ],
       "dailyLimit": "Free-tier daily request limits are enforced by OpenCode Console and are not numerically published; SubQ Savant 1.4 Free has its own daily request limit.",
-      "policy": "One agent at a time; one attempt per model per UTC day; stop immediately on rate limit (HTTP 429 / FreeUsageLimitError), record paused and resume after the UTC day resets; no paid fallback.",
+      "policy": "One agent at a time. Free routes: one attempt per model per UTC day; stop immediately on rate limit (HTTP 429 / FreeUsageLimitError), record paused and resume after the UTC day resets; never fall back to a paid model. Paid routes: metered from local session cost, stopped at the $5.00 cap, and run as their own scheduled model entries.",
       "judge": "opencode/muse-ember-1.1-free; one audit per result, no retries.",
       "docs": "https://opencode.ai/docs/console/models/"
     },
     "evaluation": {
       "judgeBudgetExcluded": true,
       "judgeUsesFreeTier": true
+    },
+    "routes": "Free and paid OpenCode routes; each run is capped at $5.00 and recorded with its harness and API spend.",
+    "paidModels": {
+      "enabled": true,
+      "budgetUsdPerRun": 5,
+      "note": "Paid models are billed routes and run under the same $5.00 per-run safety cap; free-tier cadence does not apply to them, and free runs never fall back to paid models."
     }
   },
   "counts": {
-    "runs": 9,
+    "runs": 10,
     "completed": 4,
     "playable": 4,
     "scored": 4,
-    "proposed": 9,
+    "proposed": 10,
     "proposedComplete": 4,
-    "models": 9
+    "models": 10
   },
   "profiles": [
     {
@@ -88,7 +94,32 @@
       ],
       "completedRuns": 1,
       "bestScore": 46,
-      "bestRunSlug": "big-pickle"
+      "bestRunSlug": "big-pickle",
+      "bestFixedRunSlug": "big-pickle"
+    },
+    {
+      "key": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "creator": "Anthropic",
+      "parameters": "Undisclosed (proprietary)",
+      "architecture": "Adaptive thinking with effort control; 1M-token tokenizer generation",
+      "context": "1M tokens",
+      "maxOutput": "128K tokens",
+      "released": "2026-10-07",
+      "license": "Proprietary",
+      "input": "Text, image, PDF",
+      "pricing": "$0.10 / $0.50 per 1M tokens up to 100K context ($0.50 / $2.50 above)",
+      "sources": [
+        "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ],
+      "runSlugs": [
+        "claude-haiku-5-5"
+      ],
+      "completedRuns": 0,
+      "bestScore": null,
+      "bestRunSlug": null,
+      "bestFixedRunSlug": null
     },
     {
       "key": "deepseek-v4.1-flash-free",
@@ -111,7 +142,8 @@
       ],
       "completedRuns": 1,
       "bestScore": 42,
-      "bestRunSlug": "deepseek-v4.1-flash-free"
+      "bestRunSlug": "deepseek-v4.1-flash-free",
+      "bestFixedRunSlug": "deepseek-v4.1-flash-free"
     },
     {
       "key": "flint-1.1-free",
@@ -133,7 +165,8 @@
       ],
       "completedRuns": 0,
       "bestScore": null,
-      "bestRunSlug": null
+      "bestRunSlug": null,
+      "bestFixedRunSlug": null
     },
     {
       "key": "hy4-flash-free",
@@ -155,7 +188,8 @@
       ],
       "completedRuns": 1,
       "bestScore": 42,
-      "bestRunSlug": "hy4-flash-free"
+      "bestRunSlug": "hy4-flash-free",
+      "bestFixedRunSlug": "hy4-flash-free"
     },
     {
       "key": "iceman-free",
@@ -177,7 +211,8 @@
       ],
       "completedRuns": 0,
       "bestScore": null,
-      "bestRunSlug": null
+      "bestRunSlug": null,
+      "bestFixedRunSlug": null
     },
     {
       "key": "mimo-v2.6-flash-free",
@@ -201,7 +236,8 @@
       ],
       "completedRuns": 0,
       "bestScore": null,
-      "bestRunSlug": null
+      "bestRunSlug": null,
+      "bestFixedRunSlug": null
     },
     {
       "key": "nemotron-3.5-lightning-free",
@@ -225,7 +261,8 @@
       ],
       "completedRuns": 0,
       "bestScore": null,
-      "bestRunSlug": null
+      "bestRunSlug": null,
+      "bestFixedRunSlug": null
     },
     {
       "key": "nemotron-3.5-super-vl-free",
@@ -249,7 +286,8 @@
       ],
       "completedRuns": 0,
       "bestScore": null,
-      "bestRunSlug": null
+      "bestRunSlug": null,
+      "bestFixedRunSlug": null
     },
     {
       "key": "subq-savant-1.4-free",
@@ -273,7 +311,8 @@
       ],
       "completedRuns": 1,
       "bestScore": 55,
-      "bestRunSlug": "subq-savant-1.4-free"
+      "bestRunSlug": "subq-savant-1.4-free",
+      "bestFixedRunSlug": "subq-savant-1.4-free"
     }
   ],
   "runs": [
@@ -292,6 +331,15 @@
       "result": "Route 2000 — Normandie",
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": "results/subq-savant-1.4-free/index.html",
+      "fixedGame": "results/subq-savant-1.4-free/fixed.html",
+      "fixedLabel": "After-fix build",
+      "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+      "fixedNotes": [
+        "Removed the menu backdrop blur that made the car and scenery unreadable.",
+        "Added a gentle road-following assist when no steering input is held so straight throttle stays on the road.",
+        "Converted touch controls to accessible buttons with clear LEFT/RIGHT labels.",
+        "Scaled the chase camera for portrait screens so the car no longer dominates the mobile view."
+      ],
       "source": "results/subq-savant-1.4-free/",
       "thumbnail": "results/subq-savant-1.4-free/evaluation/gameplay.png",
       "score": 55,
@@ -397,6 +445,15 @@
       "result": "Route 2000 — Normandie",
       "summary": "A self-contained, offline browser 3D road-racing game inspired by late-90s European point-to-point sports car runs (Normandie countryside). Original cars, names, track, art, and procedural audio only.",
       "game": "results/big-pickle/index.html",
+      "fixedGame": "results/big-pickle/fixed.html",
+      "fixedLabel": "After-fix build",
+      "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+      "fixedNotes": [
+        "Fixed the GO! hint staying on screen through the whole race.",
+        "Rebuilt wheel meshes so tyres, rims, spokes and tread roll around the axle in the travel direction.",
+        "Grounded scenery on the terrain shelf, clustered tree foliage, darkened glass and brought the chase camera closer.",
+        "Converted touch controls to real buttons, removed mobile overflow and improved HUD layout."
+      ],
       "source": "results/big-pickle/",
       "thumbnail": "results/big-pickle/evaluation/gameplay.png",
       "score": 46,
@@ -575,6 +632,13 @@
       "result": "Route 2000 — Normandie",
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": "results/deepseek-v4.1-flash-free/index.html",
+      "fixedGame": "results/deepseek-v4.1-flash-free/fixed.html",
+      "fixedLabel": "After-fix build",
+      "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+      "fixedNotes": [
+        "Fixed the first-frame AI crash: o.speed was undefined in CarEntity.updateAI, producing NaN and a TypeError that stopped the race loop.",
+        "Initialized entity speed on spawn/reset and used the AI velocity field fallback when avoiding other cars."
+      ],
       "source": "results/deepseek-v4.1-flash-free/",
       "thumbnail": "results/deepseek-v4.1-flash-free/evaluation/gameplay.png",
       "score": 42,
@@ -686,6 +750,16 @@
       "result": "Route 2000 — Normandie",
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": "results/hy4-flash-free/index.html",
+      "fixedGame": "results/hy4-flash-free/fixed.html",
+      "fixedLabel": "After-fix build",
+      "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+      "fixedNotes": [
+        "Corrected the player steering direction and added a gentle road-following assist when no steering input is held.",
+        "Fixed the touch overlay selector so mobile controls appear, and scaled the chase camera for portrait screens.",
+        "Replaced sparse fence colliders with continuous rail collision so wooden fences no longer pass through the car.",
+        "Moved wheels out to the body edge so all four wheels are visible, made power lines continuous, and compacted the garage list so all 8 cars fit.",
+        "Added data-car-id controls on car cards and tighter mobile HUD sizing."
+      ],
       "source": "results/hy4-flash-free/",
       "thumbnail": "results/hy4-flash-free/evaluation/gameplay.png",
       "score": 42,
@@ -866,6 +940,10 @@
       "result": "Route 2000 — Normandie",
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": null,
+      "fixedGame": null,
+      "fixedLabel": null,
+      "fixedSummary": null,
+      "fixedNotes": null,
       "source": null,
       "thumbnail": null,
       "score": null,
@@ -899,6 +977,10 @@
       "result": "Route 2000 — Normandie",
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": null,
+      "fixedGame": null,
+      "fixedLabel": null,
+      "fixedSummary": null,
+      "fixedNotes": null,
       "source": null,
       "thumbnail": null,
       "score": null,
@@ -932,6 +1014,10 @@
       "result": "Route 2000 — Normandie",
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": null,
+      "fixedGame": null,
+      "fixedLabel": null,
+      "fixedSummary": null,
+      "fixedNotes": null,
       "source": null,
       "thumbnail": null,
       "score": null,
@@ -965,6 +1051,10 @@
       "result": "Route 2000 — Normandie",
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": null,
+      "fixedGame": null,
+      "fixedLabel": null,
+      "fixedSummary": null,
+      "fixedNotes": null,
       "source": null,
       "thumbnail": null,
       "score": null,
@@ -998,6 +1088,10 @@
       "result": "Route 2000 — Normandie",
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": null,
+      "fixedGame": null,
+      "fixedLabel": null,
+      "fixedSummary": null,
+      "fixedNotes": null,
       "source": null,
       "thumbnail": null,
       "score": null,
@@ -1015,6 +1109,47 @@
       "caps": [],
       "knownGaps": [],
       "rank": 9
+    },
+    {
+      "slug": "claude-haiku-5-5",
+      "agent": "Claude Haiku 5.5",
+      "run": "v2",
+      "profile": "claude-haiku-5-5",
+      "creator": "Anthropic",
+      "modelId": "opencode-go/claude-haiku-5-5",
+      "harness": "opencode",
+      "date": "2026-12-24",
+      "status": "failed",
+      "proposed": true,
+      "freeRoute": false,
+      "result": "Route 2000 — Normandie",
+      "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, low reasoning effort).",
+      "game": null,
+      "fixedGame": null,
+      "fixedLabel": null,
+      "fixedSummary": null,
+      "fixedNotes": null,
+      "source": "results/claude-haiku-5-5/",
+      "thumbnail": null,
+      "score": null,
+      "budgetUsd": 5,
+      "costUsd": 0.035259,
+      "scoreBand": null,
+      "scoreBreakdown": null,
+      "evaluationMethod": null,
+      "evaluatedAt": null,
+      "evaluation": null,
+      "evaluationPage": null,
+      "dimensions": null,
+      "visualAudit": null,
+      "notes": [
+        "claude-haiku-5-5: no standalone index.html delivered. OpenCode exited 0 after its planning step hit the output-length limit (32,000 reasoning tokens, 0 output tokens) following npm setup; two paid invocations ended the same way. See /work/bench/logs/claude-haiku-5-5.log"
+      ],
+      "caps": [],
+      "knownGaps": [
+        "Paid Haiku 5.5 route delivered no game in two 2026-12-24 invocations; both stopped at a length-limited reasoning step before writing source files. Total metered spend $0.04 of the $5.00 cap."
+      ],
+      "rank": 10
     }
   ]
 }

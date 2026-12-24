@@ -459,6 +459,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 .lb-play { text-align: right; white-space: nowrap; }
 .lb-play .btn { min-height: 38px; padding: 8px 17px; font-size: 12.5px; }
+.lb-play-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-bottom: 4px; }
 .lb-source {
   display: block; margin-top: 6px; font-size: 11px; color: var(--muted);
   text-decoration: none; letter-spacing: 0.02em;

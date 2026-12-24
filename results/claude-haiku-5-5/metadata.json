@@ -1,0 +1,41 @@
+{
+  "slug": "claude-haiku-5-5",
+  "agent": "Claude Haiku 5.5",
+  "run": "v2",
+  "profile": "claude-haiku-5-5",
+  "modelId": "opencode-go/claude-haiku-5-5",
+  "harness": "opencode",
+  "date": "2026-12-24",
+  "prompt": "benchmark/prompt.md",
+  "promptVersion": "v2",
+  "status": "failed",
+  "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, low reasoning effort).",
+  "error": "claude-haiku-5-5: no standalone index.html delivered. OpenCode exited 0 after its planning step hit the output-length limit (32,000 reasoning tokens, 0 output tokens) following npm setup; two paid invocations ended the same way. See /work/bench/logs/claude-haiku-5-5.log",
+  "attempts": 1,
+  "agentExit": 0,
+  "agentSignal": null,
+  "timeout": false,
+  "stopReason": null,
+  "stopCode": null,
+  "elapsedSeconds": 179,
+  "costUsd": 0.035259,
+  "budgetUsd": 5,
+  "guard": {
+    "start": {
+      "ok": true,
+      "free": false,
+      "budgetUsd": 5,
+      "spentUsd": 0.018728,
+      "remainingUsd": 4.981272,
+      "guard": "paid-budget"
+    },
+    "stop": null
+  },
+  "freeRoute": false,
+  "rateLimited": false,
+  "variant": "low",
+  "log": "../bench/logs/claude-haiku-5-5.log",
+  "knownGaps": [
+    "Paid Haiku 5.5 route delivered no game in two 2026-12-24 invocations; both stopped at a length-limited reasoning step before writing source files. Total metered spend $0.04 of the $5.00 cap."
+  ]
+}

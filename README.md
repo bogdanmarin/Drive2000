@@ -2,24 +2,25 @@
 
 **One prompt. Many agents. A playable leaderboard.**
 
-Route 2000 is an open benchmark for AI coding agents. Every free-route model gets the same v2 brief — build a complete, polished, offline 3D racing game from scratch in one session — through the **opencode** harness and a fresh workspace. Paid models are not part of the active roster and there is no paid fallback. Each result is published as a playable build in its own folder and scored automatically against the public rubric, including a strict independent vision-model audit.
+Route 2000 is an open benchmark for AI coding agents. Every model on the free and paid OpenCode routes gets the same v2 brief — build a complete, polished, offline 3D racing game from scratch in one session — through the **opencode** harness and a fresh workspace. Each run has a $5.00 safety cap; free routes record $0 API spend and paid routes are metered and stopped at the cap. Each result is published as a playable build in its own folder, with an after-fix build alongside the scored benchmark build, and scored automatically against the public rubric including a strict independent vision-model audit.
 
-Open **[`index.html`](index.html)** for the benchmark landing page: playable leaderboard, free-route model specifications, v2 prompt, evaluation method and donation QR.
+Open **[`index.html`](index.html)** for the benchmark landing page: playable leaderboard, model specifications, v2 prompt, evaluation method and donation QR.
 
 ## Leaderboard
 
 <!-- LEADERBOARD:START -->
 | # | Model | Creator | Harness | Run | Result | API spend | Score | Play / evaluation / source |
 | -: | --- | --- | --- | --- | --- | ---: | ---: | --- |
-| 01 | SubQ Savant 1.4 Free | Subquadratic | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 55/100 | [Play](results/subq-savant-1.4-free/index.html) · [evaluation](results/subq-savant-1.4-free/evaluation.html) · [source](results/subq-savant-1.4-free/) |
-| 02 | Big Pickle | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 46/100 | [Play](results/big-pickle/index.html) · [evaluation](results/big-pickle/evaluation.html) · [source](results/big-pickle/) |
-| 03 | DeepSeek V4.1 Flash 1214 Free | DeepSeek-AI | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 42/100 | [Play](results/deepseek-v4.1-flash-free/index.html) · [evaluation](results/deepseek-v4.1-flash-free/evaluation.html) · [source](results/deepseek-v4.1-flash-free/) |
-| 04 | Hy4 flash Free | Undisclosed (OpenCode free preview) | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 42/100 | [Play](results/hy4-flash-free/index.html) · [evaluation](results/hy4-flash-free/evaluation.html) · [source](results/hy4-flash-free/) |
+| 01 | SubQ Savant 1.4 Free | Subquadratic | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 55/100 | [Play benchmark](results/subq-savant-1.4-free/index.html) · [Play after fix](results/subq-savant-1.4-free/fixed.html) · [evaluation](results/subq-savant-1.4-free/evaluation.html) · [source](results/subq-savant-1.4-free/) |
+| 02 | Big Pickle | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 46/100 | [Play benchmark](results/big-pickle/index.html) · [Play after fix](results/big-pickle/fixed.html) · [evaluation](results/big-pickle/evaluation.html) · [source](results/big-pickle/) |
+| 03 | DeepSeek V4.1 Flash 1214 Free | DeepSeek-AI | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 42/100 | [Play benchmark](results/deepseek-v4.1-flash-free/index.html) · [Play after fix](results/deepseek-v4.1-flash-free/fixed.html) · [evaluation](results/deepseek-v4.1-flash-free/evaluation.html) · [source](results/deepseek-v4.1-flash-free/) |
+| 04 | Hy4 flash Free | Undisclosed (OpenCode free preview) | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | free / $5 | 42/100 | [Play benchmark](results/hy4-flash-free/index.html) · [Play after fix](results/hy4-flash-free/fixed.html) · [evaluation](results/hy4-flash-free/evaluation.html) · [source](results/hy4-flash-free/) |
 | — | Flint 1.1 Free | Undisclosed (OpenCode free preview) | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
 | — | Iceman Free | Undisclosed stealth model | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
 | — | MiMo-V2.6-Flash Free | Xiaomi MiMo | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
 | — | Nemotron 3.5 Lightning Free | NVIDIA | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
 | — | Nemotron 3.5 Super VL Free | NVIDIA | opencode | v2 · 2026-12-23 | Route 2000 — Normandie | — | — | [source](#) |
+| — | Claude Haiku 5.5 | Anthropic | opencode | v2 · 2026-12-24 | Route 2000 — Normandie | $0.04 / $5 | — | [source](results/claude-haiku-5-5/) |
 
 Automated evaluator: `automated-playwright-v2`. Scores are out of 100 and reflect the public [rubric](benchmark/rubric.md); every result is scored from its delivered folder without manual review. Each scored run has a readable report at `results/<slug>/evaluation.html` generated from its `evaluation/evaluation.json`.
 <!-- LEADERBOARD:END -->
@@ -30,6 +31,7 @@ Automated evaluator: `automated-playwright-v2`. Scores are out of 100 and reflec
 | Model | Creator | Parameters | Context | Released | License |
 | --- | --- | --- | --- | --- | --- |
 | **Big Pickle** | Undisclosed stealth model | Undisclosed (stealth preview) | Undisclosed | Free preview, 2026 | Proprietary free preview |
+| **Claude Haiku 5.5** | Anthropic | Undisclosed (proprietary) | 1M tokens | 2026-10-07 | Proprietary |
 | **DeepSeek V4.1 Flash 1214 Free** | DeepSeek-AI | 763B total (552B backbone + ~196B Engram + ~14B DSpark); 8B active prefill / 16B decode | 1M tokens | 2026-09-10; 1214 checkpoint 2026-12-14 | Open weights (MIT) |
 | **Flint 1.1 Free** | Undisclosed (OpenCode free preview) | Undisclosed | Undisclosed | Free preview, 2026 | Proprietary free preview |
 | **Hy4 flash Free** | Undisclosed (OpenCode free preview) | Undisclosed | Undisclosed | Free preview, 2026 | Proprietary free preview |
@@ -44,18 +46,18 @@ All runs use the **opencode** harness with the same prompt and a fresh workspace
 
 ## Run conditions and budget
 
-Every active free-route model runs under the same enforced conditions, documented in `benchmark/models.json` and [`CONTRIBUTING.md`](CONTRIBUTING.md):
+Every active model, free or paid, runs under the same enforced conditions, documented in `benchmark/models.json` and [`CONTRIBUTING.md`](CONTRIBUTING.md):
 
 | Limit | Value |
 | --- | --- |
 | Harness | `opencode` CLI, fresh workspace, one agent at a time |
-| Model API spend | **$0** — free OpenCode routes only, no paid fallback; a $5.00 per-run safety cap is still metered from local sessions |
-| Wall clock | 40 minutes; **one attempt per model per UTC day**; no automatic retry |
+| Model API spend | Free routes **$0**; paid routes metered from local sessions and stopped at the **$5.00 per-run cap**; no automatic paid fallback |
+| Wall clock | 40 minutes; free routes: **one attempt per model per UTC day**; paid routes run as scheduled entries; no automatic retry |
 | Machine | Linux x64, 2 vCPU, 2 GiB RAM, headless Chromium on SwiftShader (no GPU) |
-| Deliverable | standalone offline `index.html` plus source, README and screenshot; testing is part of the clock |
+| Deliverable | standalone offline `index.html` plus source, README and screenshot; optional `fixed.html` after-fix build; testing is part of the clock |
 | Evaluation | automated Playwright probe + strict independent `muse-ember-1.1-free` vision audit (one audit per result; free-tier limits apply) |
 
-Free OpenCode routes have separate daily request limits set by OpenCode Console (not numerically published; SubQ Savant 1.4 Free has its own daily request limit). The runner enforces one agent at a time and one attempt per model per UTC day, detects `FreeUsageLimitError` / HTTP 429 in the session log, and pauses remaining free runs until the UTC day resets without retrying or falling back to a paid model. Paid models, paid fallbacks and legacy paid tooling are removed from this repository.
+Free OpenCode routes have separate daily request limits set by OpenCode Console (not numerically published; SubQ Savant 1.4 Free has its own daily request limit). The runner enforces one agent at a time and one free-route attempt per model per UTC day, detects `FreeUsageLimitError` / HTTP 429 in the session log, and pauses remaining free routes until the UTC day resets without retrying or falling back to a paid model. Paid models run as their own scheduled entries under the same $5.00 cap and are recorded with their actual API spend.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, sequential run commands, model submissions, evaluation changes and website sync rules.
 
@@ -72,9 +74,9 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, sequential run commands, mod
 
 Each result is evaluated automatically in headless Chromium and scored out of 100 across eight dimensions. The v2 evaluator captures menu, race-start, throttle-motion, later-driving, car close-up, steering and mobile frames. Scores, evidence screenshots and per-check notes are produced by [`benchmark/evaluate.mjs`](benchmark/evaluate.mjs), [`benchmark/scoring.mjs`](benchmark/scoring.mjs) and the strict independent vision audit from [`benchmark/visual-judge.mjs`](benchmark/visual-judge.mjs) using Muse Ember 1.1 Free (not a benchmarked model), with no human review step. The audit strictly caps incomplete car bodies, missing roofs/parts, wrong-axis/frozen wheels, incomplete shaders, incomplete or floating objects, broken camera/gameplay and steering, and menu/race mismatches — see [`benchmark/rubric.md`](benchmark/rubric.md).
 
-## Free-route cohort
+## Benchmark roster
 
-Active runs: `big-pickle`, `deepseek-v4.1-flash-free`, `flint-1.1-free`, `hy4-flash-free`, `iceman-free`, `mimo-v2.6-flash-free`, `nemotron-3.5-lightning-free`, `nemotron-3.5-super-vl-free` and `subq-savant-1.4-free`. All run with prompt v2 on the `opencode` harness in fresh workspaces. Results are published under `results/<slug>/` only when the model delivers a usable standalone game; see the generated leaderboard above for current status, scores and playable builds.
+Active runs: `big-pickle`, `claude-haiku-5-5`, `deepseek-v4.1-flash-free`, `flint-1.1-free`, `hy4-flash-free`, `iceman-free`, `mimo-v2.6-flash-free`, `nemotron-3.5-lightning-free`, `nemotron-3.5-super-vl-free` and `subq-savant-1.4-free`. All run with prompt v2 on the `opencode` harness in fresh workspaces. Results are published under `results/<slug>/` only when the model delivers a usable standalone game; see the generated leaderboard above for current status, scores, benchmark builds and after-fix playable builds.
 
 ## Powered by Threadrun
 
@@ -98,14 +100,14 @@ benchmark/run-benchmark.mjs     sequential runner: run agent → evaluate → pu
 benchmark/evaluate.mjs          headless Chromium evaluator + evidence screenshots
 benchmark/scoring.mjs           deterministic source/runtime scoring checks and vision caps
 benchmark/visual-judge.mjs      independent vision-language model frame audit (muse-ember-1.1-free via opencode)
-benchmark/budget.mjs            free-route detection, free-limit detection and $5 per-run safety cap
+benchmark/budget.mjs            route detection, free-limit detection and $5 per-run safety cap
 CONTRIBUTING.md                 contribution, run and website-sync guide
 benchmark/publish.mjs           publishes leaderboard data, README, evaluation pages and Threadrun copies
-results/<model-slug>/           one folder per run: index.html, source, screenshot, metadata, evaluation/, evaluation.html
+results/<model-slug>/           one folder per run: index.html (scored benchmark), fixed.html (after-fix play), source, screenshot, metadata, evaluation/, evaluation.html
 AGENTS.md                       operating rules for agents and future benchmark runs
 ```
 
-Each `results/<model-slug>/` folder is self-contained: `index.html` is the playable game, with source and build instructions beside it.
+Each `results/<model-slug>/` folder is self-contained: `index.html` is the scored benchmark game, `fixed.html` is the separate bug-fixed build for playing where available, with source and build instructions beside them. The fixed build is not used for the automated score.
 
 ## Add a model run
 
@@ -116,9 +118,9 @@ Each `results/<model-slug>/` folder is self-contained: `index.html` is the playa
 node benchmark/run-benchmark.mjs --work /work/bench --only my-free-model-v2
 ```
 
-The runner gives the model [`benchmark/prompt.md`](benchmark/prompt.md) v2 in an empty workspace through the `opencode` CLI, adopts the delivered game into `results/<slug>/`, runs `benchmark/evaluate.mjs` in headless Chromium, writes `metadata.json`, and refreshes the leaderboard, README tables and Threadrun copies. Runs execute one at a time on free routes only: one attempt per model per UTC day, stop and pause on HTTP 429 / `FreeUsageLimitError`, no paid fallback. Completed runs are skipped; complete work-directory deliverables are adopted; remaining free runs wait for the UTC reset. On the low-memory benchmark machine the work directory stays on disk at `/work/bench`.
+The runner gives the model [`benchmark/prompt.md`](benchmark/prompt.md) v2 in an empty workspace through the `opencode` CLI, adopts the delivered game into `results/<slug>/`, runs `benchmark/evaluate.mjs` in headless Chromium, writes `metadata.json`, and refreshes the leaderboard, README tables and Threadrun copies. Runs execute one at a time across free and paid routes: free routes get one attempt per model per UTC day and pause on HTTP 429 / `FreeUsageLimitError` without paid fallback; paid models run as their own entries and stop at the $5.00 cap. Completed runs are skipped; complete work-directory deliverables are adopted; remaining free routes wait for the UTC reset. On the low-memory benchmark machine the work directory stays on disk at `/work/bench`.
 
-To score existing results again without re-running agents: `node benchmark/run-benchmark.mjs --work /work/bench --rescore`. To run only a missing/failed free model next UTC day: `--only <slug>`. Never hand-edit a score; change scoring logic in `scoring.mjs`/`rubric.md` and rescore all runs.
+To score existing results again without re-running agents: `node benchmark/run-benchmark.mjs --work /work/bench --rescore`. To run only a missing/failed model: `--only <slug>`. Never hand-edit a score; change scoring logic in `scoring.mjs`/`rubric.md` and rescore all runs.
 
 ### Landing page and GitHub Pages
 

@@ -4,7 +4,9 @@ A self-contained, offline browser 3D road-racing game inspired by late-90s Europ
 
 ## Play
 
-- Open `index.html` directly in a modern browser (double-click / `file://`). No server, build, or network required.
+- `fixed.html` — the after-fix build for playing: fixed wheel orientation, grounded scenery, hidden GO overlay, closer camera and responsive touch controls.
+- `index.html` — the original benchmark submission scored in `evaluation/` and `evaluation.html`.
+- Open either file directly in a modern browser (double-click / `file://`). No server, build, or network required.
 
 ## Controls
 

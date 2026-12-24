@@ -66,12 +66,18 @@
       const rank = typeof run.rank === 'number' && hasScore ? String(run.rank).padStart(2, '0') : '—';
 
       const evalPage = run.evaluationPage || null;
+      const fixed = run.fixedGame || null;
       const playLinks = [];
       if (evalPage) playLinks.push(`<a class="lb-eval-link" href="${esc(evalPage)}">Evaluation report</a>`);
       if (run.source) playLinks.push(`<a class="lb-source" href="${esc(run.source)}">source</a>`);
+      const fixedBtn = fixed
+        ? `<a class="btn btn-gold" href="${esc(fixed)}" aria-label="Play after-fix build for ${esc(run.agent || slug)}">Play after fix <span aria-hidden="true">▶</span></a>`
+        : '';
+      const gameBtn = game
+        ? `<a class="btn ${fixed ? 'btn-ghost btn-small' : 'btn-gold'}" href="${esc(game)}" aria-label="Play benchmark build for ${esc(run.agent || slug)} ${esc(run.run || '')}">${fixed ? 'Benchmark build' : 'Play <span aria-hidden="true">▶</span>'}</a>`
+        : '';
       const playCell = game
-        ? `<a class="btn btn-gold" href="${esc(game)}" aria-label="Play ${esc(run.agent || slug)} ${esc(run.run || '')}">Play <span aria-hidden="true">▶</span></a>
-           ${playLinks.join('')}`
+        ? `<div class="lb-play-actions">${fixedBtn}${gameBtn}</div>${playLinks.join('')}`
         : `<span class="lb-no-play">${run.status === 'failed' ? 'No playable result' : 'Run pending'}</span>`;
 
       return `
@@ -172,6 +178,7 @@
     grid.innerHTML = profiles.map((p) => {
       const hasBest = typeof p.bestScore === 'number';
       const bestRun = (data.runs || []).find((r) => r.slug === p.bestRunSlug && r.game);
+      const bestHref = bestRun ? (bestRun.fixedGame || bestRun.game) : null;
       const source = Array.isArray(p.sources) && p.sources[0] ? p.sources[0] : '';
       const specs = [
         ['Creator', p.creator],
@@ -200,7 +207,7 @@
               ${hasBest ? `<span>Best automated score</span><b>${esc(p.bestScore)}<small>/100</small></b>` : '<span>Automated score</span><b class="model-pending">Pending</b>'}
             </div>
             <div class="model-links">
-              ${bestRun ? `<a class="btn btn-small btn-gold" href="${esc(bestRun.game)}">Play best run <span aria-hidden="true">→</span></a>` : ''}
+              ${bestRun ? `<a class="btn btn-small btn-gold" href="${esc(bestHref)}">${bestRun.fixedGame ? 'Play after-fix run' : 'Play best run'} <span aria-hidden="true">→</span></a>` : ''}
               ${source ? `<a class="model-source" href="${esc(source)}" target="_blank" rel="noopener">Spec source ↗</a>` : ''}
             </div>
           </div>
@@ -216,10 +223,11 @@
       .filter((r) => r && r.status === 'completed' && r.game)
       .sort((a, b) => (typeof b.score === 'number' ? b.score : -1) - (typeof a.score === 'number' ? a.score : -1))[0];
     if (!best) return;
-    frame.href = best.game;
-    frame.setAttribute('aria-label', `Play ${best.agent} ${best.run || ''} result`);
+    const bestPlay = best.fixedGame || best.game;
+    frame.href = bestPlay;
+    frame.setAttribute('aria-label', `Play ${best.fixedGame ? 'after-fix build for ' : ''}${best.agent} ${best.run || ''} result`);
     const url = document.getElementById('hero-url');
-    if (url) url.textContent = best.slug + ' — free route';
+    if (url) url.textContent = `${best.slug} — ${best.freeRoute ? 'free route' : 'paid model'}`;
     const shot = document.getElementById('hero-shot');
     if (shot && best.thumbnail) {
       shot.src = best.thumbnail;
@@ -229,11 +237,11 @@
       if (empty) empty.hidden = true;
     }
     const kicker = document.getElementById('hero-kicker');
-    if (kicker) kicker.textContent = typeof best.score === 'number' ? `Best free route · ${best.score}/100${best.scoreBand ? ' · ' + best.scoreBand : ''}` : 'Free-route result';
+    if (kicker) kicker.textContent = typeof best.score === 'number' ? `Best run · ${best.score}/100${best.scoreBand ? ' · ' + best.scoreBand : ''}` : 'Benchmark result';
     const title = document.getElementById('hero-title');
     if (title) title.textContent = `${best.agent} · run ${best.run || 'v2'}`;
     const note = document.getElementById('hero-note');
-    if (note) note.textContent = 'Submitted single-file WebGL build, captured unedited by the automated evaluator.';
+    if (note) note.textContent = best.fixedGame ? 'Playable after-fix build of the best scored run; the benchmark score is for the original build.' : 'Submitted single-file WebGL build, captured unedited by the automated evaluator.';
   }
 
   function fallbackCopy(text) {

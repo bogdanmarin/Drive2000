@@ -78,5 +78,16 @@
     "freeRoute": true,
     "rateLimited": false,
     "log": "../bench/logs/hy4-flash-free.log"
+  },
+  "fixed": {
+    "label": "After-fix build",
+    "summary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+    "notes": [
+      "Corrected the player steering direction and added a gentle road-following assist when no steering input is held.",
+      "Fixed the touch overlay selector so mobile controls appear, and scaled the chase camera for portrait screens.",
+      "Replaced sparse fence colliders with continuous rail collision so wooden fences no longer pass through the car.",
+      "Moved wheels out to the body edge so all four wheels are visible, made power lines continuous, and compacted the garage list so all 8 cars fit.",
+      "Added data-car-id controls on car cards and tighter mobile HUD sizing."
+    ]
   }
 }

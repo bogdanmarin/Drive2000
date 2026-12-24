@@ -56,5 +56,13 @@
     "costUsd": 0,
     "budgetUsd": 5,
     "freeRoute": true
+  },
+  "fixed": {
+    "label": "After-fix build",
+    "summary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+    "notes": [
+      "Fixed the first-frame AI crash: o.speed was undefined in CarEntity.updateAI, producing NaN and a TypeError that stopped the race loop.",
+      "Initialized entity speed on spawn/reset and used the AI velocity field fallback when avoiding other cars."
+    ]
   }
 }

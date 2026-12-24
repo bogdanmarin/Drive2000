@@ -84,6 +84,9 @@ function buildRun(run) {
   if (hasGame && evaluation) status = 'completed';
   else if (hasGame) status = 'wip';
   else if (metadata.status === 'failed') status = 'failed';
+  const fixedPath = join(dir, 'fixed.html');
+  const hasFixed = isFile(fixedPath);
+  const fixedMeta = metadata.fixed && typeof metadata.fixed === 'object' ? metadata.fixed : {};
 
   const score = evaluation ? evaluation.score : null;
   const breakdown = {};
@@ -101,15 +104,19 @@ function buildRun(run) {
     date: run.date || metadata.date || '',
     status,
     proposed: !!run.proposed,
-    freeRoute: true,
+    freeRoute: !!run.freeRoute,
     result: metadata.result || run.result || 'Route 2000 — Normandie',
     summary: metadata.summary || run.summary || '',
     game: hasGame ? `results/${run.slug}/index.html` : null,
+    fixedGame: hasFixed ? `results/${run.slug}/fixed.html` : null,
+    fixedLabel: hasFixed ? (fixedMeta.label || 'After-fix build') : null,
+    fixedSummary: hasFixed ? (fixedMeta.summary || 'Bug-fixed build for play; the benchmark score is for the original build.') : null,
+    fixedNotes: hasFixed && Array.isArray(fixedMeta.notes) ? fixedMeta.notes : null,
     source: hasGame || isFile(join(dir, 'metadata.json')) ? `results/${run.slug}/` : null,
     thumbnail: thumbRel ? `results/${run.slug}/${thumbRel}` : null,
     score,
     budgetUsd,
-    costUsd: metadata?.runInfo?.costUsd ?? metadata?.budget?.spentUsd ?? run.observedCostUsd ?? null,
+    costUsd: metadata?.runInfo?.costUsd ?? metadata?.costUsd ?? metadata?.budget?.spentUsd ?? run.observedCostUsd ?? null,
     scoreBand: evaluation?.band || (score == null ? null : bandFor(score)),
     scoreBreakdown: evaluation ? breakdown : null,
     evaluationMethod: evaluation?.method || null,
@@ -152,6 +159,7 @@ function buildProfiles(runs) {
     const modelRuns = runs.filter((run) => run.profile === key);
     const scored = modelRuns.filter((run) => typeof run.score === 'number');
     const best = scored.slice().sort((a, b) => b.score - a.score)[0] || null;
+    const bestFixed = best && best.fixedGame ? best : (scored.find((run) => run.fixedGame) || null);
     return {
       key,
       ...profile,
@@ -159,6 +167,7 @@ function buildProfiles(runs) {
       completedRuns: modelRuns.filter((run) => run.status === 'completed').length,
       bestScore: best ? best.score : null,
       bestRunSlug: best ? best.slug : null,
+      bestFixedRunSlug: bestFixed ? bestFixed.slug : null,
     };
   });
 }
@@ -214,6 +223,7 @@ for (const run of runs) {
     page: {
       backHref: '../../index.html#leaderboard',
       playHref: 'index.html',
+      fixedHref: run.fixedGame ? 'fixed.html' : null,
       rubricHref: '../../benchmark/rubric.md',
       rawJsonHref: 'evaluation/evaluation.json',
       judgeHref: isFile(join(dir, 'evaluation', 'visual-judge.json')) ? 'evaluation/visual-judge.json' : null,
@@ -234,7 +244,8 @@ if (existsSync(readmePath)) {
     const spend = typeof run.costUsd === 'number' ? (run.costUsd === 0 ? 'free' : `$${run.costUsd.toFixed(2)}`) + ` / $${run.budgetUsd ?? budgetUsd}` : '—';
     const rank = run.status === 'completed' ? String(run.rank).padStart(2, '0') : '—';
     const links = [
-      run.game ? `[Play](${run.game})` : null,
+      run.game ? `[Play benchmark](${run.game})` : null,
+      run.fixedGame ? `[Play after fix](${run.fixedGame})` : null,
       run.evaluationPage ? `[evaluation](${run.evaluationPage})` : null,
       `[source](${run.source || '#'})`,
     ].filter(Boolean).join(' · ');
@@ -270,14 +281,24 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
 
   const tRuns = [];
   const evalSlugs = new Set();
+  const fixedSlugs = new Set();
   for (const run of runs) {
     let gameUrl = null;
+    let fixedUrl = null;
     let thumbUrl = null;
     if (run.game) {
       const srcGame = join(root, run.game);
       const destGame = join(gamesDir, `${run.slug}.html`);
       copyFileSync(srcGame, destGame);
       gameUrl = `benchmark/results/${run.slug}.html`;
+    }
+    if (run.fixedGame) {
+      const srcFixed = join(root, run.fixedGame);
+      if (isFile(srcFixed)) {
+        copyFileSync(srcFixed, join(gamesDir, `${run.slug}-fixed.html`));
+        fixedUrl = `benchmark/results/${run.slug}-fixed.html`;
+        fixedSlugs.add(run.slug);
+      }
     }
     if (run.thumbnail) {
       const srcThumb = join(root, run.thumbnail);
@@ -313,6 +334,7 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
           page: {
             backHref: '../../benchmark.html#leaderboard',
             playHref: `${run.slug}.html`,
+            fixedHref: fixedUrl ? `${run.slug}-fixed.html` : null,
             rubricHref: '../rubric.md',
             rawJsonHref: `${base}evaluation.json`,
             judgeHref: isFile(join(evalOutDir, 'visual-judge.json')) ? `${base}visual-judge.json` : null,
@@ -329,6 +351,7 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
     tRuns.push({
       ...run,
       gameUrl,
+      fixedUrl,
       thumbUrl,
       evaluationPage: evaluationPageUrl,
       evaluation: evaluationRawUrl,
@@ -343,8 +366,11 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
   for (const entry of readdirSync(gamesDir)) {
     if (!entry.endsWith('.html')) continue;
     const isEval = entry.endsWith('-evaluation.html');
-    const slug = isEval ? entry.slice(0, -'-evaluation.html'.length) : entry.slice(0, -5);
-    if (isEval ? !evalSlugs.has(slug) : !validSlugs.has(slug)) rmSync(join(gamesDir, entry), { force: true });
+    const isFixed = entry.endsWith('-fixed.html');
+    const slug = isEval ? entry.slice(0, -'-evaluation.html'.length)
+      : isFixed ? entry.slice(0, -'-fixed.html'.length)
+      : entry.slice(0, -5);
+    if (isEval ? !evalSlugs.has(slug) : isFixed ? !fixedSlugs.has(slug) : !validSlugs.has(slug)) rmSync(join(gamesDir, entry), { force: true });
   }
   for (const entry of readdirSync(shotsDir)) {
     const slug = entry.replace(/\.(png|jpe?g|webp)$/i, '');
@@ -359,7 +385,7 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
   const tData = {
     ...data,
     runs: tRuns,
-    profiles: profiles.map((p) => ({ ...p, bestUrl: p.bestRunSlug ? `benchmark/results/${p.bestRunSlug}.html` : null })),
+    profiles: profiles.map((p) => ({ ...p, bestUrl: p.bestRunSlug ? `benchmark/results/${p.bestRunSlug}.html` : null, bestFixedUrl: p.bestFixedRunSlug ? `benchmark/results/${p.bestFixedRunSlug}-fixed.html` : null })),
   };
   writeFileSync(join(benchRoot, 'data.js'), 'window.LLM_BENCHMARK_DATA = ' + JSON.stringify(tData, null, 2) + ';\n');
   threadrunSummary = `${relative(process.cwd(), threadrunDir) || threadrunDir}/site/benchmark (${tRuns.filter((r) => r.gameUrl).length} playable)`;

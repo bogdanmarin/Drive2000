@@ -50,17 +50,19 @@ Options:
   --work <dir>       Work directory (default: $BENCH_WORK_DIR or <tmp>/route2000-bench)
   --only <slugs>     Comma-separated run slugs to process
   --timeout <sec>    Override per-agent timeout (default: 2400)
-  --attempts <n>     Attempts when no game is delivered (free routes use 1)
+  --attempts <n>     Attempts when no game is delivered (free routes use 1; paid routes use config/flag)
   --rescore          Re-evaluate existing results without re-running agents
   --skip-evaluate    Run/copy agents only, do not score
   --no-publish       Do not refresh website data after each run
   --force-lock       Ignore a stale runner lock
   --list             List configured runs and exit
 
-Free-tier guard:
-  Active routes are free only; a $5.00 safety cap remains on session cost.
-  One attempt per model per UTC day; stop immediately on HTTP 429 /
-  FreeUsageLimitError and pause remaining models until the UTC day resets.
+Run conditions:
+  Free and paid routes are eligible; a $5.00 safety cap applies to every run.
+  Free routes: one attempt per model per UTC day; stop immediately on HTTP 429 /
+  FreeUsageLimitError and pause remaining free routes until the UTC day resets.
+  Paid routes: metered from local session cost, stopped at the $5.00 cap, and
+  never started as an automatic fallback for a free route.
 
 Environment:
   BENCH_WORK_DIR     Default work directory (use a disk-backed path, not a tiny /tmp)
@@ -245,7 +247,7 @@ function buildAgentBrief(runDir, run = {}) {
     '===== HARNESS NOTES (not part of the task) =====',
     `You are running headlessly through the ${harness} CLI with tool permissions approved. This run is tracked as harness: ${harness}.`,
     `Node.js, npm, Python and Chromium are available. Playwright is installed at ${playwrightDir} and Chromium is at ${chromiumPath} (launch with --no-sandbox --disable-dev-shm-usage and SwiftShader flags for WebGL).`,
-    `Run limits: API spend safety cap $${budgetUsd.toFixed(2)} (free routes record $0), wall clock ${timeoutSeconds}s, machine 2 vCPU / 2 GiB RAM with software WebGL (SwiftShader), one agent at a time, fresh workspace. The runner stops the agent at the budget or a free-tier request limit.`,
+    `Run limits: API spend safety cap $${budgetUsd.toFixed(2)} (free routes record $0; paid routes are metered), wall clock ${timeoutSeconds}s, machine 2 vCPU / 2 GiB RAM with software WebGL (SwiftShader), one agent at a time, fresh workspace. The runner stops the agent at the budget cap; free routes also stop at a free-tier request limit.`,
     `Spend efficiently: plan first, write compact code, test with small headless runs and prioritize a finished, polished, playable game over ambitious unfinished features. Network is available for model API and npm installs; the delivered game must be fully offline.`,
     `The working directory is ${runDir}. Build the game, test it yourself in headless Chromium, and leave the final self-contained index.html, source files, README.md and a screenshot in this directory. Do not stop until the definition of done is met.`,
     ...(run.agentNote ? [`Provider note: ${run.agentNote}`] : []),
@@ -328,6 +330,7 @@ async function runAgent(run, attempt) {
   const tmpDir = join(tmpRoot, slug);
   const logPath = join(logsDir, `${slug}.log`);
   const spentBefore = getRunCost(runDir);
+  const freeRoute = isFreeRoute(run.modelId, constraints);
   const startGuard = checkStartGuard({ modelId: run.modelId, config: constraints, costUsd: spentBefore.costUsd });
   if (!startGuard.ok) {
     const err = new Error(startGuard.reason || 'budget guard blocked run');
@@ -344,7 +347,7 @@ async function runAgent(run, attempt) {
   const brief = buildAgentBrief(runDir, run);
   writeFileSync(join(logsDir, `${slug}-brief.txt`), brief);
   appendFileSync(logPath, `\n===== benchmark attempt ${attempt} · ${run.modelId} · harness ${config.harness?.name || 'opencode'} · budget $${budgetUsd.toFixed(2)} =====\n`);
-  log(`running agent ${slug} (${run.modelId}) attempt ${attempt} · timeout ${timeoutSeconds}s · spent $${spentBefore.costUsd.toFixed(2)}/$${budgetUsd.toFixed(2)} · free route · log ${relative(workDir, logPath)}`);
+  log(`running agent ${slug} (${run.modelId}) attempt ${attempt} · timeout ${timeoutSeconds}s · spent $${spentBefore.costUsd.toFixed(2)}/$${budgetUsd.toFixed(2)} · ${freeRoute ? 'free route' : 'paid route'} · log ${relative(workDir, logPath)}`);
   const env = { ...process.env, TMPDIR: tmpDir, TMP: tmpDir, TEMP: tmpDir, CI: '1' };
   let result;
   const monitor = async () => {
@@ -352,7 +355,13 @@ async function runAgent(run, attempt) {
     if (existsSync(logPath)) {
       try {
         const tail = readFileSync(logPath, 'utf8').slice(-300000);
-        if (isFreeLimitText(tail)) return { stop: true, reason: 'free-tier daily request limit reached', code: 'free-limit' };
+        if (isFreeLimitText(tail)) {
+          return {
+            stop: true,
+            reason: freeRoute ? 'free-tier daily request limit reached' : 'paid route rate limit reached',
+            code: freeRoute ? 'free-limit' : 'rate-limit',
+          };
+        }
       } catch { /* keep running */ }
     }
     return checkStopGuard({ modelId: run.modelId, config: constraints, costUsd: cost.costUsd });
@@ -377,8 +386,8 @@ async function runAgent(run, attempt) {
   const game = findGameInRun(runDir);
   if (game) log(`found deliverable: ${relative(workDir, game.file)} (${Math.round(statSync(game.file).size / 1024)} KB)`);
   const logText = existsSync(logPath) ? readFileSync(logPath, 'utf8').slice(-300000) : '';
-  const rateLimited = result.stopCode === 'free-limit' || isFreeLimitText(logText);
-  if (rateLimited) log(`${slug}: free-tier daily request limit reached — pausing without retry`);
+  const rateLimited = result.stopCode === 'free-limit' || result.stopCode === 'rate-limit' || isFreeLimitText(logText);
+  if (rateLimited) log(`${slug}: ${freeRoute ? 'free-tier daily request limit' : 'provider rate limit'} reached — pausing without retry`);
   return {
     result, game, runDir,
     cost,
@@ -512,7 +521,7 @@ async function main() {
     const runs = selectedRuns();
     log(`work dir: ${workDir}`);
     log(`harness: ${config.harness?.name || 'opencode'} · timeout ${timeoutSeconds}s · attempts ${maxAttempts} · budget $${budgetUsd.toFixed(2)}/run`);
-    log('free-only roster: no paid models or fallback; one attempt per model per UTC day; pause on 429 / FreeUsageLimitError until UTC reset');
+    log('roster: free and paid routes; free routes: one attempt per model per UTC day and pause on 429 / FreeUsageLimitError; paid routes: metered and stopped at the $5.00 cap, no automatic paid fallback');
     const results = [];
     for (let index = 0; index < runs.length; index++) {
       const run = runs[index];
@@ -558,7 +567,7 @@ async function main() {
           const reason = `Free-tier daily request limit already reached; paused until ${freeState.blockedUntil}`;
           log(`[${index + 1}/${runs.length}] ${slug}: PAUSED — ${reason}`);
           results.push({ slug, status: 'paused', reason });
-          break;
+          continue;
         }
         const day = freeDayState(freeState);
         if (day.started[slug]) {
@@ -621,14 +630,18 @@ async function main() {
             log: relative(root, join(logsDir, `${slug}.log`)),
           };
           if (outcome.rateLimited) {
-            const state = readFreeState();
-            const day = freeDayState(state);
-            day.rateLimited = true;
-            day.reason = 'agent run hit the free-tier daily request limit';
-            state.blockedUntil = nextUtcMidnightIso();
-            writeFreeState(state);
-            paused = new Error(`Free-tier daily request limit reached; paused until ${state.blockedUntil}`);
-            paused.freeLimit = true;
+            if (free) {
+              const state = readFreeState();
+              const day = freeDayState(state);
+              day.rateLimited = true;
+              day.reason = 'agent run hit the free-tier daily request limit';
+              state.blockedUntil = nextUtcMidnightIso();
+              writeFreeState(state);
+              paused = new Error(`Free-tier daily request limit reached; paused until ${state.blockedUntil}`);
+              paused.freeLimit = true;
+            } else {
+              paused = new Error(`Paid route rate limit reached: ${outcome.result.stopReason || 'HTTP 429'}`);
+            }
             break;
           }
           if (outcome.game) delivered = { ...outcome.game, runDir: outcome.runDir };
@@ -638,7 +651,6 @@ async function main() {
           const reason = paused.guard?.reason || paused.message;
           log(`[${index + 1}/${runs.length}] ${slug}: PAUSED — ${reason}`);
           results.push({ slug, status: 'paused', reason });
-          if (paused.freeLimit) break;
           continue;
         }
         if (!delivered) {
@@ -695,7 +707,6 @@ async function main() {
         log(`${slug}: visual judge hit the free-tier limit; further free runs paused until ${state.blockedUntil}`);
       }
       results.push({ slug, status: 'completed', score: evaluation.score });
-      if (judgeLimited) break;
     }
 
     log('run summary:');

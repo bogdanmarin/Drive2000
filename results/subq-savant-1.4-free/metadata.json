@@ -78,5 +78,15 @@
     "freeRoute": true,
     "rateLimited": false,
     "log": "../bench/logs/subq-savant-1.4-free.log"
+  },
+  "fixed": {
+    "label": "After-fix build",
+    "summary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+    "notes": [
+      "Removed the menu backdrop blur that made the car and scenery unreadable.",
+      "Added a gentle road-following assist when no steering input is held so straight throttle stays on the road.",
+      "Converted touch controls to accessible buttons with clear LEFT/RIGHT labels.",
+      "Scaled the chase camera for portrait screens so the car no longer dominates the mobile view."
+    ]
   }
 }

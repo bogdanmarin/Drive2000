@@ -12,37 +12,37 @@ Thanks for helping compare coding models on a real, finishable build task. Every
 
 ## Reference run conditions
 
-The active roster is **free OpenCode routes only**; paid models are removed and there is no paid fallback. These conditions are enforced by `benchmark/run-benchmark.mjs` and recorded in `benchmark/models.json` (`constraints`):
+The active roster includes **free and paid OpenCode routes**. Free routes record $0 API spend; paid routes are metered and stopped at the same **$5.00 per-run cap**. There is no automatic paid fallback for a free route. These conditions are enforced by `benchmark/run-benchmark.mjs` and recorded in `benchmark/models.json` (`constraints`):
 
 | Limit | Value |
 | --- | --- |
 | Prompt | [`benchmark/prompt.md`](benchmark/prompt.md), **v2**, unchanged for every active run |
 | Harness | [`opencode`](https://opencode.ai) CLI (`opencode run --auto`), recorded as `harness: "opencode"` |
-| Model API spend | **$0** on free routes; paid models are not active. A $5.00 per-run safety cap remains metered from local session history |
-| Wall clock | 40 minutes; **one attempt per model per UTC day**; no automatic retry on empty/rate-limited runs |
+| Model API spend | Free routes **$0**; paid routes metered from local session history and stopped at the **$5.00 per-run cap**; no automatic paid fallback |
+| Wall clock | 40 minutes; free routes: **one attempt per model per UTC day**; paid routes run as scheduled entries; no automatic retry on empty/rate-limited runs |
 | Machine | Linux x64, **2 vCPU**, **2 GiB RAM**, headless Chromium on SwiftShader (software WebGL), no GPU |
 | Workspace | A fresh empty directory per run on disk (`BENCH_WORK_DIR=/work/bench`, not `/tmp`); one agent at a time |
-| Network | The free OpenCode model route and npm registry are available while building; the delivered game must be offline and must not make runtime network requests |
-| Deliverable | Standalone `index.html` plus source, `README.md` and a screenshot; at least 25 KB of valid HTML |
+| Network | The selected OpenCode model route and npm registry are available while building; the delivered game must be offline and must not make runtime network requests |
+| Deliverable | Standalone `index.html` plus source, `README.md` and a screenshot; optional `fixed.html` after-fix playable build; at least 25 KB of valid HTML |
 | Evaluation | Headless Chromium interaction probe + strict independent `muse-ember-1.1-free` vision audit (one audit per result; free-tier limits apply) |
 
-### Free-tier request guard
+### Free-tier request guard and paid budget
 
-Active routes are free OpenCode Console models (`big-pickle`, `deepseek-v4.1-flash-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`, `mimo-v2.6-flash-free`, `nemotron-3.5-lightning-free`, `nemotron-3.5-super-vl-free`, `subq-savant-1.4-free`). Free-tier daily request caps are enforced by OpenCode Console and are not numerically published; SubQ Savant 1.4 Free has its own daily request limit. See the [OpenCode Console models docs](https://opencode.ai/docs/console/models/).
+Free OpenCode Console routes (`big-pickle`, `deepseek-v4.1-flash-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`, `mimo-v2.6-flash-free`, `nemotron-3.5-lightning-free`, `nemotron-3.5-super-vl-free`, `subq-savant-1.4-free`) have daily request caps enforced by OpenCode Console that are not numerically published; SubQ Savant 1.4 Free has its own daily request limit. Paid routes (such as `opencode-go/claude-haiku-5-5`) run under the same $5.00 cap. See the [OpenCode Console models docs](https://opencode.ai/docs/console/models/).
 
 The runner respects these limits without bypassing them:
 
 - One agent at a time, one fresh workspace per model.
-- One attempt per model per UTC day. Failed or rate-limited attempts are not automatically retried the same day.
-- It monitors the session log for HTTP `429` / `FreeUsageLimitError` / free usage limit errors, stops the agent immediately, records metadata/logs and pauses all remaining free runs until the next UTC day resets.
-- Paid models and paid fallbacks are removed. The independent free judge (`opencode/muse-ember-1.1-free`) is attempted once per result; if it hits a free-tier limit, the report records the limit rather than retrying into a cap.
-- The $5.00 safety cap remains enforced from local session cost history; actual free-route spend is recorded as $0.
-- If a run is paused by a free-tier limit, wait for the UTC reset and resume remaining models. Never bypass the guard or add a paid model to finish a run.
-- Paid models, paid fallback and the paid usage guard are not part of this repository.
+- Free routes: one attempt per model per UTC day. Failed or rate-limited attempts are not automatically retried the same day.
+- It monitors the session log for HTTP `429` / `FreeUsageLimitError` / free usage limit errors, stops the agent immediately, records metadata/logs and pauses all remaining free routes until the next UTC day resets.
+- Paid routes are separate scheduled entries metered from local session cost and stopped at the $5.00 cap; they are never used as an automatic fallback for a free run.
+- The independent free judge (`opencode/muse-ember-1.1-free`) is attempted once per result; if it hits a free-tier limit, the report records the limit rather than retrying into a cap.
+- The $5.00 safety cap remains enforced from local session cost history; free-route spend is recorded as $0 and paid-route spend records the metered amount.
+- If a free run is paused by a free-tier limit, wait for the UTC reset and resume remaining free routes. Never bypass the guard.
 
 ## Local setup
 
-Requirements: Linux x64, Node.js 22+, npm, Python 3.11+, Chromium for headless tests and the `opencode` CLI signed in for free model routes. On the low-memory reference machine Playwright is preinstalled at `/opt/toolchains/browser/app/node_modules/playwright` and Chromium at `/opt/toolchains/browser/browsers/chromium-1187/chrome-linux/chrome`; set `PLAYWRIGHT_MODULE` / `CHROMIUM_PATH` elsewhere.
+Requirements: Linux x64, Node.js 22+, npm, Python 3.11+, Chromium for headless tests and the `opencode` CLI signed in for the model routes you run. On the low-memory reference machine Playwright is preinstalled at `/opt/toolchains/browser/app/node_modules/playwright` and Chromium at `/opt/toolchains/browser/browsers/chromium-1187/chrome-linux/chrome`; set `PLAYWRIGHT_MODULE` / `CHROMIUM_PATH` elsewhere.
 
 ```bash
 git clone https://github.com/bogdanmarin/Drive2000.git
@@ -77,16 +77,16 @@ node benchmark/publish.mjs --threadrun /work/threadrun
 
 Runner behavior:
 
-1. Skips already scored runs; adopts a complete game already under `$BENCH_WORK_DIR/runs/<slug>/index.html`; otherwise invokes `opencode run` for the free-route entry, one at a time.
-2. Tracks metered session cost from the local OpenCode database and enforces a `$5.00` safety cap plus the free-tier one-attempt-per-UTC-day cadence; it stops immediately on HTTP `429` / `FreeUsageLimitError` and pauses remaining free runs until the UTC reset. No paid fallback is permitted. Failed/rate-limit reasons are recorded in logs and metadata.
-3. Copies the deliverable to `results/<slug>/` (excluding `node_modules` and caches), runs `benchmark/evaluate.mjs`, then updates `data/agents.*`, README tables, readable evaluation pages and the Threadrun copies via `benchmark/publish.mjs`.
+1. Skips already scored runs; adopts a complete game already under `$BENCH_WORK_DIR/runs/<slug>/index.html`; otherwise invokes `opencode run` for the entry, one at a time.
+2. Tracks metered session cost from the local OpenCode database and enforces a `$5.00` per-run safety cap. Free routes also use the free-tier one-attempt-per-UTC-day cadence and stop immediately on HTTP `429` / `FreeUsageLimitError`, pausing remaining free routes until the UTC reset; paid routes run as their own entries and stop at the budget cap. No automatic paid fallback is permitted. Failed/rate-limit reasons are recorded in logs and metadata.
+3. Copies the deliverable to `results/<slug>/` (excluding `node_modules` and caches), runs `benchmark/evaluate.mjs`, then updates `data/agents.*`, README tables, readable evaluation pages and the Threadrun copies via `benchmark/publish.mjs`. Any `fixed.html` after-fix build is published alongside the scored `index.html` and is never scored in its place.
 
 Useful environment variables: `BENCH_WORK_DIR`, `OPENCODE_BIN`, `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH`, `VISUAL_JUDGE_MODEL` (default `opencode/muse-ember-1.1-free`, a free vision route; evaluator time is outside the agent budget), `THREADRUN_DIR`, `BENCH_MAX_ATTEMPTS`, `OPENCODE_DB`, `OPENCODE_AUTH_FILE`.
 
 ## Add or change a proposed model
 
 1. Add its factual profile to `profiles` in [`benchmark/models.json`](benchmark/models.json): creator, parameters, architecture, context, output, release, license, input modalities, pricing, source URLs. Use vendor documentation or model cards — do not guess.
-2. Add a run entry with unique `slug`, `profile`, `agent`, `run`, `modelId`, `date`, summary and `"proposed": true`. Use `"freeRoute": true` only when the provider route is genuinely free, and record any provider-specific `variant` or `agentNote` for transparency.
+2. Add a run entry with unique `slug`, `profile`, `agent`, `run`, `modelId`, `date`, summary and `"proposed": true`. Use `"freeRoute": true` only when the provider route is genuinely free, and set `"freeRoute": false` and `"paid": true` for billed routes; record any provider-specific `variant` or `agentNote` for transparency.
 3. Run `node benchmark/run-benchmark.mjs --work /work/bench --only <slug>`. The runner will enforce the budget/allowance guard and produce `results/<slug>/` with evaluation evidence.
 4. Run `node benchmark/publish.mjs --threadrun /work/threadrun`, verify both sites, commit and open a PR with the evaluation result and exact spend.
 
@@ -109,9 +109,9 @@ Proposed entries must end with a playable game and automated score. If a model f
 
 ## Pull request checklist
 
-- [ ] Active roster contains free routes only; `opencode` harness and run conditions unchanged for every entry; free-tier one-attempt-per-UTC-day and stop-on-rate-limit guards intact.
+- [ ] Active roster contains the configured free and paid routes; `opencode` harness and run conditions unchanged for every entry; free-tier one-attempt-per-UTC-day and stop-on-rate-limit guards intact, and paid routes capped at $5.00.
 - [ ] No API keys, auth files, credentials or generated caches in the diff.
-- [ ] `results/<slug>/` has standalone `index.html`, source, README, screenshot, `metadata.json`, `evaluation/evaluation.json`, evidence frames, `visual-judge.json` (or a documented failure) and the generated readable `evaluation.html`.
+- [ ] `results/<slug>/` has standalone `index.html`, source, README, screenshot, `metadata.json`, `evaluation/evaluation.json`, evidence frames, `visual-judge.json` (or a documented failure) and the generated readable `evaluation.html`; any `fixed.html` after-fix build is separate from the scored benchmark file.
 - [ ] `node --check benchmark/*.mjs assets/benchmark.js` passes.
 - [ ] `python3 /work/threadrun/scripts/docs.py && python3 /work/threadrun/scripts/check_site.py` passes for site syncs.
 - [ ] All proposed runs are either completed with a score or honestly reported as failed/paused with the budget/allowance reason.

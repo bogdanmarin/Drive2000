@@ -1,13 +1,13 @@
 /**
- * Per-run safety cap, free-route detection and free-tier limit helpers for the
- * Route 2000 benchmark.
+ * Per-run safety cap, route detection and rate-limit helpers for the Route 2000
+ * benchmark.
  *
- * Active runs are free OpenCode routes only; paid models and paid fallback are
- * removed. Each run still has a $5.00 safety cap metered from the local
- * OpenCode session database. Free-tier daily request limits are enforced by
- * OpenCode Console (unpublished; SubQ has its own limit), so the runner stops
- * on HTTP 429 / FreeUsageLimitError and pauses remaining models for the UTC day.
- * Secrets are never printed or written by these helpers.
+ * Free and paid OpenCode routes are both eligible. Free-route daily request
+ * limits are enforced by OpenCode Console (unpublished; SubQ has its own limit),
+ * so the runner stops on HTTP 429 / FreeUsageLimitError and pauses remaining
+ * free routes for the UTC day. Paid routes are metered from the local OpenCode
+ * session database and stopped at the $5.00 per-run safety cap. Secrets are
+ * never printed or written by these helpers.
  */
 import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -29,12 +29,9 @@ export function normalizeModelId(modelId) {
 export function isFreeRoute(modelId, config = defaultConfig()) {
   const id = normalizeModelId(modelId);
   if (/-free$/i.test(id) || id === 'big-pickle') return true;
-  if (config?.freeTier?.onlyFreeModels) {
-    const routes = config.freeTier.routes || [];
-    const raw = String(modelId || '');
-    if (routes.includes(raw) || routes.includes(id)) return true;
-  }
-  return false;
+  const routes = config?.freeTier?.routes || [];
+  const raw = String(modelId || '');
+  return routes.includes(raw) || routes.includes(id);
 }
 
 export function utcDayKey(date = new Date()) {
@@ -99,16 +96,12 @@ export function checkStartGuard({ modelId, config = defaultConfig(), costUsd = 0
   if (spent >= budget) {
     return { ok: false, free, budgetUsd: budget, spentUsd: spent, remainingUsd: remaining, guard: 'budget', reason: `Run budget exhausted ($${spent.toFixed(2)} / $${budget.toFixed(2)})` };
   }
-  if (!free) {
-    return { ok: false, free, budgetUsd: budget, spentUsd: spent, remainingUsd: remaining, guard: 'paid-disabled', reason: 'Paid models are removed; only genuine free OpenCode routes may start' };
-  }
-  return { ok: true, free, budgetUsd: budget, spentUsd: spent, remainingUsd: remaining, guard: 'free-route' };
+  return { ok: true, free, budgetUsd: budget, spentUsd: spent, remainingUsd: remaining, guard: free ? 'free-route' : 'paid-budget' };
 }
 
 export function checkStopGuard({ modelId, config = defaultConfig(), costUsd = 0 } = {}) {
   const budget = Number(config?.budgetUsdPerRun ?? 5);
   const spent = Number(costUsd) || 0;
   if (spent >= budget) return { stop: true, reason: `budget cap reached ($${spent.toFixed(2)} / $${budget.toFixed(2)})`, code: 'budget' };
-  if (!isFreeRoute(modelId, config)) return { stop: true, reason: 'paid model routes are removed', code: 'paid-disabled' };
-  return { stop: false, free: true };
+  return { stop: false, free: isFreeRoute(modelId, config) };
 }

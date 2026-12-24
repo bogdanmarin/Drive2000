@@ -17,7 +17,7 @@
       "modelId": "opencode/muse-ember-1.1-free",
       "harness": "opencode",
       "promptVersion": "route2000-visual-judge-v2",
-      "note": "Independent free vision-language model; not one of the benchmarked models. One audit per result. It reviews menu, race-start, throttle motion, steering, car close-ups and phone frames and returns a strict JSON visual verdict."
+      "note": "Independent vision-language model on a free route; not one of the benchmarked models. One audit per result. It reviews menu, race-start, throttle motion, steering, car close-ups and phone frames and returns a strict JSON visual verdict."
     }
   },
   "profiles": {
@@ -34,6 +34,22 @@
       "pricing": "Free for a limited time on OpenCode",
       "sources": [
         "https://opencode.ai/docs/console/models/"
+      ]
+    },
+    "claude-haiku-5-5": {
+      "name": "Claude Haiku 5.5",
+      "creator": "Anthropic",
+      "parameters": "Undisclosed (proprietary)",
+      "architecture": "Adaptive thinking with effort control; 1M-token tokenizer generation",
+      "context": "1M tokens",
+      "maxOutput": "128K tokens",
+      "released": "2026-10-07",
+      "license": "Proprietary",
+      "input": "Text, image, PDF",
+      "pricing": "$0.10 / $0.50 per 1M tokens up to 100K context ($0.50 / $2.50 above)",
+      "sources": [
+        "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+        "https://www.anthropic.com/claude-haiku-5-5"
       ]
     },
     "deepseek-v4.1-flash-free": {
@@ -265,11 +281,24 @@
       "proposed": true,
       "freeRoute": true,
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2)."
+    },
+    {
+      "slug": "claude-haiku-5-5",
+      "profile": "claude-haiku-5-5",
+      "agent": "Claude Haiku 5.5",
+      "run": "v2",
+      "modelId": "opencode-go/claude-haiku-5-5",
+      "date": "2026-12-24",
+      "proposed": true,
+      "freeRoute": false,
+      "paid": true,
+      "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, low reasoning effort).",
+      "variant": "low"
     }
   ],
   "constraints": {
     "budgetUsdPerRun": 5,
-    "budgetNote": "Safety cap only; every active route is free and records $0 API spend.",
+    "budgetNote": "Per-run safety cap; free routes record $0 API spend, paid routes are metered from local session cost and stopped at the cap.",
     "wallClockSeconds": 2400,
     "maxAttempts": 1,
     "oneAgentAtATime": true,
@@ -281,7 +310,7 @@
     },
     "workspace": "Fresh empty directory per model; no seed repository; benchmark/run-benchmark.mjs enforces one agent at a time.",
     "freeTier": {
-      "onlyFreeModels": true,
+      "onlyFreeModels": false,
       "routes": [
         "opencode/big-pickle",
         "opencode/deepseek-v4.1-flash-free",
@@ -294,13 +323,19 @@
         "opencode/subq-savant-1.4-free"
       ],
       "dailyLimit": "Free-tier daily request limits are enforced by OpenCode Console and are not numerically published; SubQ Savant 1.4 Free has its own daily request limit.",
-      "policy": "One agent at a time; one attempt per model per UTC day; stop immediately on rate limit (HTTP 429 / FreeUsageLimitError), record paused and resume after the UTC day resets; no paid fallback.",
+      "policy": "One agent at a time. Free routes: one attempt per model per UTC day; stop immediately on rate limit (HTTP 429 / FreeUsageLimitError), record paused and resume after the UTC day resets; never fall back to a paid model. Paid routes: metered from local session cost, stopped at the $5.00 cap, and run as their own scheduled model entries.",
       "judge": "opencode/muse-ember-1.1-free; one audit per result, no retries.",
       "docs": "https://opencode.ai/docs/console/models/"
     },
     "evaluation": {
       "judgeBudgetExcluded": true,
       "judgeUsesFreeTier": true
+    },
+    "routes": "Free and paid OpenCode routes; each run is capped at $5.00 and recorded with its harness and API spend.",
+    "paidModels": {
+      "enabled": true,
+      "budgetUsdPerRun": 5,
+      "note": "Paid models are billed routes and run under the same $5.00 per-run safety cap; free-tier cadence does not apply to them, and free runs never fall back to paid models."
     }
   }
 }

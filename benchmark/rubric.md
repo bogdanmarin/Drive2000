@@ -1,8 +1,8 @@
 # Route 2000 — evaluation rubric (v2, automated)
 
-Each free-route model run is judged from its **delivered result folder**, using the same prompt (`benchmark/prompt.md` v2), fresh workspace, `opencode` harness and a single working session. Total **100 points**.
+Each benchmark run is judged from its **delivered result folder**, using the same prompt (`benchmark/prompt.md` v2), fresh workspace, `opencode` harness and a single working session. Total **100 points**.
 
-Scores are produced by `benchmark/evaluate.mjs` and `benchmark/scoring.mjs` in headless Chromium, with an independent vision-model audit from `benchmark/visual-judge.mjs` (`opencode/muse-ember-1.1-free` through the `opencode` CLI). No human review step is required. The evaluator records named evidence and writes `evaluation/evaluation.json`, screenshots, `evaluation/visual-judge.json`; a score is never edited by hand.
+Scores are produced by `benchmark/evaluate.mjs` and `benchmark/scoring.mjs` in headless Chromium, with an independent vision-model audit from `benchmark/visual-judge.mjs` (`opencode/muse-ember-1.1-free` through the `opencode` CLI). No human review step is required. The evaluator records named evidence and writes `evaluation/evaluation.json`, screenshots, `evaluation/visual-judge.json`; a score is never edited by hand. An optional after-fix playable build (`fixed.html`) is published separately and is never substituted for the scored `index.html`.
 
 ## Automated evaluation procedure
 
@@ -63,7 +63,7 @@ The vision-model audit corrects optimistic source-only scoring and is deliberate
 - Vision judge graphics quality ≤ 3/10: **max 60**; vehicle detail ≤ 3/10: **max 58**; scene quality ≤ 3/10: **max 65**; UI quality ≤ 3/10: **max 75**.
 - Visible real manufacturer names/logos or copied assets: flagged in notes; results must use original names and branding. Repeated or clear trademark use invalidates a run.
 
-A `null` vision-judge flag means the frame did not allow a confident visual judgment and does not trigger its cap. If the vision judge cannot be reached, the report records the failure and falls back to the source/runtime visual heuristic; no score is invented and the fallback-only result is capped at 55. A later recorded audit can replace that fallback via rescoring. For free-only runs the judge is attempted once per result and the run pauses/records the limit rather than retrying into a free-tier cap. Rescoring an existing result reuses its recorded visual audit for the same game file and prompt version instead of issuing another audit; `--fresh-judge` explicitly requests a new audit.
+A `null` vision-judge flag means the frame did not allow a confident visual judgment and does not trigger its cap. If the vision judge cannot be reached, the report records the failure and falls back to the source/runtime visual heuristic; no score is invented and the fallback-only result is capped at 55. A later recorded audit can replace that fallback via rescoring. For free-tier runs the judge is attempted once per result and the run pauses/records the limit rather than retrying into a free-tier cap. Rescoring an existing result reuses its recorded visual audit for the same game file and prompt version instead of issuing another audit; `--fresh-judge` explicitly requests a new audit.
 
 ## Outputs and metadata
 

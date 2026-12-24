@@ -76,5 +76,15 @@
     "freeRoute": true,
     "rateLimited": false,
     "log": "../bench/logs/big-pickle.log"
+  },
+  "fixed": {
+    "label": "After-fix build",
+    "summary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+    "notes": [
+      "Fixed the GO! hint staying on screen through the whole race.",
+      "Rebuilt wheel meshes so tyres, rims, spokes and tread roll around the axle in the travel direction.",
+      "Grounded scenery on the terrain shelf, clustered tree foliage, darkened glass and brought the chase camera closer.",
+      "Converted touch controls to real buttons, removed mobile overflow and improved HUD layout."
+    ]
   }
 }
