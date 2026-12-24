@@ -132,8 +132,10 @@
       fun: 'Fun & polish',
     };
     head.innerHTML = `<th scope="col">Model</th>${dims.map((d) => `<th scope="col" title="${esc(d.label)}">${esc(short[d.key] || d.label)}</th>`).join('')}<th scope="col" class="scorecard-total-head">Overall</th>`;
-    body.innerHTML = scored.map((run) => {
+    body.innerHTML = (data.runs || []).filter((run) => run && run.slug).map((run) => {
       const evalHref = run.evaluationPage || null;
+      const hasScore = typeof run.score === 'number' && isFinite(run.score);
+      const sm = statusMeta(run.status);
       const byKey = {};
       for (const d of run.dimensions || []) byKey[d.key] = d;
       const cells = dims.map((d) => {
@@ -147,11 +149,14 @@
         return `<td class="scorecard-cell"><span class="sc-val"><b>${esc(display)}</b><small>/${esc(max)}</small></span><span class="sc-bar" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></span></td>`;
       }).join('');
       const name = evalHref ? `<a href="${esc(evalHref)}">${esc(run.agent || run.slug)}</a>` : esc(run.agent || run.slug);
-      const overall = `<span class="sc-val"><b>${esc(run.score)}</b><small>/100</small></span><small class="sc-band">${esc(run.scoreBand || '')}</small>`;
+      const overall = hasScore
+        ? `<span class="sc-val"><b>${esc(run.score)}</b><small>/100</small></span><small class="sc-band">${esc(run.scoreBand || '')}</small>`
+        : `<span class="unrated">${esc(sm.label)}</span>`;
+      const meta = (hasScore ? `Rank ${esc(run.rank)}` : esc(sm.label)) + ` · harness ${esc(run.harness || 'opencode')}`;
       return `<tr>
-        <th scope="row" class="scorecard-model"><span>${name}</span><small>Rank ${esc(run.rank)} · harness ${esc(run.harness || 'opencode')}</small></th>
+        <th scope="row" class="scorecard-model"><span>${name}</span><small>${meta}</small></th>
         ${cells}
-        <td class="scorecard-overall">${evalHref ? `<a href="${esc(evalHref)}" aria-label="Open evaluation report for ${esc(run.agent || run.slug)}">${overall}</a>` : overall}</td>
+        <td class="scorecard-overall">${evalHref && hasScore ? `<a href="${esc(evalHref)}" aria-label="Open evaluation report for ${esc(run.agent || run.slug)}">${overall}</a>` : overall}</td>
       </tr>`;
     }).join('');
   }

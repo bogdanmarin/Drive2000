@@ -942,6 +942,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .scorecard-overall a:hover .sc-val b { color: #fff; }
 .scorecard-overall .sc-val { justify-content: flex-end; }
 .scorecard-overall .sc-val b { font-size: 19px; }
+.scorecard-overall .unrated { color: var(--muted); font-family: var(--sans); font-size: 12px; }
 .sc-band { display: block; margin-top: 3px; color: var(--green); font-size: 9.5px; font-weight: 600; letter-spacing: 0.04em; }
 .scorecard-total-head { text-align: right !important; }
 .scorecard-empty { padding: 13px 12px; color: var(--muted); text-align: center; }
