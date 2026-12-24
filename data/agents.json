@@ -332,13 +332,15 @@
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": "results/subq-savant-1.4-free/index.html",
       "fixedGame": "results/subq-savant-1.4-free/fixed.html",
+      "fixedVersion": "33f6681a",
       "fixedLabel": "After-fix build",
       "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
       "fixedNotes": [
         "Removed the menu backdrop blur that made the car and scenery unreadable.",
         "Added a gentle road-following assist when no steering input is held so straight throttle stays on the road.",
         "Converted touch controls to accessible buttons with clear LEFT/RIGHT labels.",
-        "Scaled the chase camera for portrait screens so the car no longer dominates the mobile view."
+        "Scaled the chase camera for portrait screens so the car no longer dominates the mobile view.",
+        "Synced the camera anchor's vertical position to the damped car height so the chase camera follows road elevation and stays above the terrain."
       ],
       "source": "results/subq-savant-1.4-free/",
       "thumbnail": "results/subq-savant-1.4-free/evaluation/gameplay.png",
@@ -446,6 +448,7 @@
       "summary": "A self-contained, offline browser 3D road-racing game inspired by late-90s European point-to-point sports car runs (Normandie countryside). Original cars, names, track, art, and procedural audio only.",
       "game": "results/big-pickle/index.html",
       "fixedGame": "results/big-pickle/fixed.html",
+      "fixedVersion": "636f73e5",
       "fixedLabel": "After-fix build",
       "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
       "fixedNotes": [
@@ -633,11 +636,13 @@
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": "results/deepseek-v4.1-flash-free/index.html",
       "fixedGame": "results/deepseek-v4.1-flash-free/fixed.html",
+      "fixedVersion": "927730fd",
       "fixedLabel": "After-fix build",
       "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
       "fixedNotes": [
         "Fixed the first-frame AI crash: o.speed was undefined in CarEntity.updateAI, producing NaN and a TypeError that stopped the race loop.",
-        "Initialized entity speed on spawn/reset and used the AI velocity field fallback when avoiding other cars."
+        "Initialized entity speed on spawn/reset and used the AI velocity field fallback when avoiding other cars.",
+        "Synced the player car mesh to physics state on every update step so the car and chase camera travel together."
       ],
       "source": "results/deepseek-v4.1-flash-free/",
       "thumbnail": "results/deepseek-v4.1-flash-free/evaluation/gameplay.png",
@@ -751,6 +756,7 @@
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": "results/hy4-flash-free/index.html",
       "fixedGame": "results/hy4-flash-free/fixed.html",
+      "fixedVersion": "54b54428",
       "fixedLabel": "After-fix build",
       "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
       "fixedNotes": [
@@ -758,7 +764,9 @@
         "Fixed the touch overlay selector so mobile controls appear, and scaled the chase camera for portrait screens.",
         "Replaced sparse fence colliders with continuous rail collision so wooden fences no longer pass through the car.",
         "Moved wheels out to the body edge so all four wheels are visible, made power lines continuous, and compacted the garage list so all 8 cars fit.",
-        "Added data-car-id controls on car cards and tighter mobile HUD sizing."
+        "Added data-car-id controls on car cards and tighter mobile HUD sizing.",
+        "Grounded cars on the actual road surface (and blended shoulder) elevation instead of the lowered terrain bed, so vehicles no longer sink under the road.",
+        "Fixed the road-following assist's lateral range check (using player.d) so no-steer throttle tracks the road."
       ],
       "source": "results/hy4-flash-free/",
       "thumbnail": "results/hy4-flash-free/evaluation/gameplay.png",
@@ -941,6 +949,7 @@
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": null,
       "fixedGame": null,
+      "fixedVersion": null,
       "fixedLabel": null,
       "fixedSummary": null,
       "fixedNotes": null,
@@ -978,6 +987,7 @@
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": null,
       "fixedGame": null,
+      "fixedVersion": null,
       "fixedLabel": null,
       "fixedSummary": null,
       "fixedNotes": null,
@@ -1015,6 +1025,7 @@
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": null,
       "fixedGame": null,
+      "fixedVersion": null,
       "fixedLabel": null,
       "fixedSummary": null,
       "fixedNotes": null,
@@ -1052,6 +1063,7 @@
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": null,
       "fixedGame": null,
+      "fixedVersion": null,
       "fixedLabel": null,
       "fixedSummary": null,
       "fixedNotes": null,
@@ -1089,6 +1101,7 @@
       "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
       "game": null,
       "fixedGame": null,
+      "fixedVersion": null,
       "fixedLabel": null,
       "fixedSummary": null,
       "fixedNotes": null,
@@ -1126,6 +1139,7 @@
       "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, low reasoning effort).",
       "game": null,
       "fixedGame": null,
+      "fixedVersion": null,
       "fixedLabel": null,
       "fixedSummary": null,
       "fixedNotes": null,

@@ -15,7 +15,7 @@
   "prompt": "benchmark/prompt.md",
   "promptVersion": "v2",
   "status": "completed",
-  "result": "Route 2000 — Normandie",
+  "result": "Route 2000 \u2014 Normandie",
   "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
   "game": "index.html",
   "standaloneBytes": 1418336,
@@ -62,7 +62,8 @@
     "summary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
     "notes": [
       "Fixed the first-frame AI crash: o.speed was undefined in CarEntity.updateAI, producing NaN and a TypeError that stopped the race loop.",
-      "Initialized entity speed on spawn/reset and used the AI velocity field fallback when avoiding other cars."
+      "Initialized entity speed on spawn/reset and used the AI velocity field fallback when avoiding other cars.",
+      "Synced the player car mesh to physics state on every update step so the car and chase camera travel together."
     ]
   }
 }

@@ -15,7 +15,7 @@
   "prompt": "benchmark/prompt.md",
   "promptVersion": "v2",
   "status": "completed",
-  "result": "Route 2000 — Normandie",
+  "result": "Route 2000 \u2014 Normandie",
   "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
   "game": "index.html",
   "standaloneBytes": 615174,
@@ -87,7 +87,9 @@
       "Fixed the touch overlay selector so mobile controls appear, and scaled the chase camera for portrait screens.",
       "Replaced sparse fence colliders with continuous rail collision so wooden fences no longer pass through the car.",
       "Moved wheels out to the body edge so all four wheels are visible, made power lines continuous, and compacted the garage list so all 8 cars fit.",
-      "Added data-car-id controls on car cards and tighter mobile HUD sizing."
+      "Added data-car-id controls on car cards and tighter mobile HUD sizing.",
+      "Grounded cars on the actual road surface (and blended shoulder) elevation instead of the lowered terrain bed, so vehicles no longer sink under the road.",
+      "Fixed the road-following assist's lateral range check (using player.d) so no-steer throttle tracks the road."
     ]
   }
 }

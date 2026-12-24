@@ -19,6 +19,7 @@
  *   node benchmark/publish.mjs --no-threadrun
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, statSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectEvidence, renderEvaluationPage } from './evaluation-page.mjs';
@@ -86,6 +87,7 @@ function buildRun(run) {
   else if (metadata.status === 'failed') status = 'failed';
   const fixedPath = join(dir, 'fixed.html');
   const hasFixed = isFile(fixedPath);
+  const fixedVersion = hasFixed ? createHash('sha256').update(readFileSync(fixedPath)).digest('hex').slice(0, 8) : null;
   const fixedMeta = metadata.fixed && typeof metadata.fixed === 'object' ? metadata.fixed : {};
 
   const score = evaluation ? evaluation.score : null;
@@ -109,6 +111,7 @@ function buildRun(run) {
     summary: metadata.summary || run.summary || '',
     game: hasGame ? `results/${run.slug}/index.html` : null,
     fixedGame: hasFixed ? `results/${run.slug}/fixed.html` : null,
+    fixedVersion,
     fixedLabel: hasFixed ? (fixedMeta.label || 'After-fix build') : null,
     fixedSummary: hasFixed ? (fixedMeta.summary || 'Bug-fixed build for play; the benchmark score is for the original build.') : null,
     fixedNotes: hasFixed && Array.isArray(fixedMeta.notes) ? fixedMeta.notes : null,
@@ -223,7 +226,7 @@ for (const run of runs) {
     page: {
       backHref: '../../index.html#leaderboard',
       playHref: 'index.html',
-      fixedHref: run.fixedGame ? 'fixed.html' : null,
+      fixedHref: run.fixedGame ? `fixed.html${run.fixedVersion ? '?v=' + run.fixedVersion : ''}` : null,
       rubricHref: '../../benchmark/rubric.md',
       rawJsonHref: 'evaluation/evaluation.json',
       judgeHref: isFile(join(dir, 'evaluation', 'visual-judge.json')) ? 'evaluation/visual-judge.json' : null,
@@ -334,7 +337,7 @@ if (threadrunDir && existsSync(join(threadrunDir, 'site'))) {
           page: {
             backHref: '../../benchmark.html#leaderboard',
             playHref: `${run.slug}.html`,
-            fixedHref: fixedUrl ? `${run.slug}-fixed.html` : null,
+            fixedHref: fixedUrl ? `${run.slug}-fixed.html${run.fixedVersion ? '?v=' + run.fixedVersion : ''}` : null,
             rubricHref: '../rubric.md',
             rawJsonHref: `${base}evaluation.json`,
             judgeHref: isFile(join(evalOutDir, 'visual-judge.json')) ? `${base}visual-judge.json` : null,

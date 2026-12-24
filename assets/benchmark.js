@@ -66,7 +66,7 @@
       const rank = typeof run.rank === 'number' && hasScore ? String(run.rank).padStart(2, '0') : '—';
 
       const evalPage = run.evaluationPage || null;
-      const fixed = run.fixedGame || null;
+      const fixed = run.fixedGame ? run.fixedGame + (run.fixedVersion ? `?v=${run.fixedVersion}` : '') : null;
       const playLinks = [];
       if (evalPage) playLinks.push(`<a class="lb-eval-link" href="${esc(evalPage)}">Evaluation report</a>`);
       if (run.source) playLinks.push(`<a class="lb-source" href="${esc(run.source)}">source</a>`);
@@ -178,7 +178,7 @@
     grid.innerHTML = profiles.map((p) => {
       const hasBest = typeof p.bestScore === 'number';
       const bestRun = (data.runs || []).find((r) => r.slug === p.bestRunSlug && r.game);
-      const bestHref = bestRun ? (bestRun.fixedGame || bestRun.game) : null;
+      const bestHref = bestRun ? (bestRun.fixedGame ? bestRun.fixedGame + (bestRun.fixedVersion ? `?v=${bestRun.fixedVersion}` : '') : bestRun.game) : null;
       const source = Array.isArray(p.sources) && p.sources[0] ? p.sources[0] : '';
       const specs = [
         ['Creator', p.creator],
@@ -223,7 +223,7 @@
       .filter((r) => r && r.status === 'completed' && r.game)
       .sort((a, b) => (typeof b.score === 'number' ? b.score : -1) - (typeof a.score === 'number' ? a.score : -1))[0];
     if (!best) return;
-    const bestPlay = best.fixedGame || best.game;
+    const bestPlay = best.fixedGame ? best.fixedGame + (best.fixedVersion ? `?v=${best.fixedVersion}` : '') : best.game;
     frame.href = bestPlay;
     frame.setAttribute('aria-label', `Play ${best.fixedGame ? 'after-fix build for ' : ''}${best.agent} ${best.run || ''} result`);
     const url = document.getElementById('hero-url');

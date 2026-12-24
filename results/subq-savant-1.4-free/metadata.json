@@ -7,7 +7,7 @@
   "model": {
     "name": "SubQ Savant 1.4 Free",
     "creator": "Subquadratic",
-    "parameters": "Undisclosed; third-party estimate ~800B total / ~49B active (±40)"
+    "parameters": "Undisclosed; third-party estimate ~800B total / ~49B active (\u00b140)"
   },
   "provider": "Subquadratic",
   "harness": "opencode",
@@ -15,7 +15,7 @@
   "prompt": "benchmark/prompt.md",
   "promptVersion": "v2",
   "status": "completed",
-  "result": "Route 2000 — Normandie",
+  "result": "Route 2000 \u2014 Normandie",
   "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
   "game": "index.html",
   "standaloneBytes": 596339,
@@ -86,7 +86,8 @@
       "Removed the menu backdrop blur that made the car and scenery unreadable.",
       "Added a gentle road-following assist when no steering input is held so straight throttle stays on the road.",
       "Converted touch controls to accessible buttons with clear LEFT/RIGHT labels.",
-      "Scaled the chase camera for portrait screens so the car no longer dominates the mobile view."
+      "Scaled the chase camera for portrait screens so the car no longer dominates the mobile view.",
+      "Synced the camera anchor's vertical position to the damped car height so the chase camera follows road elevation and stays above the terrain."
     ]
   }
 }
