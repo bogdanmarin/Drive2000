@@ -28,7 +28,7 @@ The active roster includes **free and paid OpenCode routes**. Free routes record
 
 ### Free-tier request guard and paid budget
 
-Free OpenCode Console routes (`big-pickle`, `deepseek-v4.1-flash-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`, `mimo-v2.6-flash-free`, `nemotron-3.5-lightning-free`, `nemotron-3.5-super-vl-free`, `subq-savant-1.4-free`) have daily request caps enforced by OpenCode Console that are not numerically published; SubQ Savant 1.4 Free has its own daily request limit. Paid routes (such as `opencode-go/claude-haiku-5-5`) run under the same $5.00 cap. See the [OpenCode Console models docs](https://opencode.ai/docs/console/models/).
+Free OpenCode Console routes (`big-pickle`, `deepseek-v4.1-flash-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`, `mimo-v2.6-flash-free`, `nemotron-3.5-lightning-free`, `nemotron-3.5-super-vl-free`, `subq-savant-1.4-free`) have daily request caps enforced by OpenCode Console that are not numerically published; SubQ Savant 1.4 Free has its own daily request limit. Paid routes (such as `openrouter/anthropic/claude-opus-5.6` or `openrouter/anthropic/claude-haiku-5.5`) run under the same $5.00 cap. See the [OpenCode Console models docs](https://opencode.ai/docs/console/models/).
 
 The runner respects these limits without bypassing them:
 

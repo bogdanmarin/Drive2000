@@ -53,6 +53,23 @@
         "https://openrouter.ai/anthropic/claude-haiku-5.5"
       ]
     },
+    "claude-opus-5-6": {
+      "name": "Claude Opus 5.6",
+      "creator": "Anthropic",
+      "parameters": "Undisclosed (proprietary)",
+      "architecture": "Hybrid reasoning with always-on adaptive thinking and effort control",
+      "context": "1M tokens",
+      "maxOutput": "128K tokens",
+      "released": "2026-12-21",
+      "license": "Proprietary",
+      "input": "Text, image, PDF",
+      "pricing": "$4 / $20 per 1M tokens (cache read $0.20, 5m cache write $5, 1h cache write $8)",
+      "sources": [
+        "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://openrouter.ai/anthropic/claude-opus-5.6"
+      ]
+    },
     "deepseek-v4.1-flash-free": {
       "name": "DeepSeek V4.1 Flash 1214 Free",
       "creator": "DeepSeek-AI",
@@ -310,6 +327,19 @@
           }
         }
       }
+    },
+    {
+      "slug": "claude-opus-5-6",
+      "profile": "claude-opus-5-6",
+      "agent": "Claude Opus 5.6",
+      "run": "v2",
+      "modelId": "openrouter/anthropic/claude-opus-5.6",
+      "date": "2026-12-24",
+      "proposed": true,
+      "freeRoute": false,
+      "paid": true,
+      "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, Anthropic Claude Opus 5.6 via OpenRouter, default adaptive thinking at medium effort).",
+      "agentNote": "Adaptive thinking is always on for Opus 5.6; no thinking override is applied, so the provider default effort (medium) is used."
     }
   ],
   "constraints": {

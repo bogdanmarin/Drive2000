@@ -1,0 +1,2 @@
+// Races one full event on autopilot and saves the finish view: node tests/smoke.cjs [output.png]
+require('./harness.cjs')(async p => { await p.click('[data-d=rookie]'); await p.click('#go'); await p.evaluate(() => { const g = __route; g.auto = true; let k = 0; while (g.state !== 'done' && k++ < 200) g.sim(1); g.sim(8); }); await p.waitForTimeout(9000); await p.screenshot({ path: process.argv[2] || 'finish.png' }); console.log(await p.innerText('#res')); });

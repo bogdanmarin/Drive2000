@@ -1,0 +1,15 @@
+{
+  "name": "route-2000",
+  "version": "1.0.0",
+  "description": "Offline WebGL road race",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  }
+}

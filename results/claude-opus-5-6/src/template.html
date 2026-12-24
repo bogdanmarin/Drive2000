@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#12402f"><title>Route 2000</title><link rel="icon" href="data:,"><style>/*CSS*/</style></head>
+<body class="menu">
+<noscript><div class="fatal"><h1>Route 2000</h1><p>This game needs JavaScript. Please enable it and reload.</p></div></noscript>
+<canvas id="gl" aria-label="Route 2000 race view"></canvas>
+<div id="load"><div class="logo">Route <b>2000</b></div><p>Preparing the road…</p><i></i></div>
+<section id="menu" hidden>
+  <header><div class="logo">Route <b>2000</b></div><p>Normandie rally · 2.9 km, forest to lake</p></header>
+  <aside id="spec"><small id="kind"></small><h2 id="cname"></h2><p id="cdesc"></p><dl id="stats"></dl><div class="lbl">Rivals</div><div id="diff" role="radiogroup" aria-label="Difficulty"></div><p id="best"></p><button id="go" class="cta">Start race</button><button id="help" class="ghost">Controls</button></aside>
+  <nav id="cars" aria-label="Choose a car"></nav>
+</section>
+<section id="hud" hidden>
+  <div id="pos"><b id="pn">4</b><span id="pt">/5</span></div>
+  <div id="times"><div><small>Time</small><b id="tm">0:00.00</b></div><div><small>Best</small><b id="bt">–</b></div></div>
+  <div id="sec"><b id="sn"></b><div id="bar"><i></i></div></div>
+  <canvas id="map" width="240" height="340"></canvas>
+  <div id="gauge"><svg viewBox="0 0 200 200"><g id="dial"></g><g id="ndl"><path d="M97 112 L99.2 26 L100.8 26 L103 112Z" fill="#e8492b"/></g><circle cx="100" cy="100" r="9" fill="#e9e2cf"/></svg><div id="spd">0</div><small>km/h</small><div id="gear">1</div></div>
+  <div id="msg"></div>
+</section>
+<div id="tools" hidden><button id="bR" aria-label="Reset to road">Reset</button><button id="bC" aria-label="Change camera">View</button><button id="bM" aria-label="Mute sound">Sound</button><button id="bP" aria-label="Pause">Pause</button></div>
+<div id="touch" hidden><button data-k="l" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></button><button data-k="r" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M8 4l10 8-10 8z"/></svg></button><button data-k="h">Hand<br>brake</button><button data-k="b">Brake</button><button data-k="t">Gas</button></div>
+<div id="count"></div>
+<section id="res" hidden><small id="rk">Arrivée</small><h2 id="rh"></h2><div id="rt"></div><ol id="rl"></ol><div class="row"><button id="again" class="cta">Race again</button><button id="garage" class="ghost">Garage</button></div></section>
+<section id="pause" class="ov" hidden><div><h2>Paused</h2><button id="resume" class="cta">Resume</button><button id="restart" class="ghost">Restart</button><button id="quit" class="ghost">Garage</button></div></section>
+<section id="ctl" class="ov" hidden><div><h2>Controls</h2><table><tr><td><kbd>W</kbd> <kbd>↑</kbd><td>Accelerate<tr><td><kbd>S</kbd> <kbd>↓</kbd><td>Brake, reverse<tr><td><kbd>A</kbd> <kbd>D</kbd> <kbd>←</kbd> <kbd>→</kbd><td>Steer<tr><td><kbd>Space</kbd><td>Handbrake<tr><td><kbd>C</kbd><td>Change camera<tr><td><kbd>R</kbd><td>Reset to road<tr><td><kbd>M</kbd><td>Mute<tr><td><kbd>Esc</kbd><td>Pause</table><p>On a phone or tablet, use the buttons on screen: steer with your left thumb, brake and gas with your right.</p><button id="cx" class="cta">Close</button></div></section>
+<div id="toast" role="alert" hidden></div>
+<script>/*JS*/</script></body></html>

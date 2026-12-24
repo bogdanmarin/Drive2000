@@ -51,7 +51,7 @@ The workspace has a **2 GB memory cgroup**, 2 CPUs and a small `/tmp`.
 - Active runs include **free and paid OpenCode routes**. Free routes record $0 API spend; paid routes are metered and must stop at the **$5.00** per-run cap.
 - Every agent run has a **$5.00 safety cap** tracked from local OpenCode session history; this is a guard, not a spend target.
 - OpenCode Console sets **unpublished daily request limits** for free models; SubQ Savant 1.4 Free has its own daily limit. The runner enforces one agent at a time, one free-route attempt per model per UTC day, stops immediately on HTTP 429 / `FreeUsageLimitError` / free usage limit for free routes, records the reason and pauses all remaining free routes until the next UTC reset. Never bypass this by retrying the same day, switching a free route to a paid fallback, or rotating accounts/keys.
-- Paid models are explicit scheduled entries (for example `opencode-go/claude-haiku-5-5` with `"freeRoute": false`), metered from local session cost and stopped at the $5.00 cap. They are never started as an automatic fallback for a free route.
+- Paid models are explicit scheduled entries (for example `openrouter/anthropic/claude-opus-5.6` with `"freeRoute": false`), metered from local session cost and stopped at the $5.00 cap. They are never started as an automatic fallback for a free route.
 - Never print, log, paste or commit API keys, auth files or tokens. Read credentials inside scripts only.
 - If a free run is paused by a free-tier limit, leave remaining free routes pending/paused and report the reason and reset time; paid entries are independent scheduled runs under the cap.
 - An agent attempt interrupted before the 40-minute or $5.00 limit by a provider/content-filter or upstream error, or another non-guard nonzero exit, is archived and **never published or scored as a finished result**. Paid routes get up to two clean retries within the remaining $5.00 cap (`interruptionRetries`, default 2); free routes do not retry the same day—record interrupted/paused and wait for the UTC reset. A run that reaches the wall-clock timeout is completed/scored normally if it left a valid deliverable. Record interrupted attempts and archive paths in metadata.
@@ -115,7 +115,7 @@ Useful env vars: `BENCH_WORK_DIR`, `OPENCODE_BIN`, `PLAYWRIGHT_MODULE` (default 
 
 ### Add or change a proposed model
 
-1. Add/update its profile and run entry in `benchmark/models.json` (unique slug; `profile`, `agent`, `run`, `modelId`, date, summary, `"proposed": true`). Set `"freeRoute": true` only for genuine free OpenCode routes; set `"freeRoute": false` and `"paid": true` for billed routes such as `opencode-go/claude-haiku-5-5`.
+1. Add/update its profile and run entry in `benchmark/models.json` (unique slug; `profile`, `agent`, `run`, `modelId`, date, summary, `"proposed": true`). Set `"freeRoute": true` only for genuine free OpenCode routes; set `"freeRoute": false` and `"paid": true` for billed routes such as `openrouter/anthropic/claude-opus-5.6`.
 2. Run `node benchmark/run-benchmark.mjs --work /work/bench --only <slug>`.
 3. Ensure `results/<slug>/index.html` plus source/README are present, evaluation has a score, and `publish.mjs` lists it as completed; optional after-fix build `results/<slug>/fixed.html` is linked separately.
 

@@ -1,0 +1,81 @@
+{
+  "slug": "claude-opus-5-6",
+  "agent": "Claude Opus 5.6",
+  "run": "v2",
+  "profile": "claude-opus-5-6",
+  "modelId": "openrouter/anthropic/claude-opus-5.6",
+  "model": {
+    "name": "Claude Opus 5.6",
+    "creator": "Anthropic",
+    "parameters": "Undisclosed (proprietary)"
+  },
+  "provider": "Anthropic",
+  "harness": "opencode",
+  "date": "2026-12-24",
+  "prompt": "benchmark/prompt.md",
+  "promptVersion": "v2",
+  "status": "completed",
+  "result": "Route 2000 — Normandie",
+  "summary": "A single-player, point-to-point road race across an imagined Normandie: beech forest, farmland, a half-timbered village, open hills, a rocky gorge and a lakeside belvédère. Eight original cars, four rivals, three difficulty levels.",
+  "game": "index.html",
+  "standaloneBytes": 645865,
+  "screenshot": "evaluation/gameplay.png",
+  "source": {
+    "entry": "index.html",
+    "build": "see README.md",
+    "outputs": [
+      "index.html"
+    ]
+  },
+  "budget": {
+    "usd": 5,
+    "spentUsd": 4.486528
+  },
+  "evaluation": {
+    "method": "automated-playwright-v2",
+    "score": 50,
+    "band": "Partial",
+    "evaluatedAt": "2026-12-24T12:59:01.717Z",
+    "report": "evaluation/evaluation.json",
+    "breakdown": {
+      "playability": 15,
+      "driving": 15,
+      "cars": 13.3,
+      "world": 9.8,
+      "natureAudio": 9.1,
+      "uiMobile": 9.2,
+      "engineering": 10,
+      "fun": 7.3
+    }
+  },
+  "runInfo": {
+    "harness": "opencode",
+    "date": "2026-12-24",
+    "capturedAt": "2026-12-24T12:59:01.756Z",
+    "attempts": 1,
+    "agentExit": 0,
+    "agentSignal": null,
+    "timeout": false,
+    "stopReason": null,
+    "stopCode": null,
+    "elapsedSeconds": 2105,
+    "costUsd": 4.486528,
+    "attemptCostUsd": 4.486528,
+    "budgetUsd": 5,
+    "guard": {
+      "start": {
+        "ok": true,
+        "free": false,
+        "budgetUsd": 5,
+        "spentUsd": 0,
+        "remainingUsd": 5,
+        "guard": "paid-budget"
+      },
+      "stop": null
+    },
+    "freeRoute": false,
+    "rateLimited": false,
+    "agentNote": "Adaptive thinking is always on for Opus 5.6; no thinking override is applied, so the provider default effort (medium) is used.",
+    "log": "../bench/logs/claude-opus-5-6.log"
+  }
+}

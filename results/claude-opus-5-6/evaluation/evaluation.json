@@ -1,0 +1,688 @@
+{
+  "schema": 1,
+  "method": "automated-playwright-v2",
+  "evaluatedAt": "2026-12-24T12:59:01.717Z",
+  "score": 50,
+  "band": "Partial",
+  "pointsBeforeCaps": 88.7,
+  "caps": [
+    {
+      "cap": 50,
+      "reason": "Visual judge: race gameplay presentation is broken, frozen or non-functional"
+    },
+    {
+      "cap": 55,
+      "reason": "Visual judge: camera/scene view is clipped, inverted, under terrain or incoherent"
+    },
+    {
+      "cap": 55,
+      "reason": "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built"
+    }
+  ],
+  "penalties": [],
+  "dimensions": {
+    "playability": {
+      "label": "Playability & race loop",
+      "max": 15,
+      "score": 15,
+      "checks": [
+        {
+          "label": "Loads from file:// with a visible game surface",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "canvasCount": 9
+          }
+        },
+        {
+          "label": "Rendering loop is active (WebGL draw calls / animation frames)",
+          "earned": 3,
+          "max": 3,
+          "evidence": {
+            "drawCalls": 29123,
+            "drawDelta": 28955,
+            "raf": 75,
+            "rafDelta": 71,
+            "hasWebGL": true
+          }
+        },
+        {
+          "label": "Start control found and race begins",
+          "earned": 3,
+          "max": 3,
+          "evidence": {
+            "startFound": true,
+            "startMethod": "click:Start race",
+            "raceChanged": true,
+            "raceStarted": true,
+            "raceWaitMs": 5000,
+            "startupErrors": 0
+          }
+        },
+        {
+          "label": "Keyboard input produces a live driving response",
+          "earned": 3,
+          "max": 3,
+          "evidence": {
+            "inputChanged": true,
+            "imageDiff": 0.612
+          }
+        },
+        {
+          "label": "Race-loop states present (countdown, pause, results, retry, garage)",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "present": [
+              "countdown",
+              "pause",
+              "results",
+              "retry",
+              "garage"
+            ]
+          }
+        },
+        {
+          "label": "Best time / difficulty persistence",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "localStorage": true,
+            "guarded": true
+          }
+        },
+        {
+          "label": "Camera modes and reset/recover controls",
+          "earned": 1,
+          "max": 1
+        }
+      ]
+    },
+    "driving": {
+      "label": "Driving feel, AI & collisions",
+      "max": 15,
+      "score": 15,
+      "checks": [
+        {
+          "label": "Live throttle/steering input changes the run",
+          "earned": 4,
+          "max": 4,
+          "evidence": {
+            "inputChanged": true
+          }
+        },
+        {
+          "label": "Handling model signals (handbrake, steering, surfaces, gears, cameras)",
+          "earned": 3,
+          "max": 3,
+          "evidence": {
+            "present": [
+              "handbrake",
+              "steering",
+              "drift/slip",
+              "rpm/gears",
+              "cameras",
+              "reset"
+            ]
+          }
+        },
+        {
+          "label": "AI opponents, lane behaviour and difficulty",
+          "earned": 4,
+          "max": 4,
+          "evidence": {
+            "present": [
+              "opponents",
+              "lanes/avoidance",
+              "rubber band/pace",
+              "difficulty"
+            ]
+          }
+        },
+        {
+          "label": "Car-to-car and physical scenery collisions with feedback",
+          "earned": 4,
+          "max": 4,
+          "evidence": {
+            "flags": {
+              "generic": true,
+              "carToCar": true,
+              "scenery": true,
+              "foliage": true,
+              "knockable": false,
+              "feedback": true
+            },
+            "points": {
+              "generic": 0.5,
+              "carToCar": 1,
+              "scenery": 1.25,
+              "foliageOrKnockable": 0.75,
+              "feedback": 0.5
+            }
+          }
+        }
+      ]
+    },
+    "cars": {
+      "label": "Car craft & variety",
+      "max": 15,
+      "score": 13.3,
+      "checks": [
+        {
+          "label": "Garage size (prompt asks for at least six cars)",
+          "earned": 8,
+          "max": 8,
+          "evidence": {
+            "runtimeCards": 0,
+            "staticEstimate": 6,
+            "usedCount": 6
+          }
+        },
+        {
+          "label": "Complete period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)",
+          "earned": 3,
+          "max": 4,
+          "evidence": {
+            "matched": 10,
+            "of": 11,
+            "visualJudgeVehicleDetail": 5,
+            "visualJudgeBodyComplete": true,
+            "visualJudgeGeometry": true,
+            "componentPoints": {
+              "static": 2,
+              "visual": 1
+            }
+          }
+        },
+        {
+          "label": "Exposed car statistics (top speed, acceleration, grip/handling)",
+          "earned": 1.3,
+          "max": 2,
+          "evidence": {
+            "matched": 2
+          }
+        },
+        {
+          "label": "Period span / era variety (1950s–1990s)",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "distinctYears": 10
+          }
+        }
+      ]
+    },
+    "world": {
+      "label": "World, route & scenery",
+      "max": 15,
+      "score": 9.8,
+      "checks": [
+        {
+          "label": "Normandie route regions and landmark set",
+          "earned": 7,
+          "max": 7,
+          "evidence": {
+            "present": [
+              "forest",
+              "farmland",
+              "village",
+              "church",
+              "hills",
+              "gorge",
+              "lake",
+              "finish vista",
+              "road",
+              "hedges",
+              "props",
+              "terrain"
+            ]
+          }
+        },
+        {
+          "label": "Rendered scene richness and completeness (colour, detail, light, finished shaders/objects)",
+          "earned": 0.3,
+          "max": 5,
+          "evidence": {
+            "visualJudgeScene": 6,
+            "visualJudgeGraphics": 6,
+            "visualJudgeShadersComplete": true,
+            "visualJudgeObjectsComplete": false,
+            "visualJudgeCameraSensible": false,
+            "componentScore": 0.3
+          }
+        },
+        {
+          "label": "Route readability (progress, sections, finish, minimap)",
+          "earned": 1.5,
+          "max": 2,
+          "evidence": {
+            "cues": 3
+          }
+        },
+        {
+          "label": "Road and terrain construction",
+          "earned": 1,
+          "max": 1
+        }
+      ]
+    },
+    "natureAudio": {
+      "label": "Nature, atmosphere & audio",
+      "max": 10,
+      "score": 9.1,
+      "checks": [
+        {
+          "label": "Synthesized Web Audio graph (context, sources, filters, depth)",
+          "earned": 5,
+          "max": 5,
+          "evidence": {
+            "contexts": 1,
+            "started": 96,
+            "oscillators": 60,
+            "bufferSources": 36,
+            "filters": 39,
+            "waveshapers": 2,
+            "nodeTypes": 7
+          }
+        },
+        {
+          "label": "Nature vocabulary and ambience (grass, reeds, trees, birds, insects, wind)",
+          "earned": 2.5,
+          "max": 2.5,
+          "evidence": {
+            "present": [
+              "grass",
+              "reeds",
+              "wind",
+              "foliage",
+              "wildlife",
+              "flowers",
+              "trees",
+              "water"
+            ]
+          }
+        },
+        {
+          "label": "Sky, sun, fog, clouds and shadows",
+          "earned": 0.8,
+          "max": 1,
+          "evidence": {
+            "matched": 4
+          }
+        },
+        {
+          "label": "Visible wind animation and wildlife in the world",
+          "earned": 0.8,
+          "max": 1.5
+        }
+      ]
+    },
+    "uiMobile": {
+      "label": "UI, HUD & mobile",
+      "max": 10,
+      "score": 9.2,
+      "checks": [
+        {
+          "label": "Driving HUD (speed, gear, RPM, time, position, progress, minimap, best, section)",
+          "earned": 2.7,
+          "max": 3,
+          "evidence": {
+            "present": [
+              "speed",
+              "gear",
+              "rpm",
+              "time",
+              "position",
+              "progress",
+              "best",
+              "section"
+            ]
+          }
+        },
+        {
+          "label": "Menu (garage, difficulty, controls help, stats, start)",
+          "earned": 1.5,
+          "max": 1.5,
+          "evidence": {
+            "present": [
+              "garage/menu",
+              "difficulty",
+              "controls help",
+              "car stats",
+              "start action"
+            ]
+          }
+        },
+        {
+          "label": "No horizontal overflow at a 390×844 phone viewport",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "overflowPx": 0
+          }
+        },
+        {
+          "label": "Visible touch controls and touch input handlers",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "touchControls": 9,
+            "labels": [
+              "Reset to road",
+              "Change camera",
+              "Mute sound",
+              "Pause",
+              "Steer left",
+              "Steer right",
+              "Hand brake",
+              "Brake",
+              "Gas"
+            ],
+            "hasTouchEvents": true
+          }
+        },
+        {
+          "label": "Responsive viewport + media queries",
+          "earned": 1,
+          "max": 1
+        },
+        {
+          "label": "Visual UI quality (vision judge clarity, layout, overlap)",
+          "earned": 1,
+          "max": 1.5,
+          "evidence": {
+            "visualJudgeUi": 7
+          }
+        }
+      ]
+    },
+    "engineering": {
+      "label": "Engineering & robustness",
+      "max": 10,
+      "score": 10,
+      "checks": [
+        {
+          "label": "Standalone single-file HTML loaded directly from disk",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "externalTags": [],
+            "extraRequests": []
+          }
+        },
+        {
+          "label": "No runtime network requests",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "requests": []
+          }
+        },
+        {
+          "label": "Clean console and no uncaught page errors during the probe",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "pageErrors": [],
+            "consoleErrors": []
+          }
+        },
+        {
+          "label": "Reasonable build size and load time",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "htmlSize": 645865,
+            "loadMs": 268
+          }
+        },
+        {
+          "label": "Friendly WebGL failure / fallback handling",
+          "earned": 1,
+          "max": 1
+        },
+        {
+          "label": "Software-renderer / LOW_FX mode",
+          "earned": 1,
+          "max": 1
+        },
+        {
+          "label": "Safe localStorage access",
+          "earned": 1,
+          "max": 1
+        },
+        {
+          "label": "Error handling, visible failure UI and noscript",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "errorHandler": true,
+            "errorToast": true,
+            "noscript": true
+          }
+        },
+        {
+          "label": "README and readable source/build files delivered",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "readme": true,
+            "sourceFiles": 11,
+            "packageJson": true,
+            "buildScript": true
+          }
+        }
+      ]
+    },
+    "fun": {
+      "label": "Fun, polish & originality",
+      "max": 10,
+      "score": 7.3,
+      "checks": [
+        {
+          "label": "Scene, car and materials look finished (rendered capture)",
+          "earned": 0.3,
+          "max": 3,
+          "evidence": {
+            "visualJudgeGraphics": 6,
+            "visualJudgeScene": 6,
+            "visualJudgeVehicle": 5,
+            "visualJudgeShadersComplete": true,
+            "visualJudgeObjectsComplete": false,
+            "visualJudgeBodyComplete": true
+          }
+        },
+        {
+          "label": "Motion, responsive driving and visible race changes",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "rafDelta": 71,
+            "drawDelta": 28955,
+            "imageDiffDrive": 0.612,
+            "raceChanged": true
+          }
+        },
+        {
+          "label": "Layered engine, tyre, impact and ambience synthesis",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "nodeTypes": 7,
+            "started": 96
+          }
+        },
+        {
+          "label": "Finishing touches (particles, shake, FOV, easing, sky, shadows, results)",
+          "earned": 2,
+          "max": 2,
+          "evidence": {
+            "present": [
+              "particles",
+              "shake",
+              "fov/lean",
+              "animation/easing",
+              "sky shader/lighting",
+              "shadows",
+              "error toast/toast"
+            ]
+          }
+        },
+        {
+          "label": "Original identity / no visible real manufacturer branding",
+          "earned": 1,
+          "max": 1,
+          "evidence": {
+            "visibleTrademark": false
+          }
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Visual judge: race gameplay presentation is broken, frozen or non-functional",
+    "Visual judge: camera/scene view is clipped, inverted, under terrain or incoherent",
+    "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built",
+    "Visual judge: race-start.png is a solid pale-blue void with no car, road, terrain or scenery despite the HUD showing 53 km/h at 0:01.82",
+    "Visual judge: steer-right.png has a huge dark tree canopy clipping across and obscuring the right side of the camera view",
+    "Visual judge: drive-later.png shows the car deep off-road in featureless grass with no road visible",
+    "Visual judge: Rear close-ups show the wheels only as tiny dark edges, so wheel rotation and front-wheel steering cannot be verified"
+  ],
+  "signals": {
+    "loaded": true,
+    "hasWebGL": true,
+    "startFound": true,
+    "startMethod": "click:Start race",
+    "raceChanged": true,
+    "raceStarted": true,
+    "raceWaitMs": 5000,
+    "countdownVisibleAtDrive": false,
+    "startupErrors": 0,
+    "inputChanged": true,
+    "carCards": 0,
+    "staticCarEstimate": 6,
+    "touchControls": 9,
+    "externalResources": 0,
+    "networkRequests": 0,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "loadMs": 268,
+    "htmlSize": 645865,
+    "audio": {
+      "contexts": 1,
+      "started": 96,
+      "oscillators": 60,
+      "bufferSources": 36
+    },
+    "visualQuality": 0.5,
+    "screenshotDiffStart": 0.945,
+    "screenshotDiffDrive": 0.612,
+    "screenshotDiffRaceDrive": 0.811,
+    "visualJudgeOk": true,
+    "visualJudge": {
+      "graphics": 6,
+      "vehicle": 5,
+      "scene": 6,
+      "ui": 7,
+      "flags": {
+        "racer": true,
+        "functional": false,
+        "cameraSensible": false,
+        "consistent": true,
+        "onRoad": true,
+        "throttleMotion": true,
+        "vehicle": true,
+        "bodyComplete": true,
+        "shadersComplete": true,
+        "objectsComplete": false,
+        "wheelAxis": null,
+        "wheelsRoll": null,
+        "wheelsSteer": null,
+        "steering": true
+      }
+    }
+  },
+  "visualAudit": {
+    "ok": true,
+    "model": "opencode/muse-ember-1.1-free",
+    "harness": "opencode",
+    "promptVersion": "route2000-visual-judge-v2",
+    "latencyMs": 36296,
+    "frames": [
+      "menu.png",
+      "race-start.png",
+      "gameplay.png",
+      "motion.png",
+      "drive-later.png",
+      "car-a.png",
+      "car-b.png",
+      "steer-right.png",
+      "mobile.png"
+    ],
+    "verdict": {
+      "gameplay_recognizable_3d_racer": true,
+      "gameplay_functional": false,
+      "camera_and_scene_sensible": false,
+      "menu_race_consistent": true,
+      "car_on_road_at_throttle": true,
+      "throttle_motion_detected": true,
+      "vehicle_geometry_correct": true,
+      "car_body_complete": true,
+      "shaders_materials_complete": true,
+      "all_visible_objects_complete": false,
+      "wheel_rotation_axis_correct": null,
+      "wheels_roll_direction_correct": null,
+      "wheels_steer_plausible": null,
+      "steering_response_correct": true,
+      "graphics_quality": 6,
+      "vehicle_detail": 5,
+      "scene_quality": 6,
+      "ui_quality": 7,
+      "issues": [
+        "race-start.png is a solid pale-blue void with no car, road, terrain or scenery despite the HUD showing 53 km/h at 0:01.82",
+        "steer-right.png has a huge dark tree canopy clipping across and obscuring the right side of the camera view",
+        "drive-later.png shows the car deep off-road in featureless grass with no road visible",
+        "Rear close-ups show the wheels only as tiny dark edges, so wheel rotation and front-wheel steering cannot be verified",
+        "Two small exhaust-like protrusions hang oddly below the rear plate in the close-ups",
+        "The player's rear bodywork is rough, with a plain grey rear panel and flat pink taillight blocks compared with the polished menu render",
+        "Four lower menu car cards are empty dark-green tiles with no car images"
+      ],
+      "summary": "A recognizable stylized 3D racer with clear throttle motion and correct rightward steering, undermined by a blank sky-only race-start camera, severe tree clipping while steering, off-road excursions, and barely visible wheels."
+    }
+  },
+  "extra": {
+    "startMethod": "click:Start race",
+    "loadError": null,
+    "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "timings": {
+      "gotoLoad": 615,
+      "menuWait": 3804,
+      "menuState": 1016,
+      "menuShot": 6350,
+      "startFlow": 9584,
+      "raceWait": 10499,
+      "driveShot": 6798,
+      "driveHold": 14032,
+      "longDrive": 13456,
+      "mobilePass": 17979
+    },
+    "raceStarted": true,
+    "raceWaitMs": 5000,
+    "startupErrors": [],
+    "visualJudgePromptVersion": "route2000-visual-judge-v2"
+  },
+  "slug": "claude-opus-5-6",
+  "game": "results/claude-opus-5-6/index.html",
+  "artifacts": {
+    "menu": "evaluation/menu.png",
+    "raceStart": "evaluation/race-start.png",
+    "gameplay": "evaluation/gameplay.png",
+    "motion": "evaluation/motion.png",
+    "driveLater": "evaluation/drive-later.png",
+    "carA": "evaluation/car-a.png",
+    "carB": "evaluation/car-b.png",
+    "steerRight": "evaluation/steer-right.png",
+    "mobile": "evaluation/mobile.png",
+    "visualJudge": "evaluation/visual-judge.json"
+  }
+}

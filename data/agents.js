@@ -66,13 +66,13 @@ window.BENCHMARK_DATA = {
     }
   },
   "counts": {
-    "runs": 10,
-    "completed": 5,
-    "playable": 5,
-    "scored": 5,
-    "proposed": 10,
-    "proposedComplete": 5,
-    "models": 10
+    "runs": 11,
+    "completed": 6,
+    "playable": 6,
+    "scored": 6,
+    "proposed": 11,
+    "proposedComplete": 6,
+    "models": 11
   },
   "profiles": [
     {
@@ -122,6 +122,31 @@ window.BENCHMARK_DATA = {
       "bestScore": 46,
       "bestRunSlug": "claude-haiku-5-5",
       "bestFixedRunSlug": "claude-haiku-5-5"
+    },
+    {
+      "key": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "creator": "Anthropic",
+      "parameters": "Undisclosed (proprietary)",
+      "architecture": "Hybrid reasoning with always-on adaptive thinking and effort control",
+      "context": "1M tokens",
+      "maxOutput": "128K tokens",
+      "released": "2026-12-21",
+      "license": "Proprietary",
+      "input": "Text, image, PDF",
+      "pricing": "$4 / $20 per 1M tokens (cache read $0.20, 5m cache write $5, 1h cache write $8)",
+      "sources": [
+        "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://openrouter.ai/anthropic/claude-opus-5.6"
+      ],
+      "runSlugs": [
+        "claude-opus-5-6"
+      ],
+      "completedRuns": 1,
+      "bestScore": 50,
+      "bestRunSlug": "claude-opus-5-6",
+      "bestFixedRunSlug": null
     },
     {
       "key": "deepseek-v4.1-flash-free",
@@ -435,6 +460,159 @@ window.BENCHMARK_DATA = {
       "rank": 1
     },
     {
+      "slug": "claude-opus-5-6",
+      "agent": "Claude Opus 5.6",
+      "run": "v2",
+      "profile": "claude-opus-5-6",
+      "creator": "Anthropic",
+      "modelId": "openrouter/anthropic/claude-opus-5.6",
+      "harness": "opencode",
+      "date": "2026-12-24",
+      "status": "completed",
+      "proposed": true,
+      "freeRoute": false,
+      "result": "Route 2000 — Normandie",
+      "summary": "A single-player, point-to-point road race across an imagined Normandie: beech forest, farmland, a half-timbered village, open hills, a rocky gorge and a lakeside belvédère. Eight original cars, four rivals, three difficulty levels.",
+      "game": "results/claude-opus-5-6/index.html",
+      "fixedGame": null,
+      "fixedVersion": null,
+      "fixedLabel": null,
+      "fixedSummary": null,
+      "fixedNotes": null,
+      "source": "results/claude-opus-5-6/",
+      "thumbnail": "results/claude-opus-5-6/evaluation/gameplay.png",
+      "score": 50,
+      "budgetUsd": 5,
+      "costUsd": 4.486528,
+      "scoreBand": "Partial",
+      "scoreBreakdown": {
+        "playability": 15,
+        "driving": 15,
+        "cars": 13.3,
+        "world": 9.8,
+        "natureAudio": 9.1,
+        "uiMobile": 9.2,
+        "engineering": 10,
+        "fun": 7.3
+      },
+      "evaluationMethod": "automated-playwright-v2",
+      "evaluatedAt": "2026-12-24T12:59:01.717Z",
+      "evaluation": "results/claude-opus-5-6/evaluation/evaluation.json",
+      "evaluationPage": "results/claude-opus-5-6/evaluation.html",
+      "dimensions": [
+        {
+          "key": "playability",
+          "label": "Playability & race loop",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "driving",
+          "label": "Driving feel, AI & collisions",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "cars",
+          "label": "Car craft & variety",
+          "score": 13.3,
+          "max": 15
+        },
+        {
+          "key": "world",
+          "label": "World, route & scenery",
+          "score": 9.8,
+          "max": 15
+        },
+        {
+          "key": "natureAudio",
+          "label": "Nature, atmosphere & audio",
+          "score": 9.1,
+          "max": 10
+        },
+        {
+          "key": "uiMobile",
+          "label": "UI, HUD & mobile",
+          "score": 9.2,
+          "max": 10
+        },
+        {
+          "key": "engineering",
+          "label": "Engineering & robustness",
+          "score": 10,
+          "max": 10
+        },
+        {
+          "key": "fun",
+          "label": "Fun, polish & originality",
+          "score": 7.3,
+          "max": 10
+        }
+      ],
+      "visualAudit": {
+        "ok": true,
+        "model": "opencode/muse-ember-1.1-free",
+        "promptVersion": "route2000-visual-judge-v2",
+        "report": "results/claude-opus-5-6/evaluation/visual-judge.json",
+        "verdict": {
+          "gameplay_recognizable_3d_racer": true,
+          "gameplay_functional": false,
+          "camera_and_scene_sensible": false,
+          "menu_race_consistent": true,
+          "car_on_road_at_throttle": true,
+          "throttle_motion_detected": true,
+          "vehicle_geometry_correct": true,
+          "car_body_complete": true,
+          "shaders_materials_complete": true,
+          "all_visible_objects_complete": false,
+          "wheel_rotation_axis_correct": null,
+          "wheels_roll_direction_correct": null,
+          "wheels_steer_plausible": null,
+          "steering_response_correct": true,
+          "graphics_quality": 6,
+          "vehicle_detail": 5,
+          "scene_quality": 6,
+          "ui_quality": 7,
+          "issues": [
+            "race-start.png is a solid pale-blue void with no car, road, terrain or scenery despite the HUD showing 53 km/h at 0:01.82",
+            "steer-right.png has a huge dark tree canopy clipping across and obscuring the right side of the camera view",
+            "drive-later.png shows the car deep off-road in featureless grass with no road visible",
+            "Rear close-ups show the wheels only as tiny dark edges, so wheel rotation and front-wheel steering cannot be verified",
+            "Two small exhaust-like protrusions hang oddly below the rear plate in the close-ups",
+            "The player's rear bodywork is rough, with a plain grey rear panel and flat pink taillight blocks compared with the polished menu render",
+            "Four lower menu car cards are empty dark-green tiles with no car images"
+          ],
+          "summary": "A recognizable stylized 3D racer with clear throttle motion and correct rightward steering, undermined by a blank sky-only race-start camera, severe tree clipping while steering, off-road excursions, and barely visible wheels."
+        },
+        "error": null
+      },
+      "notes": [
+        "Visual judge: race gameplay presentation is broken, frozen or non-functional",
+        "Visual judge: camera/scene view is clipped, inverted, under terrain or incoherent",
+        "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built",
+        "Visual judge: race-start.png is a solid pale-blue void with no car, road, terrain or scenery despite the HUD showing 53 km/h at 0:01.82",
+        "Visual judge: steer-right.png has a huge dark tree canopy clipping across and obscuring the right side of the camera view",
+        "Visual judge: drive-later.png shows the car deep off-road in featureless grass with no road visible",
+        "Visual judge: Rear close-ups show the wheels only as tiny dark edges, so wheel rotation and front-wheel steering cannot be verified"
+      ],
+      "caps": [
+        {
+          "cap": 50,
+          "reason": "Visual judge: race gameplay presentation is broken, frozen or non-functional"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: camera/scene view is clipped, inverted, under terrain or incoherent"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built"
+        }
+      ],
+      "knownGaps": [],
+      "rank": 2
+    },
+    {
       "slug": "big-pickle",
       "agent": "Big Pickle",
       "run": "v2",
@@ -620,7 +798,7 @@ window.BENCHMARK_DATA = {
         }
       ],
       "knownGaps": [],
-      "rank": 2
+      "rank": 3
     },
     {
       "slug": "claude-haiku-5-5",
@@ -816,7 +994,7 @@ window.BENCHMARK_DATA = {
         }
       ],
       "knownGaps": [],
-      "rank": 3
+      "rank": 4
     },
     {
       "slug": "deepseek-v4.1-flash-free",
@@ -936,7 +1114,7 @@ window.BENCHMARK_DATA = {
         }
       ],
       "knownGaps": [],
-      "rank": 4
+      "rank": 5
     },
     {
       "slug": "hy4-flash-free",
@@ -1129,7 +1307,7 @@ window.BENCHMARK_DATA = {
         }
       ],
       "knownGaps": [],
-      "rank": 5
+      "rank": 6
     },
     {
       "slug": "flint-1.1-free",
@@ -1167,7 +1345,7 @@ window.BENCHMARK_DATA = {
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 6
+      "rank": 7
     },
     {
       "slug": "iceman-free",
@@ -1205,7 +1383,7 @@ window.BENCHMARK_DATA = {
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 7
+      "rank": 8
     },
     {
       "slug": "mimo-v2.6-flash-free",
@@ -1243,7 +1421,7 @@ window.BENCHMARK_DATA = {
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 8
+      "rank": 9
     },
     {
       "slug": "nemotron-3.5-lightning-free",
@@ -1281,7 +1459,7 @@ window.BENCHMARK_DATA = {
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 9
+      "rank": 10
     },
     {
       "slug": "nemotron-3.5-super-vl-free",
@@ -1319,7 +1497,7 @@ window.BENCHMARK_DATA = {
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 10
+      "rank": 11
     }
   ]
 };
