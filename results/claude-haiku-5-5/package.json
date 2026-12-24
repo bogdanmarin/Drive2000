@@ -1,18 +1,15 @@
 {
-  "name": "claude-haiku-5-5",
+  "name": "route-2000",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Route 2000 - original point-to-point 3D racing game",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=dist/bundle.js --target=es2019 && node build-standalone.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "three": "^0.160.0"
+    "three": "0.160.0"
   },
   "devDependencies": {
-    "esbuild": "^0.20.2"
+    "esbuild": "0.20.2"
   }
 }

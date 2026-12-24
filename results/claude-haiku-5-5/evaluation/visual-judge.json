@@ -11,40 +11,42 @@
     "drive-later.png",
     "car-a.png",
     "car-b.png",
-    "steer-right.png"
+    "steer-right.png",
+    "mobile.png"
   ],
-  "latencyMs": 26804,
+  "latencyMs": 30323,
   "attempts": 1,
   "verdict": {
     "gameplay_recognizable_3d_racer": true,
     "gameplay_functional": false,
     "camera_and_scene_sensible": false,
     "menu_race_consistent": false,
-    "car_on_road_at_throttle": false,
-    "throttle_motion_detected": false,
+    "car_on_road_at_throttle": true,
+    "throttle_motion_detected": true,
     "vehicle_geometry_correct": false,
     "car_body_complete": false,
     "shaders_materials_complete": false,
     "all_visible_objects_complete": false,
-    "wheel_rotation_axis_correct": false,
-    "wheels_roll_direction_correct": false,
-    "wheels_steer_plausible": false,
-    "steering_response_correct": false,
-    "graphics_quality": 2,
+    "wheel_rotation_axis_correct": null,
+    "wheels_roll_direction_correct": null,
+    "wheels_steer_plausible": null,
+    "steering_response_correct": null,
+    "graphics_quality": 3,
     "vehicle_detail": 2,
-    "scene_quality": 2,
+    "scene_quality": 3,
     "ui_quality": 4,
     "issues": [
-      "Giant opponent cars and wheels float inverted overhead and clip through the chase camera in race-start, gameplay, motion, and drive-later",
-      "Lower half of the race view is a featureless pale-cyan void with no identifiable paved road, edges, or markings, split from terrain by a straight horizon",
-      "Player red car is a smooth blob with no clearly visible grounded wheels, strange thin black rods projecting from both sides, and a detached black bar below the rear",
-      "HUD shows R gear with speed falling from 20 to 9 under throttle and the car pose/scenery barely progresses between gameplay, motion, and the car-a/car-b close-ups",
-      "Bottom-left steering circles overlap and obscure the speed readout and clipped Forest Lane label; a HUD box is clipped at the top centre",
-      "Drive-later shows a huge airborne yellow car, a tipped blue car at lower left, and a black car floating over the void",
-      "Visible opponent wheels hang sideways in the air rather than rolling on the ground, and the player's front wheels are not visibly steering",
-      "Polished gold-and-dark menu/garage presentation is inconsistent with the primitive, broken, clipping race rendering"
+      "Menu title 'ROUTE 2000' is cropped at the top edge of menu.png",
+      "Desktop race scene is featureless flat-colour road, grass and pyramid mountains with sphere/cone trees and no textures or detailed props",
+      "Opponent cars interpenetrate and tilt into a pile-up ahead of the player in gameplay.png, motion.png and car-b.png",
+      "Player speed stays frozen at 8 km/h and distance at 0.01 km across the 2-4 second frames while blocked behind the pile-up",
+      "Player car reads as a boxy blue/black slab from the rear with wheels, wheel arches, pillars/glass delineation and trim barely visible and a small dangling loop below the rear bumper",
+      "Drive-later.png shows the player car off the road on a grass hillside beside a bush intersecting/occluding the car, with a tilted scene",
+      "Mobile.png shows a solid dark-green void with no visible car, road or scenery, only the countdown '2'",
+      "Mobile HUD and touch controls overlap each other and the speedometer, steering icons render as missing-glyph boxes, and the top HUD/minimap are clipped",
+      "Wheels are too small, dark and hidden in the rear chase crops to verify rotation axis, roll direction or front-wheel steering"
     ],
-    "summary": "The polished menu contrasts with a broken race view where the car sits on a featureless void amid floating inverted cars, with no credible forward motion, grounded wheels, or steering response."
+    "summary": "A crude flat-colour 3D racer with a comparatively polished menu but interpenetrating/piled-up opponents, boxy incomplete cars, off-road later driving and a completely broken mobile void view."
   },
-  "gameSha256": "f95dcb40d11f2991ed84a5c68fd4dba14b67734bb295ed65b494668cb1dc54ad"
+  "gameSha256": "74d021511df724381ef155c05414bed3ef91a6a13c9485f7565f506b4cd6eec3"
 }

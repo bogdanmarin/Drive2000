@@ -19,6 +19,7 @@ export function defaultConfig() {
     budgetUsdPerRun: 5,
     wallClockSeconds: 2400,
     maxAttempts: 1,
+    interruptionRetries: 2,
   };
 }
 
@@ -52,6 +53,27 @@ export function nextUtcMidnightIso(date = new Date()) {
 export function isFreeLimitText(text) {
   const s = String(text || '').slice(-300000);
   return /FreeUsageLimitError|free usage limit|free[- ]tier.{0,80}(?:limit|rate[- ]?limit)|daily (?:request )?limit|rate[- ]?limit exceeded|429 Too Many Requests|"status(?:Code)?"\s*:\s*429\b|HTTP\/[\d.]+\s+429\b|status code 429\b/i.test(s);
+}
+
+/**
+ * Detect a fatal provider/upstream interruption in an agent session log. These
+ * are infrastructure failures, not model outputs, and must not be scored as a
+ * finished benchmark attempt.
+ */
+export function providerInterruptionReason(text) {
+  const s = String(text || '').replace(/\x1b\[[0-9;]*m/g, '').slice(-300000);
+  if (/response was blocked by the provider|blocked by the provider'?s content filter|provider'?s content filter/i.test(s)) return 'provider content filter';
+  const checks = [
+    [/overloaded_error/i, 'provider overloaded (overloaded_error)'],
+    [/APIError|api_error/i, 'provider API error'],
+    [/internal_error/i, 'provider internal error'],
+    [/service[_ ]unavailable/i, 'provider service unavailable'],
+    [/bad gateway|gateway timeout/i, 'provider gateway error'],
+    [/upstream (?:error|timeout)|provider error/i, 'upstream provider error'],
+    [/ECONNRESET|ETIMEDOUT|socket hang up/i, 'provider connection failure'],
+  ];
+  for (const [pattern, reason] of checks) if (pattern.test(s)) return reason;
+  return null;
 }
 
 export function opencodeDbPath() {

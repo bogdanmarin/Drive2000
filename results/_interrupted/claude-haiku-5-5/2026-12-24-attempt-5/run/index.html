@@ -1,0 +1,2109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Route 2000</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#8fc3e6;font-family:Georgia,"Times New Roman",serif;color:#f4ecd8;user-select:none}
+canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.hidden{display:none!important}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,22,20,.55);z-index:10}
+.panel{background:linear-gradient(160deg,#1d2a26 0%,#0f1715 100%);border:2px solid #c9a24a;border-radius:6px;padding:22px 26px;box-shadow:0 10px 40px rgba(0,0,0,.5);max-width:92vw;max-height:92vh;overflow:auto}
+.panel.wide{width:min(980px,94vw)}
+h1{margin:0;font-size:44px;letter-spacing:6px;color:#f4ecd8}
+h1 span{color:#e0392b}
+h2{margin:0 0 14px;font-size:26px;letter-spacing:4px;color:#c9a24a}
+.sub{opacity:.75;font-style:italic;margin:4px 0 12px}
+.secl{margin:12px 0 6px;font-size:13px;letter-spacing:3px;color:#c9a24a;text-transform:uppercase}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.car{background:#162020;border:1px solid #3a4a44;border-radius:4px;padding:10px;cursor:pointer;transition:.15s}
+.car:hover{border-color:#8a7330}
+.car.sel{border-color:#e0392b;background:#23201c;box-shadow:0 0 0 1px #e0392b inset}
+.car .nm{font-weight:bold;font-size:15px;letter-spacing:1px}
+.car .tag{font-size:11px;opacity:.7;margin-bottom:6px;font-style:italic}
+.car .st{display:grid;grid-template-columns:44px 1fr;gap:3px 6px;font-size:10px;align-items:center}
+.car .st span{opacity:.8;text-transform:uppercase;letter-spacing:1px}
+.bar{background:#2a3430;height:6px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,#e0392b)}
+.car .desc{font-size:11px;margin-top:6px;opacity:.8;line-height:1.3}
+.diffs{display:flex;gap:8px}
+.pill{background:#162020;border:1px solid #3a4a44;color:#f4ecd8;padding:7px 14px;border-radius:20px;cursor:pointer;font-family:inherit;font-size:13px;letter-spacing:1px}
+.pill.sel{background:#c9a24a;color:#1a1410;border-color:#c9a24a;font-weight:bold}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.bestbox{font-size:13px;letter-spacing:1px}
+.bestbox b{color:#c9a24a}
+.btn{background:#c9a24a;color:#1a1410;border:0;padding:12px 22px;border-radius:3px;font-family:inherit;font-weight:bold;letter-spacing:2px;cursor:pointer;font-size:14px;margin:4px}
+.btn:hover{background:#dcb75a}
+.btn.ghost{background:transparent;color:#f4ecd8;border:1px solid #c9a24a}
+.help{font-size:12px;opacity:.75;margin-top:12px;line-height:1.5;border-top:1px solid #3a4a44;padding-top:10px}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;font-family:"Trebuchet MS",Arial,sans-serif;z-index:5}
+#hud.show{display:block}
+#hud .hl{position:absolute;top:10px;left:12px;display:flex;gap:14px;font-size:13px;background:rgba(14,22,20,.6);padding:6px 10px;border-radius:4px;border-left:3px solid #e0392b}
+#hud .hl b{color:#f4ecd8;font-size:16px}
+#hud .hr{position:absolute;top:10px;right:12px;width:220px;text-align:right;font-size:13px;background:rgba(14,22,20,.6);padding:6px 10px;border-radius:4px}
+#hud .prog{height:6px;background:#2a3430;margin-top:6px;border-radius:2px;overflow:hidden}
+#hud .prog i{display:block;height:100%;width:0;background:#e0392b}
+#hud .dash{position:absolute;bottom:14px;left:12px;background:rgba(14,22,20,.7);padding:8px 12px;border-radius:6px;border-bottom:3px solid #c9a24a;display:flex;gap:14px;align-items:flex-end}
+#hud .spd b{font-size:40px;line-height:1;color:#f4ecd8}
+#hud .spd span,#hud .gr span,#hud .rpm span{font-size:11px;opacity:.7;letter-spacing:1px}
+#hud .gr b{font-size:28px;color:#c9a24a}
+#hud .rpmbar{width:140px;height:6px;background:#2a3430;margin-top:4px;border-radius:2px;overflow:hidden}
+#hud .rpmbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24a,#e0392b)}
+#cd{position:absolute;top:40%;left:0;right:0;text-align:center;font-size:96px;font-weight:bold;color:#f4ecd8;text-shadow:0 4px 20px #000;opacity:0;transition:opacity .2s}
+#cd.show{opacity:1}
+#touch{position:fixed;inset:auto 0 0 0;display:none;justify-content:space-between;padding:10px;pointer-events:none;z-index:6}
+#touch.show{display:flex}
+#touch .tb{pointer-events:auto;touch-action:none;background:rgba(14,22,20,.55);color:#f4ecd8;border:2px solid #c9a24a;border-radius:10px;width:78px;height:64px;font-size:16px;font-weight:bold;font-family:inherit;margin:3px}
+#touch .tgas{background:rgba(224,57,43,.6);width:96px;height:78px}
+#touch .tsm{width:58px;height:46px;font-size:12px}
+#touch .tl,#touch .tr{display:flex;flex-direction:column;gap:6px}
+#touch .tm{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;max-width:40vw}
+#toast{position:fixed;top:12%;left:50%;transform:translateX(-50%);background:rgba(14,22,20,.85);border:1px solid #c9a24a;padding:8px 16px;border-radius:4px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
+#toast.show{opacity:1}
+.results .rpanel{min-width:300px;position:absolute;right:4%;top:50%;transform:translateY(-50%);background:rgba(15,23,21,.9)}
+.rrow{display:flex;justify-content:space-between;gap:20px;padding:6px 0;border-bottom:1px solid #2a3430;font-size:15px}
+.rrow span{opacity:.7;letter-spacing:1px}
+.rbest{color:#e0392b;font-weight:bold;margin-top:8px;letter-spacing:2px}
+#pause{display:none}
+#pause.show{display:flex}
+#results{display:none}
+#results.show{display:flex}
+.nogl{background:#1a2420}
+@media (max-width:820px){
+  #hud .hr{width:150px;font-size:11px}
+  #hud .spd b{font-size:30px}
+  .results .rpanel{right:50%;transform:translate(50%,-50%)}
+  h1{font-size:30px}
+  .cars{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud">
+  <div class="hl">
+    <div class="pos">P<span id="posn">1/4</span></div>
+    <div class="time">TIME <b id="time">00:00.00</b></div>
+    <div class="best">BEST <b id="best">--:--.---</b></div>
+  </div>
+  <div class="hr">
+    <div class="sec" id="sec">Forest Lane</div>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+  <div class="dash">
+    <div class="spd"><b id="spd">0</b><span>km/h</span></div>
+    <div class="gr"><span>GEAR</span><b id="gear">1</b></div>
+    <div class="rpm"><span id="rpm">900</span><div class="rpmbar"><i id="rpmbar"></i></div></div>
+  </div>
+  <div id="cd"></div>
+</div>
+
+<div id="touch">
+  <div class="tl"><button id="tleft" class="tb">◀</button><button id="tright" class="tb">▶</button></div>
+  <div class="tm"><button id="thb" class="tb tsm">HB</button><button id="camb" class="tb tsm">CAM</button><button id="resetb" class="tb tsm">RST</button><button id="mutebtn" class="tb tsm">SND</button><button id="pausebtn" class="tb tsm">II</button></div>
+  <div class="tr"><button id="tbrk" class="tb">BRK</button><button id="tgas" class="tb tgas">GAS</button></div>
+</div>
+
+<div id="menu" class="overlay hidden">
+  <div class="panel wide">
+    <h1>ROUTE <span>2000</span></h1>
+    <div class="sub">A point-to-point drive through the Normandie-style countryside</div>
+    <div class="secl">Choose your car</div>
+    <div id="cars" class="cars"></div>
+    <div class="secl">Difficulty</div>
+    <div id="diffs" class="diffs"></div>
+    <div class="row">
+      <div class="bestbox">Best time <b id="best2">--:--.---</b></div>
+      <button id="start" class="btn">START RACE</button>
+    </div>
+    <div class="help">
+      <b>Keys:</b> W/↑ accel · S/↓ brake/reverse · A/D ←/→ steer · Space handbrake · C camera · R reset · M mute · Esc pause<br>
+      <b>Touch:</b> on-screen steering, GAS, BRK, handbrake and utility buttons
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="overlay">
+  <div class="panel">
+    <h2>PAUSED</h2>
+    <button id="resume" class="btn">RESUME</button>
+    <button id="pausegarage" class="btn ghost">GARAGE</button>
+  </div>
+</div>
+
+<div id="results" class="overlay results">
+  <div class="panel rpanel">
+    <h2>FINISH</h2>
+    <div class="rrow"><span>Position</span><b id="rpos">1st</b></div>
+    <div class="rrow"><span>Time</span><b id="rtime">--</b></div>
+    <div class="rrow"><span>Car</span><b id="rcar">--</b></div>
+    <div id="rbest" class="rbest">--</div>
+    <div class="row">
+      <button id="again" class="btn">RACE AGAIN</button>
+      <button id="garage" class="btn ghost">GARAGE</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="nogl" class="overlay nogl">
+  <div class="panel">
+    <h2>WebGL unavailable</h2>
+    <p>This game needs WebGL. Try a current browser with hardware acceleration enabled.</p>
+  </div>
+</div>
+<noscript><div class="overlay nogl"><div class="panel"><h2>JavaScript required</h2><p>Route 2000 needs JavaScript and WebGL to run.</p></div></div></noscript>
+<script>/* gl.js */
+// Minimal WebGL renderer: shader program, mesh buffers, matrix math.
+'use strict';
+const R = {};
+
+R.mat4 = {
+  create() { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]); },
+  mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+      o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+    }
+    return o;
+  },
+  perspective(fovy, aspect, near, far) {
+    const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+    return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+  },
+  // lookAt: eye, target, up (arrays)
+  lookAt(e, t, u) {
+    let zx = e[0]-t[0], zy = e[1]-t[1], zz = e[2]-t[2];
+    let l = Math.hypot(zx, zy, zz) || 1; zx/=l; zy/=l; zz/=l;
+    let xx = u[1]*zz - u[2]*zy, xy = u[2]*zx - u[0]*zz, xz = u[0]*zy - u[1]*zx;
+    l = Math.hypot(xx, xy, xz) || 1; xx/=l; xy/=l; xz/=l;
+    const yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx*e[0]+xy*e[1]+xz*e[2]), -(yx*e[0]+yy*e[1]+yz*e[2]), -(zx*e[0]+zy*e[1]+zz*e[2]), 1
+    ]);
+  },
+  // Model matrix from position, yaw (Y axis), pitch (X), roll (Z), scale
+  trs(p, yaw, pitch, roll, s) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch), cz = Math.cos(roll), sz = Math.sin(roll);
+    // R = Ry * Rx * Rz
+    const r00 = cy*cz + sy*sx*sz, r01 = -cy*sz + sy*sx*cz, r02 = sy*cx;
+    const r10 = cx*sz, r11 = cx*cz, r12 = -sx;
+    const r20 = -sy*cz + cy*sx*sz, r21 = sy*sz + cy*sx*cz, r22 = cy*cx;
+    return new Float32Array([
+      r00*s, r10*s, r20*s, 0,
+      r01*s, r11*s, r21*s, 0,
+      r02*s, r12*s, r22*s, 0,
+      p[0], p[1], p[2], 1
+    ]);
+  },
+  invert(m) {
+    const o = new Float32Array(16);
+    const a00=m[0],a01=m[1],a02=m[2],a03=m[3],a10=m[4],a11=m[5],a12=m[6],a13=m[7],
+      a20=m[8],a21=m[9],a22=m[10],a23=m[11],a30=m[12],a31=m[13],a32=m[14],a33=m[15];
+    const b00=a00*a11-a01*a10,b01=a00*a12-a02*a10,b02=a00*a13-a03*a10,b03=a01*a12-a02*a11,
+      b04=a01*a13-a03*a11,b05=a02*a13-a03*a12,b06=a20*a31-a21*a30,b07=a20*a32-a22*a30,
+      b08=a20*a33-a23*a30,b09=a21*a32-a22*a31,b10=a21*a33-a23*a31,b11=a22*a33-a23*a32;
+    let det = b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06;
+    if (!det) return R.mat4.create();
+    det = 1/det;
+    o[0]=(a11*b11-a12*b10+a13*b09)*det; o[1]=(a02*b10-a01*b11-a03*b09)*det;
+    o[2]=(a31*b05-a32*b04+a33*b03)*det; o[3]=(a22*b04-a21*b05-a23*b03)*det;
+    o[4]=(a12*b08-a10*b11-a13*b07)*det; o[5]=(a00*b11-a02*b08+a03*b07)*det;
+    o[6]=(a32*b02-a30*b05-a33*b01)*det; o[7]=(a20*b05-a22*b02+a23*b01)*det;
+    o[8]=(a10*b10-a11*b08+a13*b06)*det; o[9]=(a01*b08-a00*b10-a03*b06)*det;
+    o[10]=(a30*b04-a31*b02+a33*b00)*det; o[11]=(a21*b02-a20*b04-a23*b00)*det;
+    o[12]=(a11*b07-a10*b09-a12*b06)*det; o[13]=(a00*b09-a01*b07+a02*b06)*det;
+    o[14]=(a31*b01-a30*b03-a32*b00)*det; o[15]=(a20*b03-a21*b01+a22*b00)*det;
+    return o;
+  }
+};
+
+// Shader: per-vertex color + simple directional lighting + fog + optional wind sway.
+R.VS = `
+attribute vec3 aPos;
+attribute vec3 aNor;
+attribute vec3 aCol;
+attribute float aSway;
+uniform mat4 uVP;
+uniform mat4 uM;
+uniform float uTime;
+uniform float uWind;
+uniform vec3 uCamPos;
+varying vec3 vCol;
+varying vec3 vNor;
+varying float vFog;
+varying float vSpec;
+void main(){
+  vec3 p = aPos;
+  if (aSway > 0.0) {
+    float ph = dot(p.xz, vec2(0.37, 0.53));
+    p.x += sin(uTime*1.7 + ph) * aSway * uWind;
+    p.z += cos(uTime*1.3 + ph*0.7) * aSway * uWind * 0.6;
+  }
+  vec4 wp = uM * vec4(p,1.0);
+  gl_Position = uVP * wp;
+  vNor = mat3(uM) * aNor;
+  vCol = aCol;
+  float d = distance(wp.xyz, uCamPos);
+  vFog = clamp((d - 260.0) / 1100.0, 0.0, 1.0);
+  vec3 vdir = normalize(wp.xyz - uCamPos);
+  vSpec = 0.0;
+}
+`;
+R.FS = `
+precision mediump float;
+varying vec3 vCol;
+varying vec3 vNor;
+varying float vFog;
+varying float vSpec;
+uniform vec3 uSunDir;
+uniform vec3 uFogCol;
+uniform float uAmbient;
+uniform float uBright;
+void main(){
+  vec3 n = normalize(vNor);
+  float diff = max(dot(n, uSunDir), 0.0);
+  float hemi = 0.5 + 0.5 * n.y;
+  vec3 lit = vCol * (uAmbient * (0.55 + 0.45*hemi) + diff * 0.75) * uBright;
+  lit = mix(lit, uFogCol, vFog);
+  gl_FragColor = vec4(lit, 1.0);
+}
+`;
+
+R.compile = function (gl, type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+};
+R.createProgram = function (gl) {
+  const p = gl.createProgram();
+  gl.attachShader(p, R.compile(gl, gl.VERTEX_SHADER, R.VS));
+  gl.attachShader(p, R.compile(gl, gl.FRAGMENT_SHADER, R.FS));
+  gl.bindAttribLocation(p, 0, 'aPos');
+  gl.bindAttribLocation(p, 1, 'aNor');
+  gl.bindAttribLocation(p, 2, 'aCol');
+  gl.bindAttribLocation(p, 3, 'aSway');
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+};
+
+// Mesh builder: accumulates triangles with per-vertex color, normals, sway.
+// Each vertex: pos(3) nor(3) col(3) sway(1) = 10 floats.
+R.Mesh = class {
+  constructor() { this.v = []; }
+  // push triangle with uniform normal computed from points (flat) or given
+  tri(a, b, c, col, sway = 0) {
+    const ux = b[0]-a[0], uy = b[1]-a[1], uz = b[2]-a[2];
+    const vx = c[0]-a[0], vy = c[1]-a[1], vz = c[2]-a[2];
+    let nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+    const l = Math.hypot(nx, ny, nz) || 1; nx/=l; ny/=l; nz/=l;
+    for (const p of [a, b, c]) this.v.push(p[0],p[1],p[2], nx,ny,nz, col[0],col[1],col[2], sway);
+  }
+  quad(a, b, c, d, col, sway = 0) { this.tri(a, b, c, col, sway); this.tri(a, c, d, col, sway); }
+  // smooth-shaded triangle with explicit normals per vertex
+  triN(a, na, b, nb, c, nc, col, sway = 0) {
+    for (const [p, n] of [[a, na], [b, nb], [c, nc]])
+      this.v.push(p[0],p[1],p[2], n[0],n[1],n[2], col[0],col[1],col[2], sway);
+  }
+  // Axis-aligned box centred at c with half-size h; col can be array of 6 or single
+  box(c, h, col, sway = 0) {
+    const [x,y,z] = c, [hx,hy,hz] = h;
+    const P = (sx,sy,sz) => [x+sx*hx, y+sy*hy, z+sz*hz];
+    const cc = (i) => Array.isArray(col[0]) ? col[i] : col;
+    this.quad(P(1,-1,-1),P(1,1,-1),P(1,1,1),P(1,-1,1), cc(0), sway);   // +x
+    this.quad(P(-1,-1,1),P(-1,1,1),P(-1,1,-1),P(-1,-1,-1), cc(1), sway); // -x
+    this.quad(P(-1,1,-1),P(-1,1,1),P(1,1,1),P(1,1,-1), cc(2), sway);   // +y
+    this.quad(P(-1,-1,1),P(-1,-1,-1),P(1,-1,-1),P(1,-1,1), cc(3), sway); // -y
+    this.quad(P(-1,-1,1),P(1,-1,1),P(1,1,1),P(-1,1,1), cc(4), sway);   // +z
+    this.quad(P(1,-1,-1),P(-1,-1,-1),P(-1,1,-1),P(1,1,-1), cc(5), sway); // -z
+  }
+  // Ellipsoid-ish UV sphere, scaled by r (array), centred c
+  ellipsoid(c, r, col, seg = 8, rings = 6, sway = 0) {
+    const pt = (i, j) => {
+      const th = Math.PI * i / rings, ph = 2 * Math.PI * j / seg;
+      const nx = Math.sin(th)*Math.cos(ph), ny = Math.cos(th), nz = Math.sin(th)*Math.sin(ph);
+      return { p: [c[0]+nx*r[0], c[1]+ny*r[1], c[2]+nz*r[2]], n: [nx/r[0], ny/r[1], nz/r[2]] };
+    };
+    const cc = col;
+    for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) {
+      const a = pt(i,j), b = pt(i+1,j), cq = pt(i+1,j+1), d = pt(i,j+1);
+      const nrm = (q) => { const l = Math.hypot(...q.n) || 1; return [q.n[0]/l,q.n[1]/l,q.n[2]/l]; };
+      this.triN(a.p, nrm(a), b.p, nrm(b), cq.p, nrm(cq), cc, sway);
+      this.triN(a.p, nrm(a), cq.p, nrm(cq), d.p, nrm(d), cc, sway);
+    }
+  }
+  // Cylinder along Y, centre c, radius r, half-height h
+  cylinder(c, r, h, col, seg = 8, sway = 0, capCol = null) {
+    const [x,y,z] = c;
+    const cap = capCol || col;
+    for (let j = 0; j < seg; j++) {
+      const a0 = 2*Math.PI*j/seg, a1 = 2*Math.PI*(j+1)/seg;
+      const n0 = [Math.cos(a0),0,Math.sin(a0)], n1 = [Math.cos(a1),0,Math.sin(a1)];
+      const p = (a, yy) => [x+Math.cos(a)*r, y+yy, z+Math.sin(a)*r];
+      this.triN(p(a0,-h), n0, p(a1,-h), n1, p(a1,h), n1, col, sway);
+      this.triN(p(a0,-h), n0, p(a1,h), n1, p(a0,h), n0, col, sway);
+      this.tri([x,y+h,z], [p(a0,h)[0],y+h,p(a0,h)[2]], [p(a1,h)[0],y+h,p(a1,h)[2]], cap, sway);
+      this.tri([x,y-h,z], [p(a1,-h)[0],y-h,p(a1,-h)[2]], [p(a0,-h)[0],y-h,p(a0,-h)[2]], cap, sway);
+    }
+  }
+  // Cone along Y
+  cone(c, r, h, col, seg = 8, sway = 0) {
+    const [x,y,z] = c;
+    for (let j = 0; j < seg; j++) {
+      const a0 = 2*Math.PI*j/seg, a1 = 2*Math.PI*(j+1)/seg;
+      const p0 = [x+Math.cos(a0)*r, y-h, z+Math.sin(a0)*r], p1 = [x+Math.cos(a1)*r, y-h, z+Math.sin(a1)*r];
+      const apex = [x, y+h, z];
+      this.tri(p0, p1, apex, col, sway);
+      this.tri([x,y-h,z], p1, p0, col, sway);
+    }
+  }
+  // Wheel: disc (tyre torus approximated by ring of boxes) - we use a cylinder tyre + rim cylinder
+  build(gl) {
+    const data = new Float32Array(this.v);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    return { buf, count: data.length / 10 };
+  }
+};
+
+R.Renderer = class {
+  constructor(canvas, opts = {}) {
+    const gl = canvas.getContext('webgl', { antialias: !opts.lowfx, alpha: false, powerPreference: 'high-performance' })
+      || canvas.getContext('experimental-webgl');
+    if (!gl) throw new Error('WebGL unavailable');
+    this.gl = gl;
+    this.canvas = canvas;
+    this.prog = R.createProgram(gl);
+    gl.useProgram(this.prog);
+    this.u = {};
+    for (const n of ['uVP','uM','uTime','uWind','uCamPos','uSunDir','uFogCol','uAmbient','uBright'])
+      this.u[n] = gl.getUniformLocation(this.prog, n);
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.BACK);
+    this.identity = R.mat4.create();
+  }
+  // mesh: {buf, count}; m: model matrix Float32Array
+  draw(mesh, m, opts) {
+    const gl = this.gl;
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buf);
+    const stride = 40;
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, stride, 12);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, stride, 24);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, stride, 36);
+    gl.uniformMatrix4fv(this.u.uM, false, m || this.identity);
+    gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+  }
+};
+
+// Track simple resources: meshes created for cleanup not needed in this game.
+// Exposed as global.
+window.R = R;
+
+;
+/* world.js */
+// World: route centreline, terrain height, road mesh, scenery, colliders.
+'use strict';
+const W = {};
+
+// Deterministic PRNG
+W.rng = function (seed) {
+  let s = seed >>> 0;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+};
+
+// Route control points (x, z) - a winding route ~2.6km long, start at origin heading -Z.
+W.CTRL = [
+  [0, 0], [0, -120], [18, -240], [60, -330], [130, -370], [210, -372],
+  [280, -350], [330, -300], [340, -220], [300, -150], [240, -120], [190, -170],
+  [175, -250], [120, -300], [40, -320], [-30, -360], [-100, -390], [-160, -360],
+  [-200, -290], [-180, -210], [-120, -170], [-60, -200], [-30, -270], [20, -320],
+  [100, -460], [150, -520], [190, -600], [170, -680], [120, -720], [60, -700],
+  [30, -640], [-20, -600], [-90, -620], [-150, -680], [-190, -760], [-240, -820],
+  [-300, -840], [-330, -900], [-310, -980], [-250, -1020], [-200, -1080], [-170, -1160],
+  [-120, -1200], [-60, -1180], [0, -1210], [60, -1260], [130, -1300], [200, -1320],
+  [280, -1300], [340, -1340], [400, -1400], [460, -1380], [500, -1430], [560, -1470]
+];
+
+// Catmull-Rom spline sampling -> dense polyline with cumulative distance
+W.buildCenterline = function () {
+  const P = W.CTRL, pts = [], N = 40;
+  const get = (i) => P[Math.max(0, Math.min(P.length - 1, i))];
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = get(i-1), p1 = get(i), p2 = get(i+1), p3 = get(i+2);
+    for (let k = 0; k < N; k++) {
+      const t = k / N, t2 = t*t, t3 = t2*t;
+      const f = (a,b,c,d) => 0.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);
+      pts.push([f(p0[0],p1[0],p2[0],p3[0]), f(p0[1],p1[1],p2[1],p3[1])]);
+    }
+  }
+  pts.push(P[P.length-1].slice());
+  // cumulative distance
+  const d = [0];
+  for (let i = 1; i < pts.length; i++) d.push(d[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+  return { pts, d, len: d[d.length-1] };
+};
+
+W.init = function () {
+  const c = W.buildCenterline();
+  W.C = c;
+  W.ROAD_HALF = 4.2;   // half road width
+  W.SHOULDER = 2.6;
+  // Generate terrain height noise seeds
+  W.rand = W.rng(2000);
+  W.hillSeeds = [];
+  for (let i = 0; i < 24; i++) W.hillSeeds.push({ x: W.rand()*2-1, z: W.rand()*2-1, a: 3+W.rand()*9, r: 60+W.rand()*160, p: W.rand()*6 });
+  return W;
+};
+
+// Nearest point on centreline; returns {x,z,dir(tangent),dist(arc length),lat(signed lateral),idx}
+W.project = function (x, z) {
+  const pts = W.C.pts; let best = 1e18, bi = 0, bt = 0;
+  // coarse search then local refine
+  for (let i = 0; i < pts.length - 1; i++) {
+    const ax = pts[i][0], az = pts[i][1], bx = pts[i+1][0], bz = pts[i+1][1];
+    const dx = bx-ax, dz = bz-az, L2 = dx*dx+dz*dz || 1;
+    let t = ((x-ax)*dx + (z-az)*dz) / L2; t = Math.max(0, Math.min(1, t));
+    const px = ax + dx*t, pz = az + dz*t, dd = (x-px)*(x-px) + (z-pz)*(z-pz);
+    if (dd < best) { best = dd; bi = i; bt = t; }
+  }
+  const a = pts[bi], b = pts[bi+1];
+  const tx = b[0]-a[0], tz = b[1]-a[1], tl = Math.hypot(tx,tz) || 1;
+  const ux = tx/tl, uz = tz/tl;
+  const px = a[0] + tx*bt, pz = a[1] + tz*bt;
+  const dist = W.C.d[bi] + tl*bt;
+  // signed lateral: right-hand normal is (-uz, ux)? use (uz,-ux) as right in XZ
+  const lat = (x-px)*(-uz) + (z-pz)*(ux);
+  return { x: px, z: pz, tx: ux, tz: uz, dist, lat, dist2: Math.sqrt(best), idx: bi };
+};
+
+// Point at arc distance s along route: {x,z,tx,tz}
+W.at = function (s) {
+  const d = W.C.d, pts = W.C.pts;
+  s = Math.max(0, Math.min(W.C.len, s));
+  let lo = 0, hi = d.length - 1;
+  while (hi - lo > 1) { const m = (lo+hi)>>1; if (d[m] <= s) lo = m; else hi = m; }
+  const t = (s - d[lo]) / ((d[hi]-d[lo]) || 1);
+  const a = pts[lo], b = pts[hi];
+  const tx = b[0]-a[0], tz = b[1]-a[1], tl = Math.hypot(tx,tz) || 1;
+  return { x: a[0]+tx*t, z: a[1]+tz*t, tx: tx/tl, tz: tz/tl };
+};
+
+// Terrain height. Road has its own elevation curve (gentle hills); terrain blends to it near the road.
+W.roadY = function (s) {
+  // gentle elevation driven by arc length
+  return 6 * Math.sin(s * 0.011) + 4 * Math.sin(s*0.0047 + 1.3) + 2 * Math.sin(s*0.031);
+};
+W.noise = function (x, z) {
+  let h = 0;
+  for (const h0 of W.hillSeeds) {
+    const dx = x - h0.x*800, dz = z - h0.z*900;
+    const d = Math.hypot(dx, dz);
+    h += h0.a * Math.exp(-(d*d) / (2 * h0.r * h0.r)) * (1 + 0.2*Math.sin(h0.p + d*0.01));
+  }
+  h += 3 * Math.sin(x*0.02 + 0.5) * Math.cos(z*0.018);
+  h += 1.5 * Math.sin(x*0.07) * Math.sin(z*0.06);
+  return h;
+};
+// Height at world (x,z): blend between road elevation and noise terrain, with lake/gorge.
+// Near the road the ground follows the road elevation; further out it rolls with noise.
+W.height = function (x, z) {
+  const pr = W.project(x, z);
+  const roadH = W.roadY(pr.dist);
+  const base = W.noise(x, z);
+  const blend = Math.max(0, Math.min(1, (Math.abs(pr.lat) - W.ROAD_HALF) / 14));
+  return roadH + base * blend;
+};
+
+// Lake region: circle near the final stretch. Water height constant.
+W.LAKE = { x: 420, z: -1330, r: 180, y: -2.5 };
+W.isLake = true;
+
+// Height that ignores the lake (used for placing props)
+W.groundY = function (x, z) {
+  let y = W.height(x, z);
+  const dl = Math.hypot(x - W.LAKE.x, z - W.LAKE.z);
+  if (dl < W.LAKE.r + 40) {
+    // bowl down to lake level
+    const t = Math.max(0, Math.min(1, (dl - W.LAKE.r) / 40));
+    y = W.LAKE.y - 2 + (y - (W.LAKE.y - 2)) * t;
+  }
+  return y;
+};
+
+W.inLake = function (x, z) { return Math.hypot(x - W.LAKE.x, z - W.LAKE.z) < W.LAKE.r; };
+
+// Road surface height at a route position (used to sit car on road)
+W.roadHeightAt = function (x, z) {
+  return W.groundY(x, z);
+};
+
+W.FINISH_S = W.C.len;
+W.STRAIGHT_NAMES = [];
+W.SECTIONS = [
+  { s: 0, name: 'Forest Lane' },
+  { s: 0.18, name: 'Hay Fields' },
+  { s: 0.34, name: 'Village Sweep' },
+  { s: 0.5, name: 'The Gorge' },
+  { s: 0.7, name: 'Hill Crest' },
+  { s: 0.86, name: 'Lakeside' },
+];
+W.sectionName = function (s) {
+  const f = s / W.C.len;
+  let name = W.SECTIONS[0].name;
+  for (const sec of W.SECTIONS) if (f >= sec.s) name = sec.name;
+  return name;
+};
+W.regionAt = function (s) {
+  const f = s / W.C.len;
+  if (f < 0.18) return 'forest';
+  if (f < 0.34) return 'farm';
+  if (f < 0.5) return 'village';
+  if (f < 0.7) return 'canyon';
+  return 'lake';
+};
+
+// Road cross-section mesh. Build as triangle strips along route.
+W.buildRoad = function (mesh) {
+  const pts = W.C.pts, d = W.C.d;
+  const W2 = W.ROAD_HALF, SH = W.SHOULDER;
+  const asphalt = [0.22, 0.22, 0.24], asphaltD = [0.18, 0.18, 0.20];
+  const edge = [0.92, 0.92, 0.86], centre = [0.95, 0.9, 0.5], shoulder = [0.42, 0.40, 0.30], grass = [0.30, 0.42, 0.18];
+  const N = pts.length;
+  const sideAt = (i) => {
+    const a = pts[Math.max(0,i-1)], b = pts[Math.min(N-1,i+1)];
+    const tx = b[0]-a[0], tz = b[1]-a[1], l = Math.hypot(tx,tz)||1;
+    return { tx: tx/l, tz: tz/l, nx: -tz/l, nz: tx/l }; // right normal (nx,nz)
+  };
+  for (let i = 0; i < N - 1; i++) {
+    const s0 = sideAt(i), s1 = sideAt(i+1);
+    const p0 = pts[i], p1 = pts[i+1];
+    const y0 = W.roadY(d[i]), y1 = W.roadY(d[i+1]);
+    const ring = (p, s, y, off, wdt) => [p[0] + s.nx*off, y, p[1] + s.nz*off];
+    // lateral offsets: road = [-W2, W2]; shoulder = [W2, W2+SH]
+    const L = (p,s,y,o) => [p[0]+s.nx*o, y, p[1]+s.nz*o];
+    const offs = [-W2-SH, -W2, -W2+0.35, -W2+0.7, W2-0.7, W2-0.35, W2, W2+SH];
+    const cols = [grass, shoulder, edge, asphalt, asphalt, edge, shoulder, grass];
+    for (let k = 0; k < offs.length - 1; k++) {
+      const oA = offs[k], oB = offs[k+1];
+      const cA = cols[k], cB = cols[k+1];
+      const col = (k === 3 || k === 4) ? asphalt : (k < 3 ? cA : cB);
+      // quads from i to i+1 at offsets oA..oB
+      const a0 = L(p0,s0,y0+0.04,oA), b0 = L(p0,s0,y0+0.04,oB);
+      const a1 = L(p1,s1,y1+0.04,oA), b1 = L(p1,s1,y1+0.04,oB);
+      let c = col;
+      // centre dashes: every ~12m of arc length
+      if (k === 3 && (Math.floor(d[i] / 12) % 2 === 0)) c = centre;
+      if (k === 3 && i % 1 === 0 && false) c = asphaltD;
+      mesh.quad(a0, b0, b1, a1, c, 0);
+    }
+  }
+};
+
+W.Scenery = {};
+
+;
+/* cars.js */
+// Car definitions and procedural car meshes. Car local frame: +Z forward, +X right, +Y up, origin at ground under centre.
+'use strict';
+const CARS = {};
+
+// Shape helper: builds a body from a set of cross-sections (length-wise), giving a lofted body.
+// sections: array of {z, w (half width), y0 (bottom), y1 (top), r (roundness 0..1)}
+CARS.loft = function (m, sections, col, glassCol, opts) {
+  opts = opts || {};
+  const seg = 10;
+  // Build rings of points for each section: superellipse-ish cross section
+  const rings = sections.map((s) => {
+    const ring = [];
+    for (let j = 0; j <= seg; j++) {
+      const a = Math.PI * 2 * j / seg;
+      const cx = Math.cos(a), sy = Math.sin(a);
+      const x = s.w * Math.sign(cx) * Math.pow(Math.abs(cx), 0.5 + s.r * 0.3);
+      const yc = (s.y0 + s.y1) / 2, yh = (s.y1 - s.y0) / 2;
+      const y = yc + yh * Math.sign(sy) * Math.pow(Math.abs(sy), 0.6 + s.r * 0.4);
+      ring.push([x, y, s.z]);
+    }
+    return ring;
+  });
+  for (let i = 0; i < rings.length - 1; i++) {
+    const A = rings[i], B = rings[i+1];
+    for (let j = 0; j < seg; j++) {
+      const a0 = A[j], a1 = A[j+1], b0 = B[j], b1 = B[j+1];
+      // outward-facing winding handled by normal computed from geometry
+      const cA = (i === 0 || i === rings.length-2) ? col : col;
+      m.tri(a0, b0, b1, cA);
+      m.tri(a0, b1, a1, cA);
+    }
+  }
+  // Caps (nose and tail) - fill with a fan from centroid
+  const cap = (ring, col2) => {
+    let cx = 0, cy = 0, cz = 0;
+    for (let j = 0; j < seg; j++) { cx += ring[j][0]; cy += ring[j][1]; cz += ring[j][2]; }
+    cx /= seg; cy /= seg; cz /= seg;
+    for (let j = 0; j < seg; j++) m.tri([cx,cy,cz], ring[j], ring[j+1], col2);
+  };
+  cap(rings[0], col);
+  cap(rings[rings.length-1], col);
+};
+
+// Mirror-safe quad for wheel arches etc.
+CARS.wheel = function (m, x, y, z, radius, width, tyre, rim, isFront) {
+  // Tyre: cylinder along X axis (axle along X). Build a ring of quads: tread + side faces.
+  const seg = 16;
+  const pt = (a, r, xx) => [x + xx, y + Math.cos(a)*r, z + Math.sin(a)*r];
+  for (let j = 0; j < seg; j++) {
+    const a0 = 2*Math.PI*j/seg, a1 = 2*Math.PI*(j+1)/seg;
+    // tread (outer)
+    m.quad(pt(a0, radius, -width/2), pt(a0, radius, width/2), pt(a1, radius, width/2), pt(a1, radius, -width/2), tyre, 0);
+    // sidewalls
+    for (const sx of [-1, 1]) {
+      const xx = sx*width/2;
+      m.tri([x+xx, y, z], pt(a0, radius, xx), pt(a1, radius, xx), sx > 0 ? [0.08,0.08,0.09] : [0.08,0.08,0.09], 0);
+    }
+  }
+  // Rim: disc on each side, with a hub
+  for (const sx of [-1, 1]) {
+    const xx = sx * (width/2 + 0.01);
+    const rr = radius * 0.62;
+    for (let j = 0; j < seg; j++) {
+      const a0 = 2*Math.PI*j/seg, a1 = 2*Math.PI*(j+1)/seg;
+      m.tri([x+xx, y, z], [x+xx, y+Math.cos(a0)*rr, z+Math.sin(a0)*rr], [x+xx, y+Math.cos(a1)*rr, z+Math.sin(a1)*rr], rim, 0);
+    }
+    // hub
+    const hr = radius * 0.2;
+    for (let j = 0; j < seg; j++) {
+      const a0 = 2*Math.PI*j/seg, a1 = 2*Math.PI*(j+1)/seg;
+      m.tri([x+xx*1.02, y, z], [x+xx*1.02, y+Math.cos(a0)*hr, z+Math.sin(a0)*hr], [x+xx*1.02, y+Math.cos(a1)*hr, z+Math.sin(a1)*hr], [0.7,0.7,0.72], 0);
+    }
+  }
+};
+
+// Build a full car mesh by style. Returns {mesh: {buf,count}, wheels: [..]} where wheels are separate meshes.
+CARS.DEFS = [
+  {
+    id: 'vantage', name: 'Aster 58 Coupé', tag: 'Classic rounded coupé', color: [0.78, 0.12, 0.14], accent: [0.95, 0.9, 0.7],
+    stats: { top: 0.72, accel: 0.6, grip: 0.7 }, desc: 'Lofted 1950s coupé. Smooth, forgiving and comfortable on fast sweepers.',
+    style: 'coupe', wheelR: 0.34, wheelW: 0.26, track: 0.78, wb: 1.7, bodyLen: 4.3, power: 1.0, mass: 1.0, maxSpeed: 52, accelK: 0.42, gripK: 1.0, steerK: 0.85,
+  },
+  {
+    id: 'roadster', name: 'Lumen Barchetta', tag: 'Open barchetta roadster', color: [0.12, 0.42, 0.72], accent: [0.95, 0.95, 0.95],
+    stats: { top: 0.62, accel: 0.7, grip: 0.8 }, desc: 'Light open two-seater with a low windscreen. Playful, agile and direct.',
+    style: 'roadster', wheelR: 0.32, wheelW: 0.24, track: 0.74, wb: 1.6, bodyLen: 3.9, power: 0.9, mass: 0.85, maxSpeed: 48, accelK: 0.5, gripK: 1.05, steerK: 1.1,
+  },
+  {
+    id: 'rally', name: 'Scout Rally 4x4', tag: 'Rally special, high stance', color: [0.92, 0.55, 0.10], accent: [0.2, 0.2, 0.2],
+    stats: { top: 0.55, accel: 0.75, grip: 0.95 }, desc: 'Tall-set rally car with big tyres and a roof-mounted light bar. Grips everywhere.',
+    style: 'rally', wheelR: 0.42, wheelW: 0.34, track: 0.84, wb: 1.8, bodyLen: 4.0, power: 0.9, mass: 1.1, maxSpeed: 44, accelK: 0.55, gripK: 1.25, steerK: 0.95,
+  },
+  {
+    id: 'ducktail', name: 'Ducktail GT Homologation', tag: 'Ducktail homologation special', color: [0.95, 0.85, 0.15], accent: [0.1, 0.1, 0.1],
+    stats: { top: 0.8, accel: 0.8, grip: 0.6 }, desc: 'Lightweight race-bred coupé with a rear ducktail. Fast, but demands respect.',
+    style: 'ducktail', wheelR: 0.33, wheelW: 0.28, track: 0.8, wb: 1.75, bodyLen: 4.2, power: 1.1, mass: 0.95, maxSpeed: 58, accelK: 0.55, gripK: 0.85, steerK: 0.9,
+  },
+  {
+    id: 'widebody', name: 'Turbo Whale 930-T', tag: 'Whale-tail turbo widebody', color: [0.08, 0.08, 0.10], accent: [0.95, 0.3, 0.1],
+    stats: { top: 0.9, accel: 0.9, grip: 0.7 }, desc: 'Widebody turbo with a whale-tail spoiler. Brutal acceleration, twitchy at the limit.',
+    style: 'widebody', wheelR: 0.36, wheelW: 0.36, track: 0.95, wb: 1.9, bodyLen: 4.4, power: 1.3, mass: 1.15, maxSpeed: 66, accelK: 0.7, gripK: 0.85, steerK: 0.8,
+  },
+  {
+    id: 'transaxle', name: 'Vitesse 944-S', tag: 'Front-engine transaxle coupé', color: [0.20, 0.55, 0.30], accent: [0.9, 0.9, 0.9],
+    stats: { top: 0.7, accel: 0.65, grip: 0.85 }, desc: 'Balanced transaxle coupé with a long nose and a rear-mounted gearbox. Predictable and planted.',
+    style: 'transaxle', wheelR: 0.33, wheelW: 0.27, track: 0.8, wb: 1.85, bodyLen: 4.4, power: 1.0, mass: 1.0, maxSpeed: 56, accelK: 0.5, gripK: 1.0, steerK: 0.95,
+  },
+  {
+    id: 'supercar', name: 'Kestrel AWD Supercar', tag: 'AWD supercar', color: [0.92, 0.92, 0.94], accent: [0.85, 0.08, 0.1],
+    stats: { top: 0.95, accel: 0.95, grip: 1.0 }, desc: 'All-wheel-drive mid-engined supercar. Fastest car in the garage, with huge grip.',
+    style: 'supercar', wheelR: 0.36, wheelW: 0.34, track: 0.92, wb: 2.0, bodyLen: 4.3, power: 1.45, mass: 1.25, maxSpeed: 72, accelK: 0.85, gripK: 1.3, steerK: 0.9,
+  },
+  {
+    id: 'modern', name: 'Corvane Classic 90s', tag: 'Modern classic', color: [0.55, 0.12, 0.45], accent: [0.9, 0.85, 0.2],
+    stats: { top: 0.78, accel: 0.72, grip: 0.82 }, desc: 'Reimagined 90s grand tourer with a clean, sharp body. Well rounded all-rounder.',
+    style: 'modern', wheelR: 0.34, wheelW: 0.28, track: 0.82, wb: 1.8, bodyLen: 4.3, power: 1.1, mass: 1.0, maxSpeed: 60, accelK: 0.6, gripK: 1.0, steerK: 0.95,
+  },
+];
+
+// Build a car mesh. Returns { body: Mesh, wheels: [meshFL, meshFR, meshRL, meshRR] }
+// Wheels are separate meshes built at origin (axle along X, rotation about X), positioned via matrix.
+CARS.build = function (gl, def) {
+  const m = new R.Mesh();
+  const col = def.color, acc = def.accent;
+  const glass = [0.10, 0.16, 0.22];
+  const chrome = [0.82, 0.84, 0.88];
+  const black = [0.05, 0.05, 0.06];
+  const L = def.bodyLen, hw = def.track / 2 + 0.22; // body half width (incl. arches)
+  const st = def.style;
+  const H = 0.46 + (st === 'rally' ? 0.22 : 0);      // body bottom clearance
+  const TOP = st === 'rally' ? 1.25 : (st === 'supercar' ? 0.92 : (st === 'roadster' ? 0.95 : 1.1));
+  const hz = L / 2;
+
+  // Main body - a lofted hull with nose and tail sections
+  const sections = [
+    { z: -hz,        w: hw*0.62, y0: H+0.10, y1: H+0.36, r: 0.8 },
+    { z: -hz+0.35,   w: hw*0.86, y0: H+0.04, y1: H+0.5, r: 0.6 },
+    { z: -hz+0.9,    w: hw*0.98, y0: H, y1: H+0.58, r: 0.5 },
+    { z: -0.6,       w: hw,      y0: H, y1: TOP*0.74 + 0.1, r: 0.3 },
+    { z: 0.6,        w: hw,      y0: H, y1: TOP*0.74 + 0.1, r: 0.3 },
+    { z: hz-0.9,     w: hw*0.98, y0: H, y1: H+0.6, r: 0.5 },
+    { z: hz-0.35,    w: hw*0.86, y0: H+0.06, y1: H+0.5, r: 0.6 },
+    { z: hz,         w: hw*0.62, y0: H+0.12, y1: H+0.34, r: 0.8 },
+  ];
+  CARS.loft(m, sections, col);
+
+  // Cabin/greenhouse (roof + glass). Closed cars have roof; roadster has a windscreen and seats instead.
+  const cabZ0 = st === 'roadster' ? -0.2 : -0.5;
+  const cabZ1 = st === 'roadster' ? 0.3 : 0.9;
+  const cabH = st === 'roadster' ? TOP : TOP;
+  const cabW = hw * 0.8;
+  if (st === 'roadster') {
+    // open cockpit: dark interior floor + seats + windscreen frame
+    m.box([0, H+0.56, 0.1], [cabW*0.8, 0.06, 0.6], [0.14,0.12,0.1]);
+    m.box([-0.45, H+0.75, 0.1], [0.3, 0.16, 0.3], [0.1,0.08,0.08]);
+    m.box([0.45, H+0.75, 0.1], [0.3, 0.16, 0.3], [0.1,0.08,0.08]);
+    // windscreen (sloped)
+    const wz = -0.4, wy = H+0.62;
+    m.quad([-cabW*0.8, wy, wz], [cabW*0.8, wy, wz], [cabW*0.8, wy+0.42, wz+0.22], [-cabW*0.8, wy+0.42, wz+0.22], glass, 0);
+    // side hump/bulge behind seats
+    m.ellipsoid([0, H+0.78, -0.2], [cabW*0.95, 0.25, 0.5], col, 10, 6);
+  } else {
+    // greenhouse: lofted roof with glass band
+    const gSec = [
+      { z: cabZ0,        w: cabW*0.55, y0: H+0.5, y1: H+0.55, r: 0.6 },
+      { z: cabZ0+0.35,   w: cabW*0.85, y0: H+0.55, y1: cabH, r: 0.6 },
+      { z: cabZ1-0.35,   w: cabW*0.9,  y0: H+0.55, y1: cabH, r: 0.6 },
+      { z: cabZ1,        w: cabW*0.55, y0: H+0.5, y1: H+0.55, r: 0.6 },
+    ];
+    // roof shell (paint colour)
+    CARS.loft(m, gSec, col);
+    // glass wraps on sides/windscreen: thin glass boxes
+    const wsZ = cabZ0 + 0.1;
+    m.quad([-cabW*0.82, H+0.56, wsZ], [cabW*0.82, H+0.56, wsZ], [cabW*0.9, cabH-0.05, cabZ0+0.38], [-cabW*0.9, cabH-0.05, cabZ0+0.38], glass, 0);
+    // rear window
+    m.quad([-cabW*0.88, H+0.56, cabZ1-0.1], [cabW*0.88, H+0.56, cabZ1-0.1], [cabW*0.9, cabH-0.05, cabZ1-0.4], [-cabW*0.9, cabH-0.05, cabZ1-0.4], glass, 0);
+    // side windows
+    for (const sx of [-1, 1]) {
+      const x = sx * (cabW*0.92);
+      m.quad([x, H+0.56, cabZ0+0.3], [x, H+0.56, cabZ1-0.3], [x, cabH-0.08, cabZ1-0.4], [x, cabH-0.08, cabZ0+0.4], glass, 0);
+    }
+    // roof trim line
+    m.box([0, cabH-0.02, (cabZ0+cabZ1)/2], [cabW*0.9, 0.02, 0.1], black);
+  }
+
+  // Front fascia: grille, headlights, bumper
+  const nz = hz - 0.08;
+  m.box([0, H+0.18, nz], [hw*0.6, 0.12, 0.1], black);
+  m.box([0, H+0.22, nz+0.06], [hw*0.5, 0.06, 0.05], chrome); // grille bar
+  for (const sx of [-1, 1]) {
+    m.ellipsoid([sx*hw*0.62, H+0.36, hz-0.5], [0.16, 0.12, 0.1], [0.95,0.95,0.8], 6, 4);
+    m.box([sx*hw*0.55, H+0.2, hz+0.02], [0.16, 0.06, 0.06], black);
+    // tail light
+    m.box([sx*hw*0.7, H+0.4, -hz-0.02], [0.18, 0.08, 0.05], [0.8,0.05,0.05]);
+  }
+  // bumpers
+  m.box([0, H+0.1, hz+0.05], [hw*0.95, 0.06, 0.1], black);
+  m.box([0, H+0.1, -hz-0.05], [hw*0.95, 0.06, 0.1], black);
+
+  // Mirrors
+  for (const sx of [-1, 1]) m.box([sx*(cabW+0.12), H+0.6, cabZ0+0.9], [0.05, 0.08, 0.1], black);
+
+  // Door trim lines and handles
+  for (const sx of [-1, 1]) {
+    m.box([sx*hw*0.98, H+0.32, 0.1], [0.02, 0.02, 1.2], black);
+  }
+
+  // Exhaust pipes
+  for (const sx of [-0.25, 0.25]) m.cylinder([sx*hw*0.4, H+0.08, -hz-0.02], 0.05, 0.04, chrome, 6);
+
+  // Racing roundel / badge
+  m.cylinder([0, H+0.5, hz-0.2], 0.12, 0.02, acc, 8);
+
+  // Style-specific: spoilers, ducktail, whale-tail, rally light bar, supercar intake
+  if (st === 'ducktail') {
+    m.box([0, H+0.7, -hz+0.2], [hw*0.85, 0.05, 0.25], black);
+    m.box([0, H+0.6, -hz+0.5], [hw*0.9, 0.05, 0.3], col);
+    for (const sx of [-1,1]) m.box([sx*hw*0.6, H+0.52, -hz+0.3], [0.04, 0.12, 0.04], black);
+  }
+  if (st === 'widebody') {
+    // whale tail spoiler
+    m.box([0, H+0.78, -hz+0.25], [hw*0.92, 0.06, 0.18], black);
+    m.box([0, H+0.95, -hz+0.1], [hw*0.7, 0.1, 0.06], col);
+    // front splitter
+    m.box([0, H-0.02, hz+0.1], [hw*1.0, 0.03, 0.18], black);
+    // widebody flares: wide dark wheel arch sides
+    for (const sx of [-1,1]) m.box([sx*hw*1.02, H+0.18, 0], [0.06, 0.18, L*0.36], black);
+    // turbo intake on hood
+    m.box([0, H+0.6, hz-1.2], [0.25, 0.04, 0.4], black);
+  }
+  if (st === 'rally') {
+    // light bar on roof
+    m.box([0, TOP+0.1, 0.1], [0.7, 0.05, 0.06], black);
+    for (const sx of [-0.5,-0.2,0.2,0.5]) m.ellipsoid([sx, TOP+0.12, 0.4], [0.06,0.06,0.06], [1,1,0.8], 4, 3);
+    // roof rack
+    m.box([0, TOP+0.05, 0], [0.9, 0.04, 0.02], black);
+    // snorkel
+    m.cylinder([-hw*0.7, H+0.9, -0.6], 0.06, 0.4, black, 6);
+  }
+  if (st === 'supercar') {
+    // mid-engine intake behind cabin
+    m.box([0, H+0.9, -0.3], [hw*0.5, 0.05, 0.6], black);
+    // large rear wing
+    m.box([0, H+0.92, -hz+0.1], [hw*0.9, 0.04, 0.2], acc);
+    for (const sx of [-1,1]) m.box([sx*hw*0.6, H+0.7, -hz+0.1], [0.04, 0.2, 0.06], black);
+    // front splitter
+    m.box([0, H-0.02, hz+0.1], [hw*0.95, 0.03, 0.2], black);
+    // side scoops
+    for (const sx of [-1,1]) m.box([sx*hw*1.0, H+0.25, -0.5], [0.05, 0.1, 0.5], black);
+  }
+  if (st === 'transaxle') {
+    // long nose bulge
+    m.box([0, H+0.3, hz-0.1], [hw*0.7, 0.12, 0.4], col);
+    // rear spoiler (small lip)
+    m.box([0, H+0.75, -hz+0.45], [hw*0.7, 0.04, 0.15], black);
+  }
+  if (st === 'modern') {
+    // rear lip spoiler
+    m.box([0, H+0.7, -hz+0.25], [hw*0.8, 0.04, 0.2], black);
+  }
+  if (st === 'coupe') {
+    // wing mirrors chrome, small rear spoiler line
+    m.box([0, H+0.62, -hz+0.3], [hw*0.9, 0.03, 0.12], black);
+  }
+
+  const body = m.build(gl);
+
+  // wheels: 4 separate meshes built at origin, plus positions
+  const wheels = [];
+  const wr = def.wheelR, ww = def.wheelW;
+  const wm = new R.Mesh();
+  CARS.wheel(wm, 0, 0, 0, wr, ww, [0.09, 0.09, 0.10], [0.78,0.78,0.8], false);
+  const wheelMesh = wm.build(gl);
+  const wx = def.track / 2, wz = def.wb / 2;
+  // positions: FL, FR, RL, RR. y = wheel centre height
+  wheels.push({ mesh: wheelMesh, x: -wx, y: wr, z: wz, front: true });
+  wheels.push({ mesh: wheelMesh, x: wx, y: wr, z: wz, front: true });
+  wheels.push({ mesh: wheelMesh, x: -wx, y: wr, z: -wz, front: false });
+  wheels.push({ mesh: wheelMesh, x: wx, y: wr, z: -wz, front: false });
+  return { body, wheels, def };
+};
+
+// Garage build: each car body from its own def. Simple helper for the cache.
+CARS.cache = {};
+CARS.get = function (gl, id) {
+  if (!CARS.cache[id]) {
+    const def = CARS.DEFS.find(d => d.id === id);
+    CARS.cache[id] = CARS.build(gl, def);
+  }
+  return CARS.cache[id];
+};
+
+;
+/* scenery.js */
+// Scenery: terrain, road, trees, rocks, buildings, props, water and collision list.
+'use strict';
+const SC = {};
+
+// Collision objects: {type:'circle'|'box', x,z,r, solid:'rock'|'tree'|'bush'|'post'|'building'|'hay'|'fence', hp}
+SC.colliders = [];
+
+SC.build = function (gl) {
+  const rnd = W.rng(7);
+  const C = W.C;
+  const L = C.len;
+
+  // ---- Terrain grid (ground around route) ----
+  const terrain = new R.Mesh();
+  const G = 240, S = 40; // grid size and cell size (m)
+  for (let gx = -G; gx < G; gx++) for (let gz = -G; gz < G; gz++) {
+    const x0 = gx*S/4 + 0, z0 = gz*S/4 + 0;
+    // quads of 10m
+    const x1 = x0 + S/4, z1 = z0 + S/4;
+    const y00 = W.groundY(x0, z0), y10 = W.groundY(x1, z0), y11 = W.groundY(x1, z1), y01 = W.groundY(x0, z1);
+    // colour: grass with variation; lake area sand/water
+    const cx = (x0+x1)/2, cz = (z0+z1)/2;
+    const n = 0.85 + 0.15 * Math.sin(cx*0.07) * Math.cos(cz*0.05);
+    let col = [0.26*n, 0.44*n, 0.15*n];
+    if (W.inLake(cx, cz)) col = [0.30, 0.38, 0.22];
+    // darker/browner on steeper or higher ground
+    const h = (y00+y10+y11+y01)/4;
+    if (h > 14) col = [0.38*n, 0.36*n, 0.2*n];
+    // skip cells exactly on road to avoid z-fight (road sits 0.04 above road height)
+    const pr = W.project(cx, cz);
+    const onRoad = Math.abs(pr.lat) < W.ROAD_HALF + W.SHOULDER + 0.5;
+    if (onRoad) {
+      // road cells are still needed for continuity under shoulder; draw slightly lower
+      col = [0.30*n, 0.40*n, 0.18*n];
+    }
+    terrain.quad([x0, y00, z0], [x0, y01, z1], [x1, y11, z1], [x1, y10, z0], col);
+  }
+  // lake water
+  const lk = W.LAKE;
+  const water = new R.Mesh();
+  const LS = 48;
+  for (let i = 0; i < LS; i++) for (let j = 0; j < LS; j++) {
+    const a = (i/LS)*Math.PI*2, b = ((i+1)/LS)*Math.PI*2;
+    const r0 = (j/LS)*lk.r, r1 = ((j+1)/LS)*lk.r;
+    const p = (ang, r) => [lk.x + Math.cos(ang)*r, lk.y, lk.z + Math.sin(ang)*r];
+    const c = [0.14, 0.42, 0.62];
+    water.quad(p(a, r0), p(b, r0), p(b, r1), p(a, r1), c);
+  }
+  // Lake shore sand rim
+  for (let i = 0; i < 64; i++) {
+    const a0 = i/64*Math.PI*2, a1 = (i+1)/64*Math.PI*2;
+    const p = (ang, r, y) => [lk.x+Math.cos(ang)*r, y, lk.z+Math.sin(ang)*r];
+    terrain.quad(p(a0,lk.r,lk.y+0.02), p(a1,lk.r,lk.y+0.02), p(a1,lk.r+6,lk.y+0.4), p(a0,lk.r+6,lk.y+0.4), [0.7,0.65,0.45]);
+  }
+
+  // ---- Road ----
+  const road = new R.Mesh();
+  W.buildRoad(road);
+
+  // ---- Props ----
+  const props = new R.Mesh();   // static, opaque solid props
+  const foliage = new R.Mesh(); // trees and bushes (sway)
+  const rocks = new R.Mesh();
+  const misc = new R.Mesh();    // fences, poles etc.
+
+  const colliders = SC.colliders;
+  const addCirc = (x, z, r, kind, hp) => colliders.push({ x, z, r, kind, hp: hp || 0, alive: true });
+
+  // Sample route positions and place trees/rocks with a clearance from road.
+  const roadClear = W.ROAD_HALF + W.SHOULDER + 2.2;
+  let placed = 0;
+  const tryPlace = (x, z, minClear) => {
+    const pr = W.project(x, z);
+    if (Math.abs(pr.lat) < minClear) return false;
+    if (W.inLake(x, z)) return false;
+    return true;
+  };
+
+  // Trees (layered conifers and broadleaves)
+  for (let k = 0; k < 900; k++) {
+    const s = rnd() * L;
+    const p = W.at(s);
+    const side = rnd() < 0.5 ? -1 : 1;
+    const off = roadClear + 2 + rnd()*70;
+    const nx = -p.tz, nz = p.tx;
+    const x = p.x + nx*off*side, z = p.z + nz*off*side;
+    if (W.inLake(x, z)) continue;
+    if (Math.hypot(x - 420, z + 1330) < 200) continue;
+    const y = W.groundY(x, z);
+    const pr = W.project(x, z);
+    if (Math.abs(pr.lat) < roadClear) continue;
+    const kind = rnd();
+    const sc = 0.8 + rnd()*0.8;
+    if (kind < 0.55) SC.conifer(foliage, x, y, z, sc, rnd, colliders, rnd);
+    else SC.broadleaf(foliage, x, y, z, sc, rnd, colliders, rnd);
+    placed++;
+  }
+  // Bushes and hedgerows (compressing foliage)
+  for (let k = 0; k < 1200; k++) {
+    const s = rnd() * L;
+    const p = W.at(s);
+    const side = rnd() < 0.5 ? -1 : 1;
+    const off = W.ROAD_HALF + W.SHOULDER + 0.6 + rnd()*30;
+    const x = p.x + (-p.tz)*off*side, z = p.z + p.tx*off*side;
+    if (W.inLake(x, z)) continue;
+    const y = W.groundY(x, z);
+    SC.bush(foliage, x, y, z, 0.7 + rnd()*0.8, rnd, colliders);
+  }
+  // Wildflowers and grass tufts are cosmetic; add a few tall grass clumps
+  for (let k = 0; k < 800; k++) {
+    const s = rnd()*L;
+    const p = W.at(s);
+    const off = W.ROAD_HALF + W.SHOULDER + 0.5 + rnd()*12;
+    const side = rnd() < 0.5 ? -1 : 1;
+    const x = p.x + (-p.tz)*off*side, z = p.z + p.tx*off*side;
+    if (W.inLake(x, z)) continue;
+    SC.grassTuft(foliage, x, W.groundY(x,z), z, rnd);
+  }
+
+  // Rocks (solid, bounce) - gorge region benefits; scatter everywhere sparsely
+  for (let k = 0; k < 200; k++) {
+    const s = rnd() * L;
+    const p = W.at(s);
+    const side = rnd() < 0.5 ? -1 : 1;
+    const off = W.ROAD_HALF + W.SHOULDER + 1.5 + rnd()*40;
+    const x = p.x + (-p.tz)*off*side, z = p.z + p.tx*off*side;
+    if (W.inLake(x, z)) continue;
+    const y = W.groundY(x, z);
+    SC.boulder(rocks, x, y, z, 0.8 + rnd()*1.6, rnd, colliders);
+  }
+
+  // ---- Landmarks at specific route positions ----
+  SC.landmarks(props, misc, colliders, rnd);
+
+  // Finish area: vista, barrier, distant hills. Sky closes horizon via fog.
+  SC.finish(props, misc, colliders);
+
+  // Build all
+  SC.meshes = {
+    terrain: terrain.build(gl), water: water.build(gl), road: road.build(gl),
+    props: props.build(gl), foliage: foliage.build(gl), rocks: rocks.build(gl), misc: misc.build(gl),
+  };
+  SC.foliageCount = foliage.v.length;
+  return SC.meshes;
+};
+
+// ---- Primitives ----
+SC.conifer = function (m, x, y, z, s, rnd, colliders) {
+  // trunk
+  m.cylinder([x, y + 1.2*s, z], 0.16*s, 1.2*s, [0.32, 0.22, 0.12], 6);
+  // layered cones (dark green)
+  const g = [0.10 + rnd()*0.05, 0.28 + rnd()*0.08, 0.12];
+  for (let i = 0; i < 3; i++) {
+    const yy = y + (2.0 + i*1.1)*s;
+    const rr = (2.1 - i*0.5)*s;
+    m.cone([x, yy, z], rr, 1.3*s, [g[0]*(1-i*0.08), g[1]*(1-i*0.06), g[2]], 9, 0.35);
+  }
+  colliders.push({ x, z, r: 0.5*s, kind: 'tree', hp: 0, alive: true });
+};
+SC.broadleaf = function (m, x, y, z, s, rnd, colliders) {
+  m.cylinder([x, y + 1.4*s, z], 0.2*s, 1.4*s, [0.36, 0.26, 0.15], 6);
+  const g = [0.24 + rnd()*0.1, 0.46 + rnd()*0.12, 0.16];
+  m.ellipsoid([x, y + 3.2*s, z], [2.0*s, 1.8*s, 2.0*s], g, 8, 6, 0.5);
+  m.ellipsoid([x + 0.6*s, y + 3.9*s, z - 0.3*s], [1.2*s, 1.0*s, 1.2*s], [g[0]*1.1, g[1]*1.05, g[2]], 7, 5, 0.5);
+  colliders.push({ x, z, r: 0.5*s, kind: 'tree', hp: 0, alive: true });
+};
+SC.bush = function (m, x, y, z, s, rnd, colliders) {
+  const g = [0.22 + rnd()*0.08, 0.40 + rnd()*0.1, 0.15];
+  m.ellipsoid([x, y + 0.6*s, z], [1.0*s, 0.7*s, 1.0*s], g, 6, 4, 0.8);
+  // occasional flower dots
+  if (rnd() < 0.5) m.ellipsoid([x + 0.4*s, y + 0.9*s, z], [0.2*s, 0.2*s, 0.2*s], [0.95, 0.7, 0.85], 4, 3);
+  colliders.push({ x, z, r: 0.9*s, kind: 'bush', hp: 0, alive: true });
+};
+SC.grassTuft = function (m, x, y, z, rnd) {
+  const g = [0.45 + rnd()*0.1, 0.55, 0.25];
+  for (let i = 0; i < 3; i++) {
+    const ox = (rnd()-0.5)*0.4, oz = (rnd()-0.5)*0.4;
+    m.cone([x+ox, y+0.45, z+oz], 0.08, 0.45, g, 3, 1.0);
+  }
+};
+SC.boulder = function (m, x, y, z, s, rnd, colliders) {
+  const c = [0.45 + rnd()*0.1, 0.43 + rnd()*0.08, 0.40];
+  m.ellipsoid([x, y + 0.6*s, z], [1.3*s, 0.9*s, 1.2*s], c, 7, 5, 0);
+  colliders.push({ x, z, r: 1.1*s, kind: 'rock', hp: 0, alive: true });
+};
+
+// Landmarks: half-timbered houses, barns, silos, church, hay bales, fences, poles, reflectors
+SC.landmarks = function (props, misc, colliders, rnd) {
+  // Hay bales in farmland (f 0.18..0.34)
+  for (let k = 0; k < 40; k++) {
+    const s = W.C.len * (0.18 + rnd()*0.16);
+    const p = W.at(s);
+    const side = rnd() < 0.5 ? -1 : 1;
+    const off = W.ROAD_HALF + W.SHOULDER + 3 + rnd()*10;
+    const x = p.x + (-p.tz)*off*side, z = p.z + p.tx*off*side;
+    const y = W.groundY(x, z);
+    SC.hayBale(props, x, y, z, rnd, colliders);
+  }
+  // Fence lines along farm side
+  for (let s = W.C.len*0.2; s < W.C.len*0.32; s += 5) {
+    const p = W.at(s);
+    const side = 1;
+    const off = W.ROAD_HALF + W.SHOULDER + 1.8;
+    const x = p.x + (-p.tz)*off*side, z = p.z + p.tx*off*side;
+    SC.fencePost(misc, x, W.groundY(x,z), z, colliders);
+    if (s + 2.5 < W.C.len*0.32) {
+      const p2 = W.at(s+2.5);
+      const x2 = p2.x + (-p2.tz)*off*side, z2 = p2.z + p2.tx*off*side;
+      SC.fenceRail(misc, x, W.groundY(x,z), z, x2, W.groundY(x2,z2), z2);
+    }
+  }
+  // Utility poles + reflector posts along road
+  for (let s = 40; s < W.C.len; s += 60) {
+    const p = W.at(s);
+    const x = p.x + (-p.tz)*(W.ROAD_HALF+W.SHOULDER+1.2), z = p.z + p.tx*(W.ROAD_HALF+W.SHOULDER+1.2);
+    SC.reflector(misc, x, W.groundY(x,z), z, colliders);
+  }
+  for (let s = 100; s < W.C.len - 100; s += 180) {
+    const p = W.at(s);
+    const side = rnd() < 0.5 ? -1 : 1;
+    const x = p.x + (-p.tz)*(W.ROAD_HALF+W.SHOULDER+2.5)*side, z = p.z + p.tx*(W.ROAD_HALF+W.SHOULDER+2.5)*side;
+    SC.utilityPole(misc, x, W.groundY(x,z), z, colliders);
+  }
+  // Village: half-timbered houses + church around ~0.42 of route
+  const vs = W.C.len * 0.42;
+  const vp = W.at(vs);
+  for (let i = 0; i < 6; i++) {
+    const side = i % 2 ? 1 : -1;
+    const along = (i - 2.5) * 18;
+    const p = W.at(vs + along);
+    const off = W.ROAD_HALF + W.SHOULDER + 9;
+    const x = p.x + (-p.tz)*off*side, z = p.z + p.tx*off*side;
+    SC.house(props, x, W.groundY(x,z), z, rnd, colliders, side);
+  }
+  // Church with spire
+  const cp = W.at(vs + 80);
+  const cx = cp.x + (-cp.tz)*(W.ROAD_HALF+W.SHOULDER+16), cz = cp.z + cp.tx*(W.ROAD_HALF+W.SHOULDER+16);
+  SC.church(props, cx, W.groundY(cx,cz), cz, colliders);
+  // Barns and silos in farmland
+  for (let i = 0; i < 4; i++) {
+    const s = W.C.len*(0.22 + i*0.03);
+    const p = W.at(s);
+    const side = i % 2 ? 1 : -1;
+    const off = W.ROAD_HALF + W.SHOULDER + 18;
+    const x = p.x + (-p.tz)*off*side, z = p.z + p.tx*off*side;
+    SC.barn(props, x, W.groundY(x,z), z, colliders);
+    SC.silo(props, x + 10, W.groundY(x+10,z), z, colliders);
+  }
+  // Gorge: canyon walls (rock stacks)
+  for (let s = W.C.len*0.52; s < W.C.len*0.68; s += 14) {
+    const p = W.at(s);
+    for (const side of [-1, 1]) {
+      const off = W.ROAD_HALF + W.SHOULDER + 4 + rnd()*2;
+      const x = p.x + (-p.tz)*off*side, z = p.z + p.tx*off*side;
+      SC.rockWall(props, x, W.groundY(x,z), z, rnd, colliders);
+    }
+  }
+  // Jetty at lake
+  SC.jetty(props, colliders);
+  // Stone walls along the village road
+  for (let s = W.C.len*0.40; s < W.C.len*0.44; s += 4) {
+    const p = W.at(s);
+    const off = W.ROAD_HALF + W.SHOULDER + 1.4;
+    const x = p.x + (-p.tz)*off, z = p.z + p.tx*off;
+    SC.stoneWall(misc, x, W.groundY(x,z), z, colliders, p);
+  }
+};
+
+SC.hayBale = function (m, x, y, z, rnd, colliders) {
+  const c = [0.85, 0.72, 0.30];
+  m.cylinder([x, y + 0.6, z], 0.6, 0.6, c, 8);
+  m.box([x, y + 0.6, z], [0.05, 0.05, 0.05], [0.6,0.5,0.2]); // hay
+  colliders.push({ x, z, r: 0.7, kind: 'hay', hp: 1, alive: true });
+};
+SC.fencePost = function (m, x, y, z, colliders) {
+  m.box([x, y+0.6, z], [0.06, 0.6, 0.06], [0.45, 0.32, 0.18]);
+  colliders.push({ x, z, r: 0.12, kind: 'fence', hp: 1, alive: true });
+};
+SC.fenceRail = function (m, x1, y1, z1, x2, y2, z2) {
+  const mx = (x1+x2)/2, my = (y1+y2)/2+0.6, mz = (z1+z2)/2;
+  const dx = x2-x1, dz = z2-z1, L = Math.hypot(dx,dz);
+  m.box([mx, my, mz], [Math.abs(dz)/2+0.02, 0.05, Math.abs(dx)/2+0.02], [0.5,0.36,0.22]);
+  m.box([mx, my-0.3, mz], [Math.abs(dz)/2+0.02, 0.05, Math.abs(dx)/2+0.02], [0.5,0.36,0.22]);
+};
+SC.reflector = function (m, x, y, z, colliders) {
+  m.box([x, y+0.5, z], [0.04, 0.5, 0.04], [0.9,0.9,0.9]);
+  m.box([x, y+0.85, z], [0.08, 0.08, 0.02], [0.95,0.2,0.1]);
+  colliders.push({ x, z, r: 0.2, kind: 'post', hp: 1, alive: true });
+};
+SC.utilityPole = function (m, x, y, z, colliders) {
+  m.cylinder([x, y+4, z], 0.14, 4, [0.35,0.25,0.15], 6);
+  m.box([x, y+7.5, z], [1.0, 0.06, 0.06], [0.3,0.22,0.12]);
+  colliders.push({ x, z, r: 0.3, kind: 'post', hp: 0, alive: true });
+};
+SC.house = function (m, x, y, z, rnd, colliders, side) {
+  const w = 5, d = 4.5, h = 3.2;
+  const wall = [0.92, 0.88, 0.80];
+  const beam = [0.30, 0.20, 0.12];
+  m.box([x, y+h/2, z], [w/2, h/2, d/2], wall);
+  // half-timbering beams on front face
+  for (const bx of [-1.5, 0, 1.5]) m.box([x+bx, y+h/2, z+d/2+0.02], [0.05, h/2, 0.04], beam);
+  m.box([x, y+h*0.6, z+d/2+0.02], [w/2, 0.05, 0.04], beam);
+  // roof (gable): two sloped quads
+  const ry = y + h + 1.6;
+  m.quad([x-w/2-0.3, y+h, z-d/2-0.3], [x+w/2+0.3, y+h, z-d/2-0.3], [x, ry, z-d/2-0.3], [x-w/2-0.3, y+h, z-d/2-0.3], [0.5,0.2,0.15]);
+  m.quad([x-w/2-0.3, y+h, z+d/2+0.3], [x-w/2-0.3, y+h, z-d/2-0.3], [x, ry, z], [x, ry, z+d/2+0.3], [0.55,0.25,0.18]);
+  m.quad([x+w/2+0.3, y+h, z-d/2-0.3], [x+w/2+0.3, y+h, z+d/2+0.3], [x, ry, z+d/2+0.3], [x, ry, z], [0.55,0.25,0.18]);
+  // windows
+  for (const wx of [-1.6, 1.6]) m.box([x+wx, y+1.8, z+d/2+0.03], [0.5, 0.45, 0.03], [0.15, 0.25, 0.35]);
+  // door
+  m.box([x, y+1.0, z+d/2+0.03], [0.5, 0.9, 0.04], [0.35,0.22,0.12]);
+  colliders.push({ x, z, r: 3.2, kind: 'building', hp: 0, alive: true });
+};
+SC.church = function (m, x, y, z, colliders) {
+  const wall = [0.9, 0.86, 0.78];
+  m.box([x, y+3.5, z], [3, 3.5, 5], wall);
+  // spire
+  m.cone([x, y+10.5, z], 1.4, 3.5, [0.35, 0.36, 0.42], 8);
+  m.box([x, y+7.5, z], [1.4, 1.2, 1.4], wall);
+  // windows
+  m.box([x, y+4.5, z+5.02], [0.8, 1.4, 0.04], [0.2, 0.3, 0.45]);
+  colliders.push({ x, z, r: 4, kind: 'building', hp: 0, alive: true });
+};
+SC.barn = function (m, x, y, z, colliders) {
+  m.box([x, y+2.5, z], [4, 2.5, 3.5], [0.62, 0.2, 0.16]);
+  m.quad([x-4.3, y+5, z-3.8], [x+4.3, y+5, z-3.8], [x, y+7.4, z-3.8], [x-4.3, y+5, z-3.8], [0.4,0.3,0.25]);
+  m.quad([x-4.3, y+5, z+3.8], [x-4.3, y+5, z-3.8], [x, y+7.4, z], [x, y+7.4, z+3.8], [0.4,0.3,0.25]);
+  m.quad([x+4.3, y+5, z-3.8], [x+4.3, y+5, z+3.8], [x, y+7.4, z+3.8], [x, y+7.4, z], [0.4,0.3,0.25]);
+  colliders.push({ x, z, r: 4.5, kind: 'building', hp: 0, alive: true });
+};
+SC.silo = function (m, x, y, z, colliders) {
+  m.cylinder([x, y+4, z], 1.6, 4, [0.78, 0.78, 0.74], 10);
+  m.cone([x, y+8.5, z], 1.8, 1.0, [0.5,0.5,0.55], 10);
+  colliders.push({ x, z, r: 1.8, kind: 'building', hp: 0, alive: true });
+};
+SC.rockWall = function (m, x, y, z, rnd, colliders) {
+  const s = 2 + rnd()*2.5;
+  m.ellipsoid([x, y + s*0.8, z], [s*1.1, s*1.2, s*0.9], [0.5+rnd()*0.1, 0.46, 0.4], 7, 5, 0);
+  colliders.push({ x, z, r: s*0.9, kind: 'rock', hp: 0, alive: true });
+};
+SC.stoneWall = function (m, x, y, z, colliders, p) {
+  m.box([x, y+0.5, z], [0.4, 0.5, 2.0], [0.55,0.52,0.48]);
+  colliders.push({ x, z, r: 1.0, kind: 'building', hp: 0, alive: true });
+};
+SC.jetty = function (m, colliders) {
+  const lk = W.LAKE;
+  const x = lk.x - lk.r + 6, z = lk.z;
+  m.box([x+10, lk.y+0.4, z], [10, 0.25, 1.8], [0.5,0.36,0.2]);
+  for (let i = 0; i < 6; i++) m.cylinder([x+i*4, lk.y-0.4, z-1.4], 0.12, 0.8, [0.3,0.2,0.1], 5);
+};
+SC.finish = function (props, misc, colliders) {
+  // End-of-course barrier at route end: a wall of barrier boxes
+  const end = W.at(W.C.len);
+  const yy = W.groundY(end.x, end.z);
+  for (let i = -6; i <= 6; i++) {
+    const x = end.x + end.tz*i*1.5*0 + i*1.8*end.tx;
+    const z = end.z + i*1.8*end.tz;
+    misc.box([x, yy+0.5, z], [0.9, 0.5, 0.15], [0.85, 0.85, 0.85]);
+    misc.box([x, yy+0.55, z], [0.9, 0.06, 0.16], [0.85, 0.18, 0.12]);
+  }
+  colliders.push({ x: end.x, z: end.z, r: 12, kind: 'barrier', hp: 0, alive: true, barrier: true, tx: end.tx, tz: end.tz });
+  // Belvedere overlook: a stone platform with railings
+  const bx = end.x + end.tz*0, bz = end.z;
+  misc.box([bx + 6, yy+0.6, bz + 8], [5, 0.5, 4], [0.7, 0.66, 0.6]);
+};
+
+;
+/* game.js */
+// Game: state machine (menu / countdown / race / finished), physics, AI, camera, HUD, input, audio.
+'use strict';
+const G = {};
+
+G.DIFF = {
+  rookie: { name: 'Rookie', aiSpeed: 0.78, aiRand: 0.04 },
+  club:   { name: 'Club',   aiSpeed: 0.90, aiRand: 0.06 },
+  pro:    { name: 'Pro',    aiSpeed: 1.00, aiRand: 0.08 },
+};
+G.AI_DEF = ['ducktail', 'supercar', 'widebody'];
+
+// ---- Storage (guarded) ----
+G.store = {
+  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
+};
+G.loadPrefs = function () {
+  let best = null, diff = 'club';
+  try { best = parseFloat(G.store.get('route2000.best')) || null; } catch (e) {}
+  try { diff = G.store.get('route2000.diff') || 'club'; } catch (e) {}
+  return { best, diff: G.DIFF[diff] ? diff : 'club' };
+};
+
+// ---- Physics for one car ----
+// car state: x,z,yaw,vx,vz (world), speed, steer angle, wheel spin, y (height), pitch/roll visuals
+G.makeCar = function (def, x, z, yaw) {
+  return {
+    def, x, z, yaw, vx: 0, vz: 0, y: 0, wheelSpin: 0, steer: 0,
+    s: 0, lap: 0, finished: false, finishT: 0, rpm: 0, gear: 1, speed: 0,
+    onRoad: true, offRoadK: 0, inWater: false, pitch: 0, roll: 0, rollV: 0,
+    yawRate: 0, hits: 0, lastHitT: 0, crash: 0, throttle: 0, brake: 0,
+  };
+};
+
+// Derived car parameters from def stats
+G.carParams = function (def) {
+  const st = def.stats;
+  return {
+    maxSpeed: def.maxSpeed,      // m/s-ish units (display in km/h = v*3.6 ... we scale)
+    accel: 9 * def.accelK * def.power,
+    grip: 0.55 + 0.45 * st.grip,
+    steerRate: 2.4 * def.steerK,
+    brakeDecel: 28,
+    drag: 0.07,
+  };
+};
+
+// Step one car. inp: {throttle, brake, steer(-1..1), handbrake}. dt seconds.
+G.stepCar = function (c, inp, dt, opts) {
+  const p = c.params || (c.params = G.carParams(c.def));
+  const fwdx = Math.sin(c.yaw), fwdz = Math.cos(c.yaw);
+  // project velocity into forward / lateral
+  let fv = c.vx*fwdx + c.vz*fwdz;      // forward speed
+  let lv = c.vx*fwdz - c.vz*fwdx;      // lateral speed (right of car = (cos, -sin)? defined below)
+  // Surface factors
+  const surf = opts.surf; // {drag, grip, speedCap}
+  const maxV = p.maxSpeed * surf.speedCap * (opts.aiMul || 1);
+  // throttle & brakes
+  let accel = 0;
+  if (inp.throttle > 0) accel += p.accel * inp.throttle * Math.max(0.15, 1 - Math.abs(fv) / (maxV*1.05));
+  if (inp.brake > 0) {
+    if (fv > 0.5) accel -= p.brakeDecel * inp.brake;
+    else accel -= p.accel * 0.6 * inp.brake; // reverse
+  }
+  fv += accel * dt;
+  // rolling/air drag and surface drag
+  fv -= fv * (0.03 + surf.drag) * dt;
+  if (Math.abs(fv) < 0.05 && inp.throttle === 0 && inp.brake === 0) fv *= 0.9;
+  fv = Math.max(-maxV*0.25, Math.min(maxV, fv));
+
+  // steering: speed-sensitive
+  const sp = Math.abs(fv);
+  const steerMax = 0.62 * (1 / (1 + sp * 0.018));
+  const steerTarget = inp.steer * steerMax;
+  c.steer += (steerTarget - c.steer) * Math.min(1, 10 * dt);
+  // yaw rate from steering, with direction sign flipped when reversing
+  const rate = p.steerRate * (sp / (1 + sp*0.05)) * Math.sign(fv || 1) * (c.steer / (steerMax||1));
+  c.yawRate += (rate - c.yawRate) * Math.min(1, 8 * dt);
+  c.yaw += c.yawRate * dt * (0.6 + 0.4 * Math.min(1, sp / 6));
+
+  // lateral grip (friction), handbrake reduces grip on rear
+  const grip = p.grip * surf.grip * (inp.handbrake ? 0.25 : 1);
+  lv *= Math.exp(-grip * 8 * dt);
+  // handbrake induces yaw kick
+  if (inp.handbrake && sp > 4) c.yawRate += (inp.steer * 0.8) * dt * 3;
+
+  // recompose world velocity (forward dir fwd=(sin,cos), lateral dir = (cos, -sin))
+  const nfwdx = Math.sin(c.yaw), nfwdz = Math.cos(c.yaw);
+  const rx = Math.cos(c.yaw), rz = -Math.sin(c.yaw);
+  c.vx = nfwdx*fv + rx*lv;
+  c.vz = nfwdz*fv + rz*lv;
+  c.speed = Math.hypot(c.vx, c.vz);
+  c.fv = fv;
+  c.lv = lv;
+  c.x += c.vx * dt;
+  c.z += c.vz * dt;
+  c.wheelSpin += fv * dt / p.wheelR;
+  return c;
+};
+
+// Engine RPM and gear approximations for display
+G.rpmFromSpeed = function (speed) {
+  const g = [0, 12, 22, 33, 46, 60, 75];
+  let gear = 1;
+  for (let i = 1; i < g.length; i++) if (speed >= g[i-1]) gear = i;
+  const lo = g[gear-1] || 0, hi = g[gear] || 90;
+  const rpm = 900 + 6000 * Math.min(1, Math.max(0, (speed - lo) / Math.max(1, hi - lo)));
+  return { gear, rpm: Math.round(rpm) };
+};
+
+window.G = G;
+
+;
+/* audio.js */
+// Web Audio: synthesized engine, tyre, wind, collisions, countryside ambience. No audio files.
+'use strict';
+(function () {
+  const AU = {};
+  let ctx = null, master = null, muted = false;
+  let engine = null, wind = null, ambience = null, tyre = null;
+
+  function noiseBuf(c, sec) {
+    const b = c.createBuffer(1, c.sampleRate * sec, c.sampleRate);
+    const d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+
+  AU.init = function () {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = muted ? 0 : 0.6;
+      master.connect(ctx.destination);
+      // Engine: two detuned sawtooth/square oscillators through lowpass
+      const eg = ctx.createGain(); eg.gain.value = 0;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+      const o1 = ctx.createOscillator(); o1.type = 'sawtooth';
+      const o2 = ctx.createOscillator(); o2.type = 'square';
+      const g1 = ctx.createGain(); g1.gain.value = 0.12;
+      const g2 = ctx.createGain(); g2.gain.value = 0.06;
+      o1.connect(g1); o2.connect(g2); g1.connect(lp); g2.connect(lp); lp.connect(eg); eg.connect(master);
+      o1.start(); o2.start();
+      engine = { o1, o2, eg, lp };
+      // Wind / noise bed
+      const ns = ctx.createBufferSource(); ns.buffer = noiseBuf(ctx, 2); ns.loop = true;
+      const wf = ctx.createBiquadFilter(); wf.type = 'bandpass'; wf.frequency.value = 500; wf.Q.value = 0.7;
+      const wg = ctx.createGain(); wg.gain.value = 0.05;
+      ns.connect(wf); wf.connect(wg); wg.connect(master); ns.start();
+      wind = { ns, wf, wg };
+      // Tyre/road noise
+      const tn = ctx.createBufferSource(); tn.buffer = noiseBuf(ctx, 2); tn.loop = true;
+      const tf = ctx.createBiquadFilter(); tf.type = 'highpass'; tf.frequency.value = 1400;
+      const tg = ctx.createGain(); tg.gain.value = 0;
+      tn.connect(tf); tf.connect(tg); tg.connect(master); tn.start();
+      tyre = { tn, tf, tg };
+      // Countryside ambience: gentle breeze plus birdsong chirp scheduler
+      AU.ambient();
+    } catch (e) { ctx = null; }
+  };
+
+  AU.setMuted = function (m) {
+    muted = m;
+    if (master) master.gain.value = m ? 0 : 0.6;
+  };
+
+  // Called each frame from game: throttle 0..1, rpm, slip 0..1, offroad 0..1, speed
+  AU.update = function (throttle, speed, slip, offroad) {
+    if (!ctx || !engine) return;
+    const t = ctx.currentTime;
+    const f = 40 + speed * 3.2 + throttle * 30;
+    engine.o1.frequency.setTargetAtTime(f, t, 0.05);
+    engine.o2.frequency.setTargetAtTime(f * 0.5, t, 0.05);
+    engine.lp.frequency.setTargetAtTime(500 + throttle * 1200, t, 0.1);
+    engine.eg.gain.setTargetAtTime(0.10 + throttle * 0.12, t, 0.05);
+    tyre.tg.gain.setTargetAtTime(Math.min(0.5, speed * 0.01 + slip * 0.4 + offroad * 0.2), t, 0.1);
+    wind.wg.gain.setTargetAtTime(0.03 + speed * 0.0015, t, 0.3);
+  };
+
+  AU.thud = function (v) {
+    if (!ctx || muted) return;
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(35, t + 0.25);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.7 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.32);
+  };
+
+  AU.rustle = function (v) {
+    if (!ctx || muted) return;
+    const t = ctx.currentTime;
+    const s = ctx.createBufferSource(); s.buffer = noiseBuf(ctx, 0.5);
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2500;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.25 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 0.45);
+  };
+
+  AU.shift = function () {
+    if (!ctx || muted) return;
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = 180;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.13);
+  };
+
+  // Countryside ambience: breeze + birds on a timer
+  AU.ambient = function () {
+    if (!ctx) return;
+    const bird = () => {
+      if (!ctx || muted) { setTimeout(bird, 2000); return; }
+      const t = ctx.currentTime;
+      const n = 2 + Math.floor(Math.random()*4);
+      for (let i = 0; i < n; i++) {
+        const o = ctx.createOscillator(); o.type = 'sine';
+        const f0 = 2200 + Math.random()*1200;
+        o.frequency.setValueAtTime(f0, t + i*0.12);
+        o.frequency.exponentialRampToValueAtTime(f0*1.3, t + i*0.12 + 0.05);
+        o.frequency.exponentialRampToValueAtTime(f0*0.9, t + i*0.12 + 0.09);
+        const g = ctx.createGain(); g.gain.setValueAtTime(0, t + i*0.12);
+        g.gain.linearRampToValueAtTime(0.05, t + i*0.12 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i*0.12 + 0.11);
+        o.connect(g); g.connect(master); o.start(t + i*0.12); o.stop(t + i*0.12 + 0.12);
+      }
+      setTimeout(bird, 2500 + Math.random()*4000);
+    };
+    setTimeout(bird, 1500);
+  };
+
+  window.AU = AU;
+})();
+
+;
+/* main.js */
+// Route 2000 - main application: setup, game loop, race logic, HUD, input.
+'use strict';
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // ---------- Toast ----------
+  function toast(msg) {
+    const t = $('toast');
+    if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  window.addEventListener('error', (e) => { try { toast('Error: ' + (e.message || 'unknown')); } catch (_) {} });
+
+  // ---------- Quality / WebGL detection ----------
+  const params = new URLSearchParams(location.search);
+  function detectLowFx(gl) {
+    if (params.has('lowfx')) return true;
+    if (params.has('hq')) return false;
+    try {
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const r = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      if (/swiftshader|llvmpipe|software/i.test(String(r))) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  // ---------- Setup canvas and renderer ----------
+  const canvas = $('gl');
+  let rend = null, lowfx = false;
+  try {
+    rend = new R.Renderer(canvas, { lowfx: false });
+  } catch (e) {
+    const m = $('nogl'); if (m) m.style.display = 'flex';
+    throw e;
+  }
+  const gl = rend.gl;
+  lowfx = detectLowFx(gl);
+  const pr = parseFloat(params.get('pr')) || (lowfx ? 0.75 : Math.min(1.5, window.devicePixelRatio || 1));
+  G.lowfx = lowfx;
+
+  function resize() {
+    const w = Math.floor(window.innerWidth * pr), h = Math.floor(window.innerHeight * pr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // ---------- World ----------
+  W.init();
+  SC.build(gl);
+  const M = SC.meshes;
+  const carCache = {};
+  function carFor(id) {
+    if (!carCache[id]) carCache[id] = CARS.get(gl, id);
+    return carCache[id];
+  }
+
+  // ---------- Sky ----------
+  // Clear colour uses sky gradient approximated; fog colour matches horizon.
+  const SKY = [0.55, 0.78, 0.95];
+  const FOG = [0.70, 0.84, 0.94];
+
+  // ---------- Game state ----------
+  const prefs = G.loadPrefs();
+  const state = {
+    mode: 'menu',        // menu | countdown | race | finished | paused
+    diff: prefs.diff,
+    carId: 'vantage',
+    best: prefs.best,
+    t: 0, countdown: 3.0, goT: 0,
+    player: null, ais: [], results: null,
+    cam: 'chase', camPos: [0, 5, -10], camTgt: [0, 1, 0],
+    shake: 0, muted: false,
+    pos: 1,
+  };
+
+  function startRace(carId) {
+    const start = W.at(0);
+    const p = G.makeCar(carFor(carId).def, start.x, start.z, Math.atan2(start.tx, start.tz));
+    p.y = W.groundY(p.x, p.z);
+    p.isPlayer = true; p.label = 'You';
+    state.player = p;
+    state.ais = [];
+    const ids = G.AI_DEF.slice();
+    for (let i = 0; i < 3; i++) {
+      const id = ids[i];
+      const off = (i + 1) * 9;
+      const pos = W.at(-off);
+      const ai = G.makeCar(carFor(id).def, start.x - start.tx*off + (i%2?2:-2)*start.tz, start.z - start.tz*off - (i%2?2:-2)*start.tx, Math.atan2(start.tx, start.tz));
+      ai.isAI = true; ai.label = ['Vaux', 'Brigand', 'Ostra'][i];
+      ai.ai = { lane: (i % 2 ? 1 : -1) * 1.2, aggr: 0.4 + i*0.1 };
+      ai.color = carFor(id).def.color;
+      ai.carId = id;
+      state.ais.push(ai);
+    }
+    state.mode = 'countdown';
+    state.countdown = 3.2;
+    state.t = 0;
+    state.results = null;
+    state.finished = false;
+    hideOverlays();
+    setHud(true);
+    sfx.start && sfx.start();
+  }
+
+  // ---------- Input ----------
+  const keys = {};
+  const touch = { throttle: 0, brake: 0, steer: 0, handbrake: false };
+  window.addEventListener('keydown', (e) => {
+    keys[e.code] = true;
+    if (e.code === 'KeyC' && state.mode === 'race') { state.cam = state.cam === 'chase' ? 'close' : state.cam === 'close' ? 'hood' : 'chase'; }
+    if (e.code === 'KeyM') toggleMute();
+    if (e.code === 'Escape') togglePause();
+    if (e.code === 'KeyR' && state.mode === 'race') resetCar();
+    if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
+  });
+  window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+  function readInput() {
+    const throttle = (keys.KeyW || keys.ArrowUp ? 1 : 0) + touch.throttle;
+    const brake = (keys.KeyS || keys.ArrowDown ? 1 : 0) + touch.brake;
+    const steer = clamp((keys.KeyA || keys.ArrowLeft ? -1 : 0) + (keys.KeyD || keys.ArrowRight ? 1 : 0) + touch.steer, -1, 1);
+    const handbrake = !!(keys.Space) || touch.handbrake;
+    return { throttle: clamp(throttle, 0, 1), brake: clamp(brake, 0, 1), steer, handbrake };
+  }
+
+  function resetCar() {
+    const p = state.player;
+    if (!p) return;
+    // find nearest road position
+    const pr = W.project(p.x, p.z);
+    const s = Math.max(0, pr.dist - 2);
+    const at = W.at(s);
+    p.x = at.x; p.z = at.z; p.yaw = Math.atan2(at.tx, at.tz);
+    p.vx = p.vz = 0; p.yawRate = 0; p.steer = 0;
+    p.y = W.groundY(p.x, p.z);
+    toast('Reset to road');
+  }
+
+  // ---------- Pause / mute ----------
+  function togglePause() {
+    if (state.mode === 'race' || state.mode === 'countdown') { state.mode = 'paused'; $('pause').classList.add('show'); }
+    else if (state.mode === 'paused') { state.mode = state.countdown > 0 ? 'countdown' : 'race'; $('pause').classList.remove('show'); }
+  }
+  function toggleMute() {
+    state.muted = !state.muted;
+    if (window.AU) AU.setMuted(state.muted);
+    toast(state.muted ? 'Muted' : 'Sound on');
+  }
+
+  // ---------- Overlays ----------
+  function hideOverlays() {
+    $('menu').classList.add('hidden');
+    $('results').classList.remove('show');
+    $('pause').classList.remove('show');
+  }
+  function setHud(on) { $('hud').classList.toggle('show', on); $('touch').classList.toggle('show', on); }
+
+  // ---------- Garage / menu UI ----------
+  function buildMenu() {
+    const grid = $('cars');
+    grid.innerHTML = '';
+    for (const def of CARS.DEFS) {
+      const card = document.createElement('div');
+      card.className = 'car' + (def.id === state.carId ? ' sel' : '');
+      const bar = (v) => `<div class="bar"><i style="width:${Math.round(v*100)}%"></i></div>`;
+      card.innerHTML = `<div class="nm">${def.name}</div><div class="tag">${def.tag}</div>
+        <div class="st"><span>Top</span>${bar(def.stats.top)}<span>Accel</span>${bar(def.stats.accel)}<span>Grip</span>${bar(def.stats.grip)}</div>
+        <div class="desc">${def.desc}</div>`;
+      card.onclick = () => { state.carId = def.id; buildMenu(); };
+      grid.appendChild(card);
+    }
+    const pills = $('diffs');
+    pills.innerHTML = '';
+    for (const k of Object.keys(G.DIFF)) {
+      const b = document.createElement('button');
+      b.className = 'pill' + (state.diff === k ? ' sel' : '');
+      b.textContent = G.DIFF[k].name;
+      b.onclick = () => { state.diff = k; G.store.set('route2000.diff', k); buildMenu(); };
+      pills.appendChild(b);
+    }
+    $('best').textContent = state.best ? fmtTime(state.best) : '--:--.---';
+    $('menu').classList.remove('hidden');
+  }
+  function fmtTime(t) {
+    if (t == null || !isFinite(t)) return '--:--.---';
+    const m = Math.floor(t/60), s = (t%60);
+    return `${String(m).padStart(2,'0')}:${s.toFixed(2).padStart(5,'0')}`;
+  }
+
+  $('start').onclick = () => { ensureAudio(); startRace(state.carId); };
+  $('again').onclick = () => { ensureAudio(); startRace(state.carId); };
+  $('garage').onclick = () => { hideOverlays(); setHud(false); state.mode = 'menu'; buildMenu(); };
+  $('resume').onclick = () => togglePause();
+  $('pausegarage').onclick = () => { $('pause').classList.remove('show'); setHud(false); state.mode = 'menu'; buildMenu(); };
+  $('mutebtn').onclick = toggleMute;
+  $('camb').onclick = () => { state.cam = state.cam === 'chase' ? 'close' : state.cam === 'close' ? 'hood' : 'chase'; };
+  $('resetb').onclick = () => resetCar();
+  $('pausebtn').onclick = () => togglePause();
+
+  // Touch controls
+  function bindHold(id, fn) {
+    const el = $(id); if (!el) return;
+    const on = (e) => { e.preventDefault(); fn(true); };
+    const off = (e) => { e.preventDefault(); fn(false); };
+    el.addEventListener('touchstart', on, { passive: false });
+    el.addEventListener('touchend', off, { passive: false });
+    el.addEventListener('touchcancel', off, { passive: false });
+    el.addEventListener('mousedown', on);
+    el.addEventListener('mouseup', off);
+    el.addEventListener('mouseleave', off);
+  }
+  bindHold('tgas', (v) => touch.throttle = v ? 1 : 0);
+  bindHold('tbrk', (v) => touch.brake = v ? 1 : 0);
+  bindHold('thb', (v) => touch.handbrake = v);
+  bindHold('tleft', (v) => touch.steer = v ? -1 : (touch.steer < 0 ? 0 : touch.steer));
+  bindHold('tright', (v) => touch.steer = v ? 1 : (touch.steer > 0 ? 0 : touch.steer));
+
+  // ---------- Audio (lazy, after gesture) ----------
+  let sfx = {};
+  function ensureAudio() { if (window.AU) AU.init(); }
+
+  // ---------- Race logic ----------
+  function updateAI(ai, dt, player) {
+    // Target: follow route at lane offset, speed by difficulty
+    const dif = G.DIFF[state.diff];
+    const pr = W.project(ai.x, ai.z);
+    const look = W.at(pr.dist + 14);
+    // desired speed = base * diff, slower into corners
+    const curv = Math.abs(W.at(pr.dist + 25).tx * pr.tz - W.at(pr.dist + 25).tz * pr.tx);
+    const base = G.carParams(ai.def).maxSpeed * dif.aiSpeed * (0.82 + 0.18*(ai.ai.aggr));
+    const target = base * (1 - curv * 2.2);
+    const laneOff = ai.ai.lane + Math.sin(state.t*0.5 + ai.ai.aggr*6) * 0.8;
+    const tx = look.x - look.tz*laneOff * 0, tz = look.z;
+    // steer towards lane target
+    const lx = look.x + (-look.tz)*laneOff, lz = look.z + look.tx*laneOff;
+    const dx = lx - ai.x, dz = lz - ai.z;
+    const desired = Math.atan2(dx, dz);
+    let d = desired - ai.yaw;
+    while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU;
+    const steer = clamp(d * 2.4, -1, 1);
+    // avoidance from player
+    if (player) {
+      const ex = player.x - ai.x, ez = player.z - ai.z, ed = Math.hypot(ex, ez);
+      if (ed < 9 && ed > 0.1) {
+        const relF = ex*Math.sin(ai.yaw) + ez*Math.cos(ai.yaw);
+        if (relF > 0 && relF < 9) {
+          ai.ai.lane += (ex*Math.cos(ai.yaw) - ez*Math.sin(ai.yaw) > 0 ? -1 : 1) * dt * 0.8;
+        }
+      }
+    }
+    ai.ai.lane = clamp(ai.ai.lane, -3.2, 3.2);
+    const sp = Math.hypot(ai.vx, ai.vz);
+    const throttle = sp < target ? 1 : 0.0;
+    const brake = sp > target * 1.05 ? 1 : 0;
+    G.stepCar(ai, { throttle, brake, steer, handbrake: false }, dt, { surf: SURF.road, aiMul: dif.aiSpeed });
+  }
+
+  const SURF = {
+    road: { drag: 0, grip: 1.0, speedCap: 1.0 },
+    grass: { drag: 0.6, grip: 0.55, speedCap: 0.6 },
+    water: { drag: 2.0, grip: 0.3, speedCap: 0.25 },
+  };
+
+  function surfaceAt(c) {
+    const pr = W.project(c.x, c.z);
+    if (W.inLake(c.x, c.z) && c.y < W.LAKE.y + 0.5) return SURF.water;
+    const off = Math.abs(pr.lat);
+    if (off < W.ROAD_HALF) return SURF.road;
+    if (off < W.ROAD_HALF + W.SHOULDER) return { drag: 0.15, grip: 0.9, speedCap: 0.9 };
+    return SURF.grass;
+  }
+
+  // Collide a car with scenery colliders (circle). Pushes out, reduces speed.
+  function collideWorld(c, dt) {
+    for (const k of SC.colliders) {
+      if (!k.alive) continue;
+      const dx = c.x - k.x, dz = c.z - k.z;
+      const d = Math.hypot(dx, dz), R0 = k.r + 1.1;
+      if (d >= R0 || d < 0.001) continue;
+      const nx = dx/d, nz = dz/d;
+      // push out
+      const pen = R0 - d;
+      c.x += nx*pen; c.z += nz*pen;
+      const vn = c.vx*nx + c.vz*nz;
+      if (vn < 0) {
+        const hard = -vn;
+        const restitution = (k.kind === 'rock' || k.kind === 'building') ? 0.45 : 0.1;
+        c.vx -= (1 + restitution) * vn * nx;
+        c.vz -= (1 + restitution) * vn * nz;
+        if (hard > 3) {
+          if (k.kind === 'rock' || k.kind === 'building') { thud(hard); shake(0.6); spawnDust(c.x, c.z, 4); }
+          else if (k.kind === 'tree' || k.kind === 'bush') { leaves(hard); shake(0.2); }
+          else if (k.kind === 'hay' || k.kind === 'post' || k.kind === 'fence') { knock(hard); k.alive = k.kind === 'hay' ? false : k.alive; }
+        }
+        c.hits++;
+        // foliage slows heavily
+        if (k.kind === 'tree' || k.kind === 'bush') { c.vx *= 0.8; c.vz *= 0.8; }
+      }
+      if (k.barrier) { c.x -= nx*0.5; c.z -= nz*0.5; }
+    }
+  }
+
+  // Car-car collision (AI <-> player and AI <-> AI)
+  function collideCars(a, b) {
+    const dx = a.x - b.x, dz = a.z - b.z, d = Math.hypot(dx, dz), R0 = 2.4;
+    if (d >= R0 || d < 0.001) return;
+    const nx = dx/d, nz = dz/d;
+    const pen = (R0 - d) * 0.5;
+    a.x += nx*pen; a.z += nz*pen; b.x -= nx*pen; b.z -= nz*pen;
+    const rvn = (a.vx-b.vx)*nx + (a.vz-b.vz)*nz;
+    if (rvn < 0) {
+      const j = -rvn * 0.7;
+      a.vx += nx*j*0.5; a.vz += nz*j*0.5; b.vx -= nx*j*0.5; b.vz -= nz*j*0.5;
+      a.yawRate += (Math.random()-0.5) * 0.8; b.yawRate -= (Math.random()-0.5) * 0.8;
+      if (-rvn > 2) { thud(-rvn); shake(0.5); }
+    }
+  }
+
+  // ---------- Effects ----------
+  function thud(v) { if (window.AU) AU.thud(clamp(v/12, 0.1, 1)); }
+  function leaves(v) { if (window.AU) AU.rustle(clamp(v/10, 0.1, 1)); }
+  function knock(v) { if (window.AU) AU.thud(0.3); }
+  function spawnDust(x, z, n) { /* particles handled in render */ }
+  function shake(a) { state.shake = Math.min(1, state.shake + a); }
+
+  // ---------- Camera ----------
+  function updateCamera(dt) {
+    const c = state.player;
+    const yaw = c.yaw;
+    const fx = Math.sin(yaw), fz = Math.cos(yaw);
+    let dist, height, look;
+    if (state.cam === 'chase') { dist = 9.5; height = 3.6; look = 1.2; }
+    else if (state.cam === 'close') { dist = 6.2; height = 2.3; look = 1.0; }
+    else { dist = -0.9; height = 1.25; look = 1.0; }
+    const tgt = [c.x - fx*dist, c.y + height, c.z - fz*dist];
+    const k = 1 - Math.exp(-dt * 6);
+    state.camPos[0] += (tgt[0] - state.camPos[0]) * k;
+    state.camPos[1] += (tgt[1] - state.camPos[1]) * k;
+    state.camPos[2] += (tgt[2] - state.camPos[2]) * k;
+    const lookAt = [c.x + fx*(state.cam === 'hood' ? 8 : 4), c.y + look, c.z + fz*(state.cam === 'hood' ? 8 : 4)];
+    state.camTgt = lookAt;
+  }
+
+  // ---------- Rendering ----------
+  let timeSeconds = 0;
+  function render(dt, t) {
+    resize();
+    gl.clearColor(SKY[0], SKY[1], SKY[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const aspect = canvas.width / canvas.height;
+    const fovBase = state.cam === 'hood' ? 1.1 : 1.0;
+    const shakeX = (Math.random()-0.5) * state.shake * 0.4;
+    const shakeY = (Math.random()-0.5) * state.shake * 0.4;
+    state.shake *= Math.exp(-dt*3.5);
+    const eye = [state.camPos[0]+shakeX, state.camPos[1]+shakeY, state.camPos[2]];
+    const view = R.mat4.lookAt(eye, state.camTgt, [0,1,0]);
+    const proj = R.mat4.perspective(fovBase, aspect, 0.4, 2600);
+    const vp = R.mat4.mul(proj, view);
+    gl.useProgram(rend.prog);
+    gl.uniformMatrix4fv(rend.u.uVP, false, vp);
+    gl.uniform3f(rend.u.uCamPos, eye[0], eye[1], eye[2]);
+    gl.uniform1f(rend.u.uTime, t);
+    gl.uniform1f(rend.u.uWind, 1.0);
+    gl.uniform3f(rend.u.uSunDir, 0.45, 0.8, 0.35);
+    gl.uniform3f(rend.u.uFogCol, FOG[0], FOG[1], FOG[2]);
+    gl.uniform1f(rend.u.uAmbient, 0.85);
+    gl.uniform1f(rend.u.uBright, 1.0);
+
+    // Terrain/road/water/props
+    const id = R.mat4.create();
+    draw(M.terrain, id, 0);
+    draw(M.road, id, 0);
+    draw(M.water, id, 0);
+    draw(M.props, id, 0);
+    draw(M.misc, id, 0);
+    draw(M.rocks, id, 0);
+    draw(M.foliage, id, 0.0);
+
+    // Cars
+    const cars = [state.player, ...state.ais];
+    for (const c of cars) drawCar(c, t);
+  }
+
+  function draw(mesh, m, sway) {
+    if (!mesh || !mesh.count) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buf);
+    const stride = 40;
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, stride, 12);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, stride, 24);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, stride, 36);
+    gl.uniformMatrix4fv(rend.u.uM, false, m);
+    gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+  }
+
+  function drawCar(c, t) {
+    const cc = carFor(c.carId || c.def.id);
+    const pos = [c.x, c.y, c.z];
+    const body = R.mat4.trs([c.x, c.y, c.z], c.yaw, c.pitch || 0, c.roll || 0, 1);
+    draw(cc.body, body, 0);
+    for (const w of cc.wheels) {
+      // wheel local: axle along X, rolling around X. Use spin about axle.
+      const local = R.mat4.trs([w.x, w.y, w.z], w.front ? c.steer * 0.5 : 0, c.wheelSpin, 0, 1);
+      const m = R.mat4.mul(body, local);
+      draw(w.mesh, m, 0);
+    }
+  }
+
+  // ---------- Main loop ----------
+  let last = performance.now();
+  let tAcc = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    tAcc += dt;
+    try {
+      update(dt);
+      render(dt, tAcc);
+      updateHud(dt);
+    } catch (e) {
+      console.error(e);
+      toast('Runtime error: ' + (e && e.message));
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function update(dt) {
+    if (state.mode === 'menu') {
+      // slowly orbit camera over the car model
+      const yawO = tAcc * 0.25;
+      state.camPos = [Math.sin(yawO)*-16, 4.5, Math.cos(yawO)*-16 - 0];
+      state.camTgt = [0, 1.0, 0];
+      // make a fake player for the menu view at route start, so the car stands on the road
+      if (!state.menuCar) state.menuCar = G.makeCar(carFor(state.carId).def, 0, 0, 0);
+      state.menuCar.carId = state.carId;
+      state.menuCar.x = 0; state.menuCar.z = 0; state.menuCar.y = 0; state.menuCar.yaw = 0;
+      state.player = state.menuCar;
+      state.ais = [];
+      updateCameraMenu();
+      return;
+    }
+    if (state.mode === 'paused') return;
+
+    if (state.mode === 'countdown') {
+      state.countdown -= dt;
+      if (state.countdown <= 0) { state.mode = 'race'; state.goT = 0; toast('GO!'); }
+      updateCar(state.player, dt, true);
+      updateCamera(dt);
+      updateAIs(dt);
+      return;
+    }
+    if (state.mode === 'race') {
+      state.t += dt;
+      updateCar(state.player, dt, false);
+      updateAIs(dt);
+      updateCamera(dt);
+      updateProgress();
+      return;
+    }
+    if (state.mode === 'finished') {
+      // coast player to stop then auto-pilot the camera to finish vista
+      state.player.finishT += dt;
+      updateCar(state.player, dt, true);
+      updateAIs(dt);
+      updateCameraFinish(dt);
+      return;
+    }
+  }
+
+  function updateCameraMenu() {
+    const c = state.player;
+    if (!c) return;
+    const k = 1;
+    state.camPos[0] = state.camPos[0];
+    state.camPos[1] = state.camPos[1];
+  }
+  function updateCameraFinish(dt) {
+    // slow orbit above the lake vista
+    const yaw = state.finishYaw || (state.finishYaw = 0);
+    const r = 40, cx = W.LAKE.x, cz = W.LAKE.z;
+    const ang = state.finishAng = (state.finishAng || 0) + dt * 0.04;
+    state.camPos = [cx + Math.cos(ang)*r, 14, cz + Math.sin(ang)*r];
+    state.camTgt = [cx, 2, cz];
+  }
+
+  function updateCar(c, dt, frozen) {
+    if (!c) return;
+    const inp = frozen ? { throttle: 0, brake: 0, steer: 0, handbrake: false } : readInput();
+    if (state.mode === 'finished' || (state.mode === 'countdown' && !frozen)) { /* no-op */ }
+    // Countdown: car is held
+    if (state.mode === 'countdown') { c.vx = c.vz = 0; c.yawRate = 0; }
+    const surf = surfaceAt(c);
+    G.stepCar(c, inp, dt, { surf });
+    collideWorld(c, dt);
+    // ground height
+    c.y = W.groundY(c.x, c.z);
+    // lake: sink and trap
+    if (W.inLake(c.x, c.z) && c.y < W.LAKE.y + 0.1) c.inWater = true; else c.inWater = false;
+    // lap progress
+    const pr = W.project(c.x, c.z);
+    if (!c.progress) c.progress = 0;
+    c.s = pr.dist;
+    // finish detection: passed near route end
+    if (!c.finished && state.mode === 'race' && c.s >= W.C.len - 6) {
+      c.finished = true; c.finishTime = state.t;
+      finishRace();
+    }
+    // pitch/roll visual (roll with lateral speed)
+    c.roll = clamp(-(c.lv || 0) * 0.02, -0.12, 0.12);
+    c.pitch = clamp((c.fv || 0) * 0.0, -0.1, 0.1);
+    // wheel spin rate
+  }
+
+  function updateAIs(dt) {
+    for (const ai of state.ais) {
+      if (ai.finished) { G.stepCar(ai, {throttle:0,brake:1,steer:0,handbrake:false}, dt, {surf: SURF.road}); continue; }
+      updateAI(ai, dt, state.player);
+      collideWorld(ai, dt);
+      ai.y = W.groundY(ai.x, ai.z);
+      const pr = W.project(ai.x, ai.z); ai.s = pr.dist;
+      if (ai.s >= W.C.len - 6 && !ai.finished) { ai.finished = true; ai.finishTime = state.t; }
+    }
+    // car-car collisions
+    const cars = [state.player, ...state.ais];
+    for (let i = 0; i < cars.length; i++) for (let j = i+1; j < cars.length; j++) collideCars(cars[i], cars[j]);
+  }
+
+  function updateProgress() {
+    // positions: higher s is ahead
+    const all = [state.player, ...state.ais];
+    const sorted = all.slice().sort((a,b) => b.s - a.s);
+    state.pos = sorted.indexOf(state.player) + 1;
+  }
+
+  function finishRace() {
+    state.mode = 'finished';
+    const t = state.player.finishTime;
+    const isBest = state.best == null || t < state.best;
+    if (isBest) { state.best = t; G.store.set('route2000.best', String(t)); }
+    state.results = { time: t, pos: state.pos, best: isBest, car: carFor(state.carId).def.name };
+    // show results after a short delay
+    setTimeout(() => showResults(), 1400);
+  }
+
+  function showResults() {
+    const r = state.results;
+    const posTxt = ['1st','2nd','3rd','4th'][r.pos-1] || (r.pos+'th');
+    $('rpos').textContent = posTxt;
+    $('rtime').textContent = fmtTime(r.time);
+    $('rcar').textContent = r.car;
+    $('rbest').textContent = r.best ? 'NEW BEST!' : 'Best ' + fmtTime(state.best);
+    $('results').classList.add('show');
+  }
+
+  // ---------- HUD ----------
+  let hudT = 0;
+  function updateHud(dt) {
+    if (state.mode !== 'race' && state.mode !== 'countdown' && state.mode !== 'finished') return;
+    const c = state.player;
+    if (!c) return;
+    const kmh = Math.round(c.speed * 3.6 * 1.5); // display scaling
+    $('spd').textContent = kmh;
+    const rp = G.rpmFromSpeed(c.speed);
+    $('gear').textContent = rp.gear;
+    $('rpm').textContent = rp.rpm;
+    $('rpmbar').style.width = Math.round((rp.rpm / 6900) * 100) + '%';
+    $('time').textContent = fmtTime(state.t);
+    $('best').textContent = state.best ? fmtTime(state.best) : '--:--.---';
+    $('posn').textContent = state.pos + '/4';
+    $('sec').textContent = W.sectionName(c.s || 0);
+    $('prog').style.width = Math.round(clamp((c.s||0)/W.C.len, 0, 1) * 100) + '%';
+    const cd = $('cd');
+    if (state.mode === 'countdown') {
+      const n = Math.ceil(state.countdown);
+      cd.textContent = n > 0 ? String(n) : 'GO!';
+      cd.classList.add('show');
+    } else cd.classList.remove('show');
+  }
+
+  // ---------- Startup ----------
+  buildMenu();
+  setHud(false);
+  $('menu').classList.remove('hidden');
+  requestAnimationFrame((n) => { last = n; requestAnimationFrame(frame); });
+  if (!window.AU) window.AU = null;
+  window.__route2000 = { state, startRace, toast };
+})();
+</script>
+</body>
+</html>

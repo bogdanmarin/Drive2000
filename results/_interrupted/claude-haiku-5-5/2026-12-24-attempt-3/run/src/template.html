@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Route 2000</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<noscript><div class="nogl show"><p>Route 2000 needs JavaScript enabled to run.</p></div></noscript>
+<div id="nogl" class="nogl"><div><h2>WebGL unavailable</h2><p>Route 2000 needs WebGL. Please enable hardware acceleration or try another browser.</p></div></div>
+
+<!-- Garage / menu -->
+<div id="menu" class="overlay">
+  <div class="menu-panel">
+    <header class="brand">
+      <div class="brand-title">ROUTE 2000</div>
+      <div class="brand-sub">Point-to-point road racing · Normandie-style country run</div>
+    </header>
+    <section>
+      <h3>Garage</h3>
+      <div id="cars" class="cars"></div>
+      <div id="menu-carname" class="car-note"></div>
+    </section>
+    <section class="row">
+      <div>
+        <h3>Difficulty</h3>
+        <div id="diffs" class="pills"></div>
+      </div>
+      <div class="menu-best" id="menu-best"></div>
+    </section>
+    <div class="actions">
+      <button id="btn-start" class="btn primary">START RACE</button>
+      <button id="btn-help" class="btn">Controls</button>
+    </div>
+    <div class="hint">Keyboard: W/↑ throttle · S/↓ brake · A/D steer · Space handbrake · C camera · R reset · M mute · Esc pause<br>
+    Touch: on-screen steering, gas, brake, handbrake. Pick a car, choose a difficulty, then start.</div>
+  </div>
+</div>
+
+<div id="help" class="help">
+  <div class="help-panel">
+    <h3>Controls</h3>
+    <table>
+      <tr><td>W / ↑</td><td>Throttle</td></tr>
+      <tr><td>S / ↓</td><td>Brake / reverse</td></tr>
+      <tr><td>A / D or ← / →</td><td>Steer</td></tr>
+      <tr><td>Space</td><td>Handbrake</td></tr>
+      <tr><td>C</td><td>Camera (chase / close / bonnet)</td></tr>
+      <tr><td>R</td><td>Reset to road</td></tr>
+      <tr><td>M</td><td>Mute</td></tr>
+      <tr><td>Esc</td><td>Pause</td></tr>
+    </table>
+    <p>Touch: use the on-screen pedals and steering buttons. Reset, camera and sound buttons sit above them.</p>
+    <button class="btn" onclick="document.getElementById('help').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<!-- Race HUD -->
+<div id="hud" class="hud">
+  <div class="hud-top">
+    <div class="hud-block">
+      <div class="lbl">TIME</div><div id="hud-time" class="val time">00:00.00</div>
+      <div class="lbl">BEST</div><div id="hud-best" class="val small">--:--</div>
+    </div>
+    <div class="hud-block center">
+      <div id="hud-section" class="section">Forest Lane</div>
+      <div class="progress"><div id="hud-progress" class="bar"></div></div>
+    </div>
+    <div class="hud-block right">
+      <div class="lbl">POS</div><div id="hud-pos" class="val pos">1st / 5</div>
+      <canvas id="minimap" class="minimap" width="180" height="180"></canvas>
+    </div>
+  </div>
+  <div class="hud-bottom">
+    <div class="speedo">
+      <div id="hud-speed" class="speed">0</div><div class="unit">km/h</div>
+    </div>
+    <div class="gear-box"><div class="lbl">GEAR</div><div id="hud-gear" class="gear">N</div></div>
+    <div class="rpm"><div id="rpm-fill" class="rpm-fill"></div></div>
+  </div>
+  <div id="hud-off" class="warn">OFF ROAD</div>
+  <div id="hud-water" class="warn water">IN WATER — press R to reset</div>
+  <div class="hud-side">
+    <button id="btn-cam" class="btn small">Cam</button>
+    <button id="btn-reset" class="btn small">Reset</button>
+    <button id="btn-mute" class="btn small">Sound</button>
+    <button id="btn-pause" class="btn small">Pause</button>
+    <span id="lowfx-badge" class="badge"></span>
+  </div>
+</div>
+
+<div id="countdown" class="countdown"></div>
+<div id="toast" class="toast"></div>
+
+<!-- Pause -->
+<div id="pause" class="overlay pause">
+  <div class="menu-panel small">
+    <h3>Paused</h3>
+    <div class="actions column">
+      <button id="btn-resume" class="btn primary">Resume</button>
+      <button id="btn-restart" class="btn">Restart race</button>
+      <button id="btn-quit" class="btn">Back to garage</button>
+    </div>
+  </div>
+</div>
+
+<!-- Results -->
+<div id="results" class="results">
+  <div class="results-panel">
+    <div class="results-title">FINISH</div>
+    <div id="res-pos" class="res-pos">1st of 5</div>
+    <div id="res-time" class="res-time">00:00.00</div>
+    <div id="res-best" class="res-best">NEW BEST!</div>
+    <div id="res-car" class="res-car"></div>
+    <div class="actions">
+      <button id="btn-retry" class="btn primary">Race again</button>
+      <button id="btn-garage" class="btn">Garage</button>
+    </div>
+  </div>
+</div>
+
+<!-- Touch controls -->
+<div id="mobile" class="mobile">
+  <div class="mob-left">
+    <button id="t-left" class="pad">◀</button>
+    <button id="t-right" class="pad">▶</button>
+  </div>
+  <div class="mob-mid">
+    <button id="t-reset" class="chip">Reset</button>
+    <button id="t-cam" class="chip">Cam</button>
+    <button id="t-mute" class="chip">Mute</button>
+    <button id="t-pause" class="chip">Pause</button>
+  </div>
+  <div class="mob-right">
+    <button id="t-hand" class="pad hand">HB</button>
+    <button id="t-brake" class="pad brake">BRAKE</button>
+    <button id="t-gas" class="pad gas">GAS</button>
+  </div>
+</div>
+
+<script>/*__JS__*/</script>
+</body>
+</html>

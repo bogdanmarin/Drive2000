@@ -1,0 +1,17 @@
+{
+  "slug": "claude-haiku-5-5",
+  "attempt": 5,
+  "status": "interrupted",
+  "archivedAt": "2026-12-24T10:29:03.447Z",
+  "reason": "provider content filter",
+  "agentExit": 1,
+  "agentSignal": null,
+  "elapsedSeconds": 261,
+  "costBeforeUsd": 0.296757,
+  "costUsd": 0.342229,
+  "attemptCostUsd": 0.045472,
+  "archive": "results/_interrupted/claude-haiku-5-5/2026-12-24-attempt-5",
+  "log": "agent.log",
+  "run": "run",
+  "note": "Provider content filter at 261s / $0.05 while checking visuals and frame rate after a working build; partial deliverable retained for transparency, not a scored result."
+}

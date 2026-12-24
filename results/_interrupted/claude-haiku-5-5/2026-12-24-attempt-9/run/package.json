@@ -1,0 +1,15 @@
+{
+  "name": "route-2000",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Route 2000 - browser point-to-point racing game",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.0"
+  }
+}

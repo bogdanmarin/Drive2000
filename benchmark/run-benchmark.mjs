@@ -20,7 +20,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSy
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
-import { defaultConfig, getRunCost, checkStartGuard, checkStopGuard, isFreeRoute, utcDayKey, nextUtcMidnightIso, isFreeLimitText } from './budget.mjs';
+import { defaultConfig, getRunCost, checkStartGuard, checkStopGuard, isFreeRoute, utcDayKey, nextUtcMidnightIso, isFreeLimitText, providerInterruptionReason } from './budget.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const configPath = join(root, 'benchmark', 'models.json');
@@ -50,7 +50,8 @@ Options:
   --work <dir>       Work directory (default: $BENCH_WORK_DIR or <tmp>/route2000-bench)
   --only <slugs>     Comma-separated run slugs to process
   --timeout <sec>    Override per-agent timeout (default: 2400)
-  --attempts <n>     Attempts when no game is delivered (free routes use 1; paid routes use config/flag)
+  --attempts <n>     Normal attempts when no game is delivered (free routes use 1; paid routes use config/flag)
+  --interruption-retries <n>  Paid retries after a provider interruption (default: 2; never used for free routes)
   --rescore          Re-evaluate existing results without re-running agents
   --skip-evaluate    Run/copy agents only, do not score
   --no-publish       Do not refresh website data after each run
@@ -62,11 +63,14 @@ Run conditions:
   Free routes: one attempt per model per UTC day; stop immediately on HTTP 429 /
   FreeUsageLimitError and pause remaining free routes until the UTC day resets.
   Paid routes: metered from local session cost, stopped at the $5.00 cap, and
-  never started as an automatic fallback for a free route.
+  never started as an automatic fallback for a free route. A provider
+  interruption before timeout or budget is archived, not scored; paid routes get
+  up to two clean retries within the remaining cap, while free routes wait for UTC reset.
 
 Environment:
   BENCH_WORK_DIR     Default work directory (use a disk-backed path, not a tiny /tmp)
   BENCH_MAX_ATTEMPTS Default attempts for empty runs
+  BENCH_INTERRUPTION_RETRIES  Default paid retries after provider interruption
   OPENCODE_BIN       opencode executable (default: opencode)
   BENCH_PUBLISH_ARGS Extra arguments passed to publish.mjs
 `);
@@ -85,6 +89,7 @@ const constraints = {
 };
 const budgetUsd = Number(constraints.budgetUsdPerRun ?? 5);
 const maxAttempts = Math.max(1, Number(args.attempts || process.env.BENCH_MAX_ATTEMPTS || constraints.maxAttempts || 2));
+const interruptionRetries = Math.max(0, Number(args['interruption-retries'] ?? process.env.BENCH_INTERRUPTION_RETRIES ?? constraints.interruptionRetries ?? 2));
 const timeoutSeconds = Number(args.timeout || config.timeoutSeconds || constraints.wallClockSeconds || 2400);
 
 function selectedRuns() {
@@ -215,6 +220,55 @@ function copyDirFiltered(src, dest) {
     }
   }
   walk(src, dest, 0);
+}
+
+function archiveRoot(slug) {
+  return join(workDir, 'archive', slug);
+}
+
+function readArchivedInterrupted(slug) {
+  const dir = archiveRoot(slug);
+  if (!existsSync(dir)) return [];
+  let entries = [];
+  try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return []; }
+  return entries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => readJson(join(dir, entry.name, 'attempt.json'), null))
+    .filter(Boolean)
+    .sort((a, b) => String(a.archivedAt || '').localeCompare(String(b.archivedAt || '')) || Number(a.attempt || 0) - Number(b.attempt || 0));
+}
+
+function archiveInterruptedAttempt(run, attempt, outcome) {
+  const slug = run.slug;
+  const filenameStamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const dir = join(archiveRoot(slug), `${filenameStamp}-attempt-${attempt}`);
+  mkdirSync(dir, { recursive: true });
+  if (outcome.runDir && existsSync(outcome.runDir)) copyDirFiltered(outcome.runDir, join(dir, 'run'));
+  const logPath = join(logsDir, `${slug}.log`);
+  if (existsSync(logPath)) cpSync(logPath, join(dir, 'agent.log'));
+  const briefPath = join(logsDir, `${slug}-brief.txt`);
+  if (existsSync(briefPath)) cpSync(briefPath, join(dir, 'agent-brief.txt'));
+  const costBeforeUsd = Number(outcome.costBeforeUsd) || 0;
+  const costUsd = Number(outcome.cost?.costUsd) || 0;
+  const info = {
+    slug,
+    attempt,
+    status: 'interrupted',
+    archivedAt: new Date().toISOString(),
+    reason: outcome.interruptionReason || 'provider interruption before timeout or budget stop',
+    agentExit: outcome.result?.code ?? null,
+    agentSignal: outcome.result?.signal || null,
+    elapsedSeconds: Math.round((outcome.result?.elapsedMs || 0) / 1000),
+    costBeforeUsd,
+    costUsd,
+    attemptCostUsd: Math.round((costUsd - costBeforeUsd) * 1e6) / 1e6,
+    archive: relative(root, dir),
+    log: 'agent.log',
+    run: 'run',
+  };
+  writeFileSync(join(dir, 'attempt.json'), JSON.stringify(info, null, 2) + '\n');
+  rmSync(outcome.runDir, { recursive: true, force: true });
+  return { dir, info };
 }
 
 function deliverableInRepo(slug) {
@@ -402,14 +456,25 @@ async function runAgent(run, attempt) {
   writeFileSync(join(logsDir, `${slug}.exit`), `${result.code ?? 'signal:' + result.signal}${exitNote}\n`);
   log(`${slug} agent finished: exit ${result.code}${result.signal ? ` signal ${result.signal}` : ''}${exitNote} in ${Math.round(result.elapsedMs / 1000)}s · cost $${cost.costUsd.toFixed(2)}/$${budgetUsd.toFixed(2)}`);
   const game = findGameInRun(runDir);
-  if (game) log(`found deliverable: ${relative(workDir, game.file)} (${Math.round(statSync(game.file).size / 1024)} KB)`);
   const logText = existsSync(logPath) ? readFileSync(logPath, 'utf8').slice(-300000) : '';
   const rateLimited = result.stopCode === 'free-limit' || result.stopCode === 'rate-limit' || isFreeLimitText(logText);
+  const failedProcess = result.code !== 0 || !!result.signal;
+  const providerReason = !result.timedOut && !result.stopReason && !rateLimited && failedProcess ? providerInterruptionReason(logText) : null;
+  const interrupted = !result.timedOut && !result.stopReason && !rateLimited && failedProcess;
+  const interruptionReason = interrupted
+    ? (providerReason || `agent process exited ${result.code ?? `signal:${result.signal}`} before timeout or budget stop`)
+    : null;
+  if (game) log(`found ${interrupted ? 'partial ' : ''}deliverable: ${relative(workDir, game.file)} (${Math.round(statSync(game.file).size / 1024)} KB)`);
   if (rateLimited) log(`${slug}: ${freeRoute ? 'free-tier daily request limit' : 'provider rate limit'} reached — pausing without retry`);
+  if (interrupted) log(`${slug}: PROVIDER/AGENT INTERRUPTION — ${interruptionReason}; partial attempt will not be scored`);
   return {
     result, game, runDir,
     cost,
+    costBeforeUsd: spentBefore.costUsd,
+    attemptCostUsd: Math.round((cost.costUsd - spentBefore.costUsd) * 1e6) / 1e6,
     rateLimited,
+    interrupted,
+    interruptionReason,
     guard: { start: startGuard, stop: result.stopReason ? { reason: result.stopReason, code: result.stopCode } : null },
   };
 }
@@ -538,8 +603,8 @@ async function main() {
   try {
     const runs = selectedRuns();
     log(`work dir: ${workDir}`);
-    log(`harness: ${config.harness?.name || 'opencode'} · timeout ${timeoutSeconds}s · attempts ${maxAttempts} · budget $${budgetUsd.toFixed(2)}/run`);
-    log('roster: free and paid routes; free routes: one attempt per model per UTC day and pause on 429 / FreeUsageLimitError; paid routes: metered and stopped at the $5.00 cap, no automatic paid fallback');
+    log(`harness: ${config.harness?.name || 'opencode'} · timeout ${timeoutSeconds}s · attempts ${maxAttempts} · interruption retries ${interruptionRetries} · budget $${budgetUsd.toFixed(2)}/run`);
+    log('roster: free and paid routes; free routes: one attempt per model per UTC day and pause on 429 / FreeUsageLimitError; paid routes: metered and stopped at the $5.00 cap, no automatic paid fallback; provider-interrupted attempts are archived, not scored');
     const results = [];
     for (let index = 0; index < runs.length; index++) {
       const run = runs[index];
@@ -614,11 +679,18 @@ async function main() {
         runInfo.freeRoute = free;
         game = { ...game, runDir: workRunDir };
         runInfo.agentExit = readJson(join(logsDir, `${slug}.exit.json`), null) || undefined;
+        const adoptedHistory = readArchivedInterrupted(slug);
+        if (adoptedHistory.length) runInfo.interruptedAttempts = adoptedHistory;
       } else {
         let delivered = null;
         let paused = null;
-        const attemptsForRun = free ? 1 : maxAttempts;
-        for (let attempt = 1; attempt <= attemptsForRun && !delivered; attempt++) {
+        let normalUsed = 0;
+        let interruptionUsed = 0;
+        const normalAttempts = free ? 1 : maxAttempts;
+        const interruptionBudget = free ? 0 : interruptionRetries;
+        const priorInterruptedCount = readArchivedInterrupted(slug).length;
+        while (!delivered) {
+          const attempt = priorInterruptedCount + normalUsed + interruptionUsed + 1;
           let outcome;
           try {
             outcome = await runAgent(run, attempt);
@@ -630,6 +702,7 @@ async function main() {
             }
             throw err;
           }
+          const interruptedAttempts = readArchivedInterrupted(slug);
           runInfo = {
             attempts: attempt,
             agentExit: outcome.result.code,
@@ -639,11 +712,13 @@ async function main() {
             stopCode: outcome.result.stopCode || null,
             elapsedSeconds: Math.round(outcome.result.elapsedMs / 1000),
             costUsd: outcome.cost.costUsd,
+            attemptCostUsd: outcome.attemptCostUsd,
             budgetUsd,
             guard: outcome.guard,
             harness: config.harness?.name || 'opencode',
             freeRoute: free,
             rateLimited: !!outcome.rateLimited,
+            ...(interruptedAttempts.length ? { interruptedAttempts } : {}),
             ...(run.variant ? { variant: run.variant } : {}),
             ...(run.agentNote ? { agentNote: run.agentNote } : {}),
             log: relative(root, join(logsDir, `${slug}.log`)),
@@ -663,8 +738,31 @@ async function main() {
             }
             break;
           }
+          if (outcome.interrupted) {
+            const archived = archiveInterruptedAttempt(run, attempt, outcome);
+            log(`[${index + 1}/${runs.length}] ${slug}: archived interrupted attempt ${attempt} at ${relative(workDir, archived.dir)} (not scored)`);
+            if (free) {
+              const state = readFreeState();
+              const day = freeDayState(state);
+              day.interrupted = { at: new Date().toISOString(), reason: outcome.interruptionReason };
+              writeFreeState(state);
+              paused = new Error(`Provider interruption (${outcome.interruptionReason}); free route is not retried today — resume after ${nextUtcMidnightIso()}`);
+              paused.interrupted = true;
+              break;
+            }
+            if (interruptionUsed < interruptionBudget) {
+              interruptionUsed++;
+              log(`[${index + 1}/${runs.length}] ${slug}: retrying paid route after provider interruption (${interruptionUsed}/${interruptionBudget}) within the same $${budgetUsd.toFixed(2)} cap`);
+              continue;
+            }
+            paused = new Error(`Provider interruption retry limit reached (${outcome.interruptionReason})`);
+            paused.interrupted = true;
+            break;
+          }
+          normalUsed++;
           if (outcome.game) delivered = { ...outcome.game, runDir: outcome.runDir };
           if (outcome.result.stopCode && outcome.result.stopCode !== 'timeout') break;
+          if (!delivered && normalUsed >= normalAttempts) break;
         }
         if (!delivered && paused) {
           const reason = paused.guard?.reason || paused.message;

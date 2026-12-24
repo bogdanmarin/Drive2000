@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Route 2000</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+
+  <!-- MENU / GARAGE -->
+  <section id="menu" class="screen">
+    <div class="menu-inner">
+      <h1>ROUTE <span>2000</span></h1>
+      <p class="sub">Point-to-point sports car rally &middot; Normandie-style country roads</p>
+      <div class="row-label">Select Car</div>
+      <div id="cars" class="cars"></div>
+      <div id="carinfo" class="carinfo"></div>
+      <div class="row-label">Difficulty</div>
+      <div id="diffs" class="pills">
+        <button data-d="rookie">Rookie</button><button data-d="club">Club</button><button data-d="pro">Pro</button>
+      </div>
+      <div class="menu-actions">
+        <button id="startBtn" class="big">START RACE</button>
+      </div>
+      <div class="help">
+        <b>Keys:</b> W/&uarr; throttle &middot; S/&darr; brake/reverse &middot; A/D or &larr;/&rarr; steer &middot; Space handbrake &middot; C camera &middot; R reset &middot; M mute &middot; Esc pause<br>
+        <b>Touch:</b> on-screen pedals and steering appear automatically on touch devices.
+      </div>
+      <div id="best" class="best"></div>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <section id="hud" class="hidden">
+    <div id="hud-tl" class="panel">
+      <div id="pos" class="pos">1/4</div>
+      <div id="sect" class="sect">Forest Lane</div>
+      <div id="timer" class="timer">0:00.00</div>
+      <div id="best2" class="small">Best --</div>
+      <div id="lap" class="small"></div>
+    </div>
+    <div id="hud-br" class="panel gauge">
+      <div class="speed"><span id="spd">0</span><small>km/h</small></div>
+      <div class="rpmbar"><div id="rpm"></div></div>
+      <div class="gear">GEAR <span id="gear">N</span></div>
+    </div>
+    <div id="progress"><div id="progfill"></div></div>
+    <canvas id="minimap" width="150" height="150"></canvas>
+    <div id="countdown" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+    <button id="pauseBtn" class="tbtn" title="Pause (Esc)">II</button>
+    <div id="touch" class="hidden">
+      <div class="tc-left">
+        <button id="tLeft" class="pad">&#9664;</button><button id="tRight" class="pad">&#9654;</button>
+      </div>
+      <div class="tc-mid">
+        <button id="tHand" class="pad small-pad">HB</button>
+        <button id="tCam" class="pad small-pad">CAM</button>
+        <button id="tReset" class="pad small-pad">RST</button>
+        <button id="tMute" class="pad small-pad">SND</button>
+      </div>
+      <div class="tc-right">
+        <button id="tBrake" class="pad">BRK</button><button id="tGas" class="pad gas">GAS</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAUSE -->
+  <section id="pause" class="screen hidden">
+    <div class="card">
+      <h2>PAUSED</h2>
+      <button id="resumeBtn" class="big">RESUME</button>
+      <button id="restartBtn">RESTART RACE</button>
+      <button id="garageBtn">BACK TO GARAGE</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="screen hidden">
+    <div class="card results">
+      <h2 id="resTitle">FINISH</h2>
+      <div id="resBody"></div>
+      <button id="againBtn" class="big">RACE AGAIN</button>
+      <button id="garage2Btn">BACK TO GARAGE</button>
+    </div>
+  </section>
+
+  <div id="fatal" class="hidden">
+    <h2>Route 2000 could not start</h2>
+    <p id="fatalMsg"></p>
+  </div>
+</div>
+<noscript><div class="noscript">Route 2000 needs JavaScript and WebGL to run.</div></noscript>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

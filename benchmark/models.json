@@ -49,7 +49,8 @@
       "pricing": "$0.10 / $0.50 per 1M tokens up to 100K context ($0.50 / $2.50 above)",
       "sources": [
         "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
-        "https://www.anthropic.com/claude-haiku-5-5"
+        "https://www.anthropic.com/claude-haiku-5-5",
+        "https://openrouter.ai/anthropic/claude-haiku-5.5"
       ]
     },
     "deepseek-v4.1-flash-free": {
@@ -287,18 +288,18 @@
       "profile": "claude-haiku-5-5",
       "agent": "Claude Haiku 5.5",
       "run": "v2",
-      "modelId": "opencode-go/claude-haiku-5-5",
+      "modelId": "openrouter/anthropic/claude-haiku-5.5",
       "date": "2026-12-24",
       "proposed": true,
       "freeRoute": false,
       "paid": true,
-      "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, adaptive thinking disabled).",
-      "agentNote": "Adaptive thinking is disabled for this paid Haiku route through the OpenCode provider model option thinking.type=disabled, after two low-effort attempts hit the 32,000-token reasoning length limit with zero output tokens and no files. The route also ends an assistant response at 32,000 output tokens, so write large source files incrementally across several smaller write/edit calls instead of one giant write.",
+      "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, Anthropic Claude Haiku 5.5 via OpenRouter after repeated OpenCode Go gateway content-filter refusals, adaptive thinking disabled).",
+      "agentNote": "Adaptive thinking is disabled for this Haiku run through the provider model option thinking.type=disabled, because adaptive thinking at low effort repeatedly spent the full 32,000-token response on reasoning and returned zero output tokens. Large source files must be written incrementally across several smaller write/edit calls instead of one giant write.",
       "opencodeConfig": {
         "provider": {
-          "opencode-go": {
+          "openrouter": {
             "models": {
-              "claude-haiku-5-5": {
+              "anthropic/claude-haiku-5.5": {
                 "options": {
                   "thinking": {
                     "type": "disabled"
@@ -316,6 +317,7 @@
     "budgetNote": "Per-run safety cap; free routes record $0 API spend, paid routes are metered from local session cost and stopped at the cap.",
     "wallClockSeconds": 2400,
     "maxAttempts": 1,
+    "interruptionRetries": 2,
     "oneAgentAtATime": true,
     "machine": {
       "cpuCores": 2,
@@ -338,7 +340,7 @@
         "opencode/subq-savant-1.4-free"
       ],
       "dailyLimit": "Free-tier daily request limits are enforced by OpenCode Console and are not numerically published; SubQ Savant 1.4 Free has its own daily request limit.",
-      "policy": "One agent at a time. Free routes: one attempt per model per UTC day; stop immediately on rate limit (HTTP 429 / FreeUsageLimitError), record paused and resume after the UTC day resets; never fall back to a paid model. Paid routes: metered from local session cost, stopped at the $5.00 cap, and run as their own scheduled model entries.",
+      "policy": "One agent at a time. Free routes: one attempt per model per UTC day; stop immediately on rate limit (HTTP 429 / FreeUsageLimitError), record paused and resume after the UTC day resets; never fall back to a paid model. Paid routes: metered from local session cost, stopped at the $5.00 cap, and run as their own scheduled model entries. An attempt interrupted before the clock or budget by a provider/content-filter error is archived and never published as a scored result; paid routes get up to two clean retries within the remaining $5.00 cap, while free routes wait for the UTC reset.",
       "judge": "opencode/muse-ember-1.1-free; one audit per result, no retries.",
       "docs": "https://opencode.ai/docs/console/models/"
     },

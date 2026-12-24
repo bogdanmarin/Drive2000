@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Route 2000</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud">
+  <div class="hl">
+    <div class="pos">P<span id="posn">1/4</span></div>
+    <div class="time">TIME <b id="time">00:00.00</b></div>
+    <div class="best">BEST <b id="best">--:--.---</b></div>
+  </div>
+  <div class="hr">
+    <div class="sec" id="sec">Forest Lane</div>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+  <div class="dash">
+    <div class="spd"><b id="spd">0</b><span>km/h</span></div>
+    <div class="gr"><span>GEAR</span><b id="gear">1</b></div>
+    <div class="rpm"><span id="rpm">900</span><div class="rpmbar"><i id="rpmbar"></i></div></div>
+  </div>
+  <div id="cd"></div>
+</div>
+
+<div id="touch">
+  <div class="tl"><button id="tleft" class="tb">◀</button><button id="tright" class="tb">▶</button></div>
+  <div class="tm"><button id="thb" class="tb tsm">HB</button><button id="camb" class="tb tsm">CAM</button><button id="resetb" class="tb tsm">RST</button><button id="mutebtn" class="tb tsm">SND</button><button id="pausebtn" class="tb tsm">II</button></div>
+  <div class="tr"><button id="tbrk" class="tb">BRK</button><button id="tgas" class="tb tgas">GAS</button></div>
+</div>
+
+<div id="menu" class="overlay hidden">
+  <div class="panel wide">
+    <h1>ROUTE <span>2000</span></h1>
+    <div class="sub">A point-to-point drive through the Normandie-style countryside</div>
+    <div class="secl">Choose your car</div>
+    <div id="cars" class="cars"></div>
+    <div class="secl">Difficulty</div>
+    <div id="diffs" class="diffs"></div>
+    <div class="row">
+      <div class="bestbox">Best time <b id="best2">--:--.---</b></div>
+      <button id="start" class="btn">START RACE</button>
+    </div>
+    <div class="help">
+      <b>Keys:</b> W/↑ accel · S/↓ brake/reverse · A/D ←/→ steer · Space handbrake · C camera · R reset · M mute · Esc pause<br>
+      <b>Touch:</b> on-screen steering, GAS, BRK, handbrake and utility buttons
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="overlay">
+  <div class="panel">
+    <h2>PAUSED</h2>
+    <button id="resume" class="btn">RESUME</button>
+    <button id="pausegarage" class="btn ghost">GARAGE</button>
+  </div>
+</div>
+
+<div id="results" class="overlay results">
+  <div class="panel rpanel">
+    <h2>FINISH</h2>
+    <div class="rrow"><span>Position</span><b id="rpos">1st</b></div>
+    <div class="rrow"><span>Time</span><b id="rtime">--</b></div>
+    <div class="rrow"><span>Car</span><b id="rcar">--</b></div>
+    <div id="rbest" class="rbest">--</div>
+    <div class="row">
+      <button id="again" class="btn">RACE AGAIN</button>
+      <button id="garage" class="btn ghost">GARAGE</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="nogl" class="overlay nogl">
+  <div class="panel">
+    <h2>WebGL unavailable</h2>
+    <p>This game needs WebGL. Try a current browser with hardware acceleration enabled.</p>
+  </div>
+</div>
+<noscript><div class="overlay nogl"><div class="panel"><h2>JavaScript required</h2><p>Route 2000 needs JavaScript and WebGL to run.</p></div></div></noscript>
+<script>/*JS*/</script>
+</body>
+</html>

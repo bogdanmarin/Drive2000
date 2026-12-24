@@ -4,7 +4,7 @@ This repository is the public Route 2000 AI-agent game-building benchmark. One *
 
 ## End goal (definition of done)
 
-- Every active model in `benchmark/models.json` (free and paid routes) has a playable standalone result under `results/<slug>/index.html` (or is honestly recorded as paused/failed with the budget/rate-limit reason).
+- Every active model in `benchmark/models.json` (free and paid routes) has a playable standalone result under `results/<slug>/index.html` (or is honestly recorded as paused/failed with the budget/rate-limit/provider-interruption reason).
 - Every completed result has a fresh automated report at `results/<slug>/evaluation/evaluation.json` with a score out of 100, evidence screenshots and a strict vision verdict.
 - Legacy v1 results are removed from the repository and both sites; active paid models run under the same $5.00 per-run cap.
 - Where a result has an after-fix playable build, it is stored separately as `results/<slug>/fixed.html` and linked beside the scored benchmark build; it never replaces or changes the benchmark score.
@@ -54,6 +54,7 @@ The workspace has a **2 GB memory cgroup**, 2 CPUs and a small `/tmp`.
 - Paid models are explicit scheduled entries (for example `opencode-go/claude-haiku-5-5` with `"freeRoute": false`), metered from local session cost and stopped at the $5.00 cap. They are never started as an automatic fallback for a free route.
 - Never print, log, paste or commit API keys, auth files or tokens. Read credentials inside scripts only.
 - If a free run is paused by a free-tier limit, leave remaining free routes pending/paused and report the reason and reset time; paid entries are independent scheduled runs under the cap.
+- An agent attempt interrupted before the 40-minute or $5.00 limit by a provider/content-filter or upstream error, or another non-guard nonzero exit, is archived and **never published or scored as a finished result**. Paid routes get up to two clean retries within the remaining $5.00 cap (`interruptionRetries`, default 2); free routes do not retry the same day—record interrupted/paused and wait for the UTC reset. A run that reaches the wall-clock timeout is completed/scored normally if it left a valid deliverable. Record interrupted attempts and archive paths in metadata.
 - The exact free-tier guard and budget constraints must stay visible on the Drive2000 landing, the Threadrun benchmark page, `README.md` and `CONTRIBUTING.md`.
 
 ## Rule 2: harness is always `opencode`
@@ -72,7 +73,7 @@ Every run is executed headlessly through the `opencode` CLI (`opencode run --mod
 
 - Legacy v1 results are removed from the repository, profiles, site rows and public Threadrun copies.
 - All active models, free and paid, get the same `benchmark/prompt.md` v2, fresh workspace, no seed repository and the opencode harness. Harness notes are operational and never change the task.
-- Active runs are the entries with `"proposed": true` (free routes with `"freeRoute": true`, paid entries with `"freeRoute": false`). Each must end as `completed` with a playable game and score, or honestly paused/failed with the rate-limit or budget reason. Never invent a result. Free routes never get more than one attempt per model within the same UTC day.
+- Active runs are the entries with `"proposed": true` (free routes with `"freeRoute": true`, paid entries with `"freeRoute": false`). Each must end as `completed` with a playable game and score, or honestly paused/failed with the rate-limit or budget reason. Never invent a result. Free routes never get more than one attempt per model within the same UTC day. Provider-interrupted attempts are archived, not scored; paid routes retry up to twice within the remaining cap, free routes wait for the UTC reset.
 - The free-tier guard pauses free routes without retrying when OpenCode returns 429 / `FreeUsageLimitError`; resume remaining free routes after the UTC day resets. Paid entries run independently under the $5.00 cap.
 - Keep after-fix playable builds as separate `results/<slug>/fixed.html` files with notes in `metadata.json`; never edit the scored `index.html` or `evaluation.json` to ship a fix.
 - Model facts (creator, parameters, context, release, license, pricing, source URLs) live in `benchmark/models.json`; use vendor docs/model cards and keep sources attached. Undisclosed stealth models are marked undisclosed, not guessed.
@@ -108,9 +109,9 @@ node benchmark/evaluate.mjs --slug big-pickle --no-judge
 node benchmark/publish.mjs --threadrun /work/threadrun
 ```
 
-Runner behavior: completed and evaluated results are skipped automatically; complete deliverables already in `/work/bench/runs/<slug>/` are adopted; missing runs are launched one at a time; `--rescore` re-evaluates existing games without rerunning agents; `--skip-evaluate` copies without scoring; `--no-publish` skips site sync. Free-route state is kept in `/work/bench/free-tier-state.json`; one attempt per free model per UTC day and stop-on-rate-limit are enforced across restarts; paid entries are metered and stopped at the $5.00 cap without blocking independent paid runs when free routes pause.
+Runner behavior: completed and evaluated results are skipped automatically; complete deliverables already in `/work/bench/runs/<slug>/` are adopted; missing runs are launched one at a time; `--rescore` re-evaluates existing games without rerunning agents; `--skip-evaluate` copies without scoring; `--no-publish` skips site sync. Provider/content-filter or upstream interruptions before timeout/budget are archived under `/work/bench/archive/<slug>/` and never scored; paid routes get up to two clean retries within the remaining cap, free routes wait for UTC reset. Free-route state is kept in `/work/bench/free-tier-state.json`; one attempt per free model per UTC day and stop-on-rate-limit are enforced across restarts; paid entries are metered and stopped at the $5.00 cap without blocking independent paid runs when free routes pause.
 
-Useful env vars: `BENCH_WORK_DIR`, `OPENCODE_BIN`, `PLAYWRIGHT_MODULE` (default `/opt/toolchains/browser/app/node_modules/playwright`), `CHROMIUM_PATH` (default `/opt/toolchains/browser/browsers/chromium-1187/chrome-linux/chrome`), `VISUAL_JUDGE_MODEL` (default `opencode/muse-ember-1.1-free`), `THREADRUN_DIR` (default `/work/threadrun`), `BENCH_MAX_ATTEMPTS`.
+Useful env vars: `BENCH_WORK_DIR`, `OPENCODE_BIN`, `PLAYWRIGHT_MODULE` (default `/opt/toolchains/browser/app/node_modules/playwright`), `CHROMIUM_PATH` (default `/opt/toolchains/browser/browsers/chromium-1187/chrome-linux/chrome`), `VISUAL_JUDGE_MODEL` (default `opencode/muse-ember-1.1-free`), `THREADRUN_DIR` (default `/work/threadrun`), `BENCH_MAX_ATTEMPTS`, `BENCH_INTERRUPTION_RETRIES`.
 
 ### Add or change a proposed model
 

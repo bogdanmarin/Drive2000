@@ -1,0 +1,17 @@
+{
+  "slug": "claude-haiku-5-5",
+  "attempt": 4,
+  "status": "interrupted",
+  "archivedAt": "2026-12-24T10:24:08.292Z",
+  "reason": "adaptive-thinking response exhausted 32,000 reasoning tokens with zero output (finish: length)",
+  "agentExit": 0,
+  "agentSignal": null,
+  "elapsedSeconds": 184,
+  "costBeforeUsd": 0.278084,
+  "costUsd": 0.296757,
+  "attemptCostUsd": 0.018673,
+  "archive": "results/_interrupted/claude-haiku-5-5/2026-12-24-attempt-4",
+  "log": "agent.log",
+  "run": "run",
+  "note": "Adaptive thinking at low effort returned an empty 32k-reasoning-token response; no deliverable. Reverted to thinking.type=disabled for the next attempt."
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "claude-haiku-5-5",
+  "attempt": 2,
+  "status": "interrupted",
+  "archivedAt": "2026-12-24T10:07:35.606Z",
+  "reason": "provider content filter",
+  "agentExit": 1,
+  "agentSignal": null,
+  "elapsedSeconds": 170,
+  "costBeforeUsd": 0.184803,
+  "costUsd": 0.21639,
+  "attemptCostUsd": 0.031587,
+  "archive": "results/_interrupted/claude-haiku-5-5/2026-12-24-attempt-2",
+  "log": "agent.log",
+  "run": "run",
+  "note": "Agent exited after 170s (of 2400s; $0.03 of $5 cap) with provider content filter while writing source files; partial deliverable retained for transparency, not a scored result."
+}

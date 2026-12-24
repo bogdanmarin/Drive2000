@@ -1,0 +1,17 @@
+{
+  "slug": "claude-haiku-5-5",
+  "attempt": 7,
+  "status": "interrupted",
+  "archivedAt": "2026-12-24T10:55:57.723Z",
+  "reason": "provider content filter",
+  "agentExit": 1,
+  "agentSignal": null,
+  "elapsedSeconds": 89,
+  "costBeforeUsd": 0.397906,
+  "costUsd": 0.414997,
+  "attemptCostUsd": 0.017091,
+  "archive": "results/_interrupted/claude-haiku-5-5/2026-12-24-attempt-7",
+  "log": "agent.log",
+  "run": "run",
+  "note": "Provider content filter at 89s / $0.02 while writing source files; no deliverable."
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "claude-haiku-5-5",
+  "attempt": 6,
+  "status": "interrupted",
+  "archivedAt": "2026-12-24T10:54:21.794Z",
+  "reason": "runner/agent process terminated externally before timeout or budget (mid-verification)",
+  "agentExit": null,
+  "agentSignal": null,
+  "elapsedSeconds": 447,
+  "costBeforeUsd": 0.342229,
+  "costUsd": 0.397906,
+  "attemptCostUsd": 0.055678,
+  "archive": "results/_interrupted/claude-haiku-5-5/2026-12-24-attempt-6",
+  "log": "agent.log",
+  "run": "run",
+  "note": "A working 548 KB build and source were present; the runner process stopped while the agent was verifying finish/mobile behaviour. Archived and retried cleanly rather than scoring an unfinished attempt."
+}

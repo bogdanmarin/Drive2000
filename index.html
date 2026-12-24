@@ -222,7 +222,7 @@
             <span class="constraint-kicker">Wall clock</span>
             <b class="constraint-value">40 min</b>
             <h3>One agent at a time</h3>
-            <p>Free routes get one attempt per model per UTC day; paid models run as their own scheduled entries. No automatic retry on an empty or rate-limited run.</p>
+            <p>Free routes get one attempt per model per UTC day; paid models run as their own scheduled entries. No automatic retry on an empty or rate-limited run. A provider-interrupted attempt before timeout or budget is archived, not scored: paid routes get up to two clean retries within the remaining $5 cap, free routes wait for the UTC reset.</p>
           </article>
           <article class="constraint-card">
             <span class="constraint-kicker">Machine</span>
@@ -244,6 +244,7 @@
             request limit. The runner runs one agent at a time, allows one free-route attempt per model per UTC day, detects HTTP 429 /
             FreeUsageLimitError in the session log, and pauses all remaining free routes until the UTC reset instead of retrying.
             Free runs never fall back to a paid model. Paid models run as their own scheduled entries under the same $5.00 per-run cap.
+            Provider/content-filter or upstream interruptions before timeout or budget are archived and never scored; paid routes get up to two clean retries within the remaining cap.
             The independent vision audit (<code>muse-ember-1.1-free</code>) is called once per result. <a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener">OpenCode model docs ↗</a>
           </p>
         </div>
