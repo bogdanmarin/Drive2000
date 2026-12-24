@@ -232,5 +232,16 @@
     ],
     "agentNote": "Adaptive thinking is disabled for this Haiku run through the provider model option thinking.type=disabled, because adaptive thinking at low effort repeatedly spent the full 32,000-token response on reasoning and returned zero output tokens. Large source files must be written incrementally across several smaller write/edit calls instead of one giant write.",
     "log": "../bench/logs/claude-haiku-5-5.log"
+  },
+  "fixed": {
+    "label": "After-fix build",
+    "summary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+    "notes": [
+      "Fixed terrain height sampling (world coordinates) and widened/lowered the road shelf so terrain triangles can no longer cover the asphalt or place backdrop mountains on the road.",
+      "Removed the shoulder mesh that incorrectly spanned the full road width; added dark textured asphalt, crisp white edge lines, dashed yellow centre line, gravel shoulders and a continuous red/white roadside barrier.",
+      "Kept the car inside the barrier and out of hills/mountains; added start/finish bounds and moved the AI grid ahead with staggered lanes to prevent the start pile-up.",
+      "Snapped the chase camera to the player at race start so desktop and mobile race views no longer begin inside terrain or mountains.",
+      "Fixed the mobile HUD/touch layout, replaced missing steering glyphs with L/R labels, and rendered the HUD/minimap during the countdown."
+    ]
   }
 }

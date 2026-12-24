@@ -121,7 +121,7 @@ window.BENCHMARK_DATA = {
       "completedRuns": 1,
       "bestScore": 46,
       "bestRunSlug": "claude-haiku-5-5",
-      "bestFixedRunSlug": null
+      "bestFixedRunSlug": "claude-haiku-5-5"
     },
     {
       "key": "deepseek-v4.1-flash-free",
@@ -637,11 +637,17 @@ window.BENCHMARK_DATA = {
       "result": "Route 2000 — Normandie",
       "summary": "An original point-to-point 3D sports-car racing game built with Three.js. Original cars, track, art and audio; no third-party assets.",
       "game": "results/claude-haiku-5-5/index.html",
-      "fixedGame": null,
-      "fixedVersion": null,
-      "fixedLabel": null,
-      "fixedSummary": null,
-      "fixedNotes": null,
+      "fixedGame": "results/claude-haiku-5-5/fixed.html",
+      "fixedVersion": "5aae3a8b",
+      "fixedLabel": "After-fix build",
+      "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+      "fixedNotes": [
+        "Fixed terrain height sampling (world coordinates) and widened/lowered the road shelf so terrain triangles can no longer cover the asphalt or place backdrop mountains on the road.",
+        "Removed the shoulder mesh that incorrectly spanned the full road width; added dark textured asphalt, crisp white edge lines, dashed yellow centre line, gravel shoulders and a continuous red/white roadside barrier.",
+        "Kept the car inside the barrier and out of hills/mountains; added start/finish bounds and moved the AI grid ahead with staggered lanes to prevent the start pile-up.",
+        "Snapped the chase camera to the player at race start so desktop and mobile race views no longer begin inside terrain or mountains.",
+        "Fixed the mobile HUD/touch layout, replaced missing steering glyphs with L/R labels, and rendered the HUD/minimap during the countdown."
+      ],
       "source": "results/claude-haiku-5-5/",
       "thumbnail": "results/claude-haiku-5-5/evaluation/gameplay.png",
       "score": 46,

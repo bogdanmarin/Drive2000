@@ -45,3 +45,7 @@ npm run build
 
 ## Benchmark run note
 The clean scored run completed on OpenRouter (`openrouter/anthropic/claude-haiku-5.5`) after nine earlier attempts were interrupted or aborted on the OpenCode Go route; all nine are archived under `results/_interrupted/claude-haiku-5-5/` and were not scored. Adaptive thinking was disabled for this route after it repeatedly exhausted the 32,000-token reasoning budget with zero output.
+
+## After-fix build
+
+`fixed.html` is a separate, playable corrected build; the original `index.html` remains the scored benchmark submission. Fixes: correct terrain height sampling and road shelf so terrain never covers the road or puts mountains on it; visible dark asphalt with white edge lines, dashed yellow centre line, gravel shoulders and a continuous red/white barrier; barrier collision keeps the car on the road and out of hills; staggered AI grid ahead instead of a start pile-up; snapped chase camera at race start (including mobile); mobile HUD/touch layout fixes and minimap during countdown.
