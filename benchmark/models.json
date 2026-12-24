@@ -116,7 +116,7 @@
     "mimo-v2.6-flash-free": {
       "name": "MiMo-V2.6-Flash Free",
       "creator": "Xiaomi MiMo",
-      "parameters": "309B total · 15B active (Mixture-of-Experts)",
+      "parameters": "309B total \u00b7 15B active (Mixture-of-Experts)",
       "architecture": "Hybrid-attention sparse MoE, natively multimodal",
       "context": "1M tokens",
       "maxOutput": "128K tokens",
@@ -133,7 +133,7 @@
     "nemotron-3.5-lightning-free": {
       "name": "Nemotron 3.5 Lightning Free",
       "creator": "NVIDIA",
-      "parameters": "30B total · 3B active (LatentMoE)",
+      "parameters": "30B total \u00b7 3B active (LatentMoE)",
       "architecture": "Mamba-2 + MoE + Attention hybrid",
       "context": "1M tokens",
       "maxOutput": "Undisclosed",
@@ -150,7 +150,7 @@
     "nemotron-3.5-super-vl-free": {
       "name": "Nemotron 3.5 Super VL Free",
       "creator": "NVIDIA",
-      "parameters": "120B total · 12B active",
+      "parameters": "120B total \u00b7 12B active",
       "architecture": "Mamba-2/Transformer hybrid MoE + C-RADIO vision encoder",
       "context": "1M tokens",
       "maxOutput": "Undisclosed",
@@ -167,7 +167,7 @@
     "subq-savant-1.4-free": {
       "name": "SubQ Savant 1.4 Free",
       "creator": "Subquadratic",
-      "parameters": "Undisclosed; third-party estimate ~800B total / ~49B active (±40)",
+      "parameters": "Undisclosed; third-party estimate ~800B total / ~49B active (\u00b140)",
       "architecture": "Subquadratic Sparse Attention (SSA), always-on reasoning",
       "context": "4M tokens",
       "maxOutput": "4M tokens (shared with input)",
@@ -292,8 +292,23 @@
       "proposed": true,
       "freeRoute": false,
       "paid": true,
-      "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, low reasoning effort).",
-      "variant": "low"
+      "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, adaptive thinking disabled).",
+      "agentNote": "Adaptive thinking is disabled for this paid Haiku route through the OpenCode provider model option thinking.type=disabled, after two low-effort attempts hit the 32,000-token reasoning length limit with zero output tokens and no files. The route also ends an assistant response at 32,000 output tokens, so write large source files incrementally across several smaller write/edit calls instead of one giant write.",
+      "opencodeConfig": {
+        "provider": {
+          "opencode-go": {
+            "models": {
+              "claude-haiku-5-5": {
+                "options": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "constraints": {

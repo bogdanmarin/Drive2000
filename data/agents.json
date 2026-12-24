@@ -66,11 +66,11 @@
   },
   "counts": {
     "runs": 10,
-    "completed": 4,
-    "playable": 4,
-    "scored": 4,
+    "completed": 5,
+    "playable": 5,
+    "scored": 5,
     "proposed": 10,
-    "proposedComplete": 4,
+    "proposedComplete": 5,
     "models": 10
   },
   "profiles": [
@@ -116,9 +116,9 @@
       "runSlugs": [
         "claude-haiku-5-5"
       ],
-      "completedRuns": 0,
-      "bestScore": null,
-      "bestRunSlug": null,
+      "completedRuns": 1,
+      "bestScore": 42,
+      "bestRunSlug": "claude-haiku-5-5",
       "bestFixedRunSlug": null
     },
     {
@@ -621,6 +621,215 @@
       "rank": 2
     },
     {
+      "slug": "claude-haiku-5-5",
+      "agent": "Claude Haiku 5.5",
+      "run": "v2",
+      "profile": "claude-haiku-5-5",
+      "creator": "Anthropic",
+      "modelId": "opencode-go/claude-haiku-5-5",
+      "harness": "opencode",
+      "date": "2026-12-24",
+      "status": "completed",
+      "proposed": true,
+      "freeRoute": false,
+      "result": "Route 2000 — Normandie",
+      "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, adaptive thinking disabled).",
+      "game": "results/claude-haiku-5-5/index.html",
+      "fixedGame": null,
+      "fixedVersion": null,
+      "fixedLabel": null,
+      "fixedSummary": null,
+      "fixedNotes": null,
+      "source": "results/claude-haiku-5-5/",
+      "thumbnail": "results/claude-haiku-5-5/evaluation/gameplay.png",
+      "score": 42,
+      "budgetUsd": 5,
+      "costUsd": 0.184803,
+      "scoreBand": "Partial",
+      "scoreBreakdown": {
+        "playability": 15,
+        "driving": 15,
+        "cars": 12.8,
+        "world": 10.1,
+        "natureAudio": 10,
+        "uiMobile": 7.1,
+        "engineering": 9.7,
+        "fun": 7.1
+      },
+      "evaluationMethod": "automated-playwright-v2",
+      "evaluatedAt": "2026-12-24T09:42:41.243Z",
+      "evaluation": "results/claude-haiku-5-5/evaluation/evaluation.json",
+      "evaluationPage": "results/claude-haiku-5-5/evaluation.html",
+      "dimensions": [
+        {
+          "key": "playability",
+          "label": "Playability & race loop",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "driving",
+          "label": "Driving feel, AI & collisions",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "cars",
+          "label": "Car craft & variety",
+          "score": 12.8,
+          "max": 15
+        },
+        {
+          "key": "world",
+          "label": "World, route & scenery",
+          "score": 10.1,
+          "max": 15
+        },
+        {
+          "key": "natureAudio",
+          "label": "Nature, atmosphere & audio",
+          "score": 10,
+          "max": 10
+        },
+        {
+          "key": "uiMobile",
+          "label": "UI, HUD & mobile",
+          "score": 7.1,
+          "max": 10
+        },
+        {
+          "key": "engineering",
+          "label": "Engineering & robustness",
+          "score": 9.7,
+          "max": 10
+        },
+        {
+          "key": "fun",
+          "label": "Fun, polish & originality",
+          "score": 7.1,
+          "max": 10
+        }
+      ],
+      "visualAudit": {
+        "ok": true,
+        "model": "opencode/muse-ember-1.1-free",
+        "promptVersion": "route2000-visual-judge-v2",
+        "report": "results/claude-haiku-5-5/evaluation/visual-judge.json",
+        "verdict": {
+          "gameplay_recognizable_3d_racer": true,
+          "gameplay_functional": false,
+          "camera_and_scene_sensible": false,
+          "menu_race_consistent": false,
+          "car_on_road_at_throttle": false,
+          "throttle_motion_detected": false,
+          "vehicle_geometry_correct": false,
+          "car_body_complete": false,
+          "shaders_materials_complete": false,
+          "all_visible_objects_complete": false,
+          "wheel_rotation_axis_correct": false,
+          "wheels_roll_direction_correct": false,
+          "wheels_steer_plausible": false,
+          "steering_response_correct": false,
+          "graphics_quality": 2,
+          "vehicle_detail": 2,
+          "scene_quality": 2,
+          "ui_quality": 4,
+          "issues": [
+            "Giant opponent cars and wheels float inverted overhead and clip through the chase camera in race-start, gameplay, motion, and drive-later",
+            "Lower half of the race view is a featureless pale-cyan void with no identifiable paved road, edges, or markings, split from terrain by a straight horizon",
+            "Player red car is a smooth blob with no clearly visible grounded wheels, strange thin black rods projecting from both sides, and a detached black bar below the rear",
+            "HUD shows R gear with speed falling from 20 to 9 under throttle and the car pose/scenery barely progresses between gameplay, motion, and the car-a/car-b close-ups",
+            "Bottom-left steering circles overlap and obscure the speed readout and clipped Forest Lane label; a HUD box is clipped at the top centre",
+            "Drive-later shows a huge airborne yellow car, a tipped blue car at lower left, and a black car floating over the void",
+            "Visible opponent wheels hang sideways in the air rather than rolling on the ground, and the player's front wheels are not visibly steering",
+            "Polished gold-and-dark menu/garage presentation is inconsistent with the primitive, broken, clipping race rendering"
+          ],
+          "summary": "The polished menu contrasts with a broken race view where the car sits on a featureless void amid floating inverted cars, with no credible forward motion, grounded wheels, or steering response."
+        },
+        "error": null
+      },
+      "notes": [
+        "Visual judge: race gameplay presentation is broken, frozen or non-functional",
+        "Visual judge: camera/scene view is clipped, inverted, under terrain or incoherent",
+        "Visual judge: car shows no forward motion or throttle response in the throttle frames",
+        "Visual judge: vehicle geometry, proportions or wheel placement is visibly broken",
+        "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)",
+        "Visual judge: visible surfaces use incomplete or placeholder shaders/materials",
+        "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built",
+        "Visual judge: wheels spin around the wrong axis, roll backward or stay frozen while moving",
+        "Visual judge: wheels point or steer implausibly, are detached or not round",
+        "Visual judge: steering input produces a wrong or broken response",
+        "Visual judge: menu and race captures do not look like the same game/quality",
+        "Visual judge: graphics quality is 2/10",
+        "Visual judge: vehicle detail is 2/10",
+        "Visual judge: scene quality is 2/10",
+        "Visual judge: Giant opponent cars and wheels float inverted overhead and clip through the chase camera in race-start, gameplay, motion, and drive-later",
+        "Visual judge: Lower half of the race view is a featureless pale-cyan void with no identifiable paved road, edges, or markings, split from terrain by a straight horizon",
+        "Visual judge: Player red car is a smooth blob with no clearly visible grounded wheels, strange thin black rods projecting from both sides, and a detached black bar below the rear",
+        "Visual judge: HUD shows R gear with speed falling from 20 to 9 under throttle and the car pose/scenery barely progresses between gameplay, motion, and the car-a/car-b close-ups"
+      ],
+      "caps": [
+        {
+          "cap": 50,
+          "reason": "Visual judge: race gameplay presentation is broken, frozen or non-functional"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: camera/scene view is clipped, inverted, under terrain or incoherent"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: car shows no forward motion or throttle response in the throttle frames"
+        },
+        {
+          "cap": 60,
+          "reason": "Visual judge: vehicle geometry, proportions or wheel placement is visibly broken"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)"
+        },
+        {
+          "cap": 60,
+          "reason": "Visual judge: visible surfaces use incomplete or placeholder shaders/materials"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built"
+        },
+        {
+          "cap": 50,
+          "reason": "Visual judge: wheels spin around the wrong axis, roll backward or stay frozen while moving"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: wheels point or steer implausibly, are detached or not round"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: steering input produces a wrong or broken response"
+        },
+        {
+          "cap": 70,
+          "reason": "Visual judge: menu and race captures do not look like the same game/quality"
+        },
+        {
+          "cap": 60,
+          "reason": "Visual judge: graphics quality is 2/10"
+        },
+        {
+          "cap": 58,
+          "reason": "Visual judge: vehicle detail is 2/10"
+        },
+        {
+          "cap": 65,
+          "reason": "Visual judge: scene quality is 2/10"
+        }
+      ],
+      "knownGaps": [],
+      "rank": 3
+    },
+    {
       "slug": "deepseek-v4.1-flash-free",
       "agent": "DeepSeek V4.1 Flash 1214 Free",
       "run": "v2",
@@ -738,7 +947,7 @@
         }
       ],
       "knownGaps": [],
-      "rank": 3
+      "rank": 4
     },
     {
       "slug": "hy4-flash-free",
@@ -931,7 +1140,7 @@
         }
       ],
       "knownGaps": [],
-      "rank": 4
+      "rank": 5
     },
     {
       "slug": "flint-1.1-free",
@@ -969,7 +1178,7 @@
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 5
+      "rank": 6
     },
     {
       "slug": "iceman-free",
@@ -1007,7 +1216,7 @@
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 6
+      "rank": 7
     },
     {
       "slug": "mimo-v2.6-flash-free",
@@ -1045,7 +1254,7 @@
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 7
+      "rank": 8
     },
     {
       "slug": "nemotron-3.5-lightning-free",
@@ -1083,7 +1292,7 @@
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 8
+      "rank": 9
     },
     {
       "slug": "nemotron-3.5-super-vl-free",
@@ -1121,48 +1330,6 @@
       "notes": [],
       "caps": [],
       "knownGaps": [],
-      "rank": 9
-    },
-    {
-      "slug": "claude-haiku-5-5",
-      "agent": "Claude Haiku 5.5",
-      "run": "v2",
-      "profile": "claude-haiku-5-5",
-      "creator": "Anthropic",
-      "modelId": "opencode-go/claude-haiku-5-5",
-      "harness": "opencode",
-      "date": "2026-12-24",
-      "status": "failed",
-      "proposed": true,
-      "freeRoute": false,
-      "result": "Route 2000 — Normandie",
-      "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, low reasoning effort).",
-      "game": null,
-      "fixedGame": null,
-      "fixedVersion": null,
-      "fixedLabel": null,
-      "fixedSummary": null,
-      "fixedNotes": null,
-      "source": "results/claude-haiku-5-5/",
-      "thumbnail": null,
-      "score": null,
-      "budgetUsd": 5,
-      "costUsd": 0.035259,
-      "scoreBand": null,
-      "scoreBreakdown": null,
-      "evaluationMethod": null,
-      "evaluatedAt": null,
-      "evaluation": null,
-      "evaluationPage": null,
-      "dimensions": null,
-      "visualAudit": null,
-      "notes": [
-        "claude-haiku-5-5: no standalone index.html delivered. OpenCode exited 0 after its planning step hit the output-length limit (32,000 reasoning tokens, 0 output tokens) following npm setup; two paid invocations ended the same way. See /work/bench/logs/claude-haiku-5-5.log"
-      ],
-      "caps": [],
-      "knownGaps": [
-        "Paid Haiku 5.5 route delivered no game in two 2026-12-24 invocations; both stopped at a length-limited reasoning step before writing source files. Total metered spend $0.04 of the $5.00 cap."
-      ],
       "rank": 10
     }
   ]

@@ -324,6 +324,19 @@ function runProcess(command, argv, { cwd, env, logPath, timeoutMs, detached = tr
   });
 }
 
+function mergeConfig(base, extra) {
+  const out = base && typeof base === 'object' && !Array.isArray(base) ? { ...base } : {};
+  for (const [key, value] of Object.entries(extra || {})) {
+    if (value && typeof value === 'object' && !Array.isArray(value)
+        && out[key] && typeof out[key] === 'object' && !Array.isArray(out[key])) {
+      out[key] = mergeConfig(out[key], value);
+    } else {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
 async function runAgent(run, attempt) {
   const slug = run.slug;
   const runDir = join(runsWork, slug);
@@ -349,6 +362,11 @@ async function runAgent(run, attempt) {
   appendFileSync(logPath, `\n===== benchmark attempt ${attempt} · ${run.modelId} · harness ${config.harness?.name || 'opencode'} · budget $${budgetUsd.toFixed(2)} =====\n`);
   log(`running agent ${slug} (${run.modelId}) attempt ${attempt} · timeout ${timeoutSeconds}s · spent $${spentBefore.costUsd.toFixed(2)}/$${budgetUsd.toFixed(2)} · ${freeRoute ? 'free route' : 'paid route'} · log ${relative(workDir, logPath)}`);
   const env = { ...process.env, TMPDIR: tmpDir, TMP: tmpDir, TEMP: tmpDir, CI: '1' };
+  if (run.opencodeConfig) {
+    let existing = {};
+    try { existing = JSON.parse(env.OPENCODE_CONFIG_CONTENT || '{}'); } catch { existing = {}; }
+    env.OPENCODE_CONFIG_CONTENT = JSON.stringify(mergeConfig(existing, run.opencodeConfig));
+  }
   let result;
   const monitor = async () => {
     const cost = getRunCost(runDir);
@@ -627,6 +645,7 @@ async function main() {
             freeRoute: free,
             rateLimited: !!outcome.rateLimited,
             ...(run.variant ? { variant: run.variant } : {}),
+            ...(run.agentNote ? { agentNote: run.agentNote } : {}),
             log: relative(root, join(logsDir, `${slug}.log`)),
           };
           if (outcome.rateLimited) {

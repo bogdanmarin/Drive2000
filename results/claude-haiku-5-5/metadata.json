@@ -4,38 +4,77 @@
   "run": "v2",
   "profile": "claude-haiku-5-5",
   "modelId": "opencode-go/claude-haiku-5-5",
+  "model": {
+    "name": "Claude Haiku 5.5",
+    "creator": "Anthropic",
+    "parameters": "Undisclosed (proprietary)"
+  },
+  "provider": "Anthropic",
   "harness": "opencode",
   "date": "2026-12-24",
   "prompt": "benchmark/prompt.md",
   "promptVersion": "v2",
-  "status": "failed",
-  "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, low reasoning effort).",
-  "error": "claude-haiku-5-5: no standalone index.html delivered. OpenCode exited 0 after its planning step hit the output-length limit (32,000 reasoning tokens, 0 output tokens) following npm setup; two paid invocations ended the same way. See /work/bench/logs/claude-haiku-5-5.log",
-  "attempts": 1,
-  "agentExit": 0,
-  "agentSignal": null,
-  "timeout": false,
-  "stopReason": null,
-  "stopCode": null,
-  "elapsedSeconds": 179,
-  "costUsd": 0.035259,
-  "budgetUsd": 5,
-  "guard": {
-    "start": {
-      "ok": true,
-      "free": false,
-      "budgetUsd": 5,
-      "spentUsd": 0.018728,
-      "remainingUsd": 4.981272,
-      "guard": "paid-budget"
-    },
-    "stop": null
+  "status": "completed",
+  "result": "Route 2000 — Normandie",
+  "summary": "Paid-route Route 2000 benchmark run through opencode (prompt v2, adaptive thinking disabled).",
+  "game": "index.html",
+  "standaloneBytes": 579586,
+  "screenshot": "evaluation/gameplay.png",
+  "source": {
+    "entry": "index.html",
+    "build": "see README.md",
+    "outputs": [
+      "index.html"
+    ]
   },
-  "freeRoute": false,
-  "rateLimited": false,
-  "variant": "low",
-  "log": "../bench/logs/claude-haiku-5-5.log",
-  "knownGaps": [
-    "Paid Haiku 5.5 route delivered no game in two 2026-12-24 invocations; both stopped at a length-limited reasoning step before writing source files. Total metered spend $0.04 of the $5.00 cap."
-  ]
+  "budget": {
+    "usd": 5,
+    "spentUsd": 0.184803
+  },
+  "evaluation": {
+    "method": "automated-playwright-v2",
+    "score": 42,
+    "band": "Partial",
+    "evaluatedAt": "2026-12-24T09:42:41.243Z",
+    "report": "evaluation/evaluation.json",
+    "breakdown": {
+      "playability": 15,
+      "driving": 15,
+      "cars": 12.8,
+      "world": 10.1,
+      "natureAudio": 10,
+      "uiMobile": 7.1,
+      "engineering": 9.7,
+      "fun": 7.1
+    }
+  },
+  "runInfo": {
+    "harness": "opencode",
+    "date": "2026-12-24",
+    "capturedAt": "2026-12-24T09:42:41.289Z",
+    "attempts": 1,
+    "agentExit": 1,
+    "agentSignal": null,
+    "timeout": false,
+    "stopReason": null,
+    "stopCode": null,
+    "elapsedSeconds": 1303,
+    "costUsd": 0.184803,
+    "budgetUsd": 5,
+    "guard": {
+      "start": {
+        "ok": true,
+        "free": false,
+        "budgetUsd": 5,
+        "spentUsd": 0.073337,
+        "remainingUsd": 4.926663,
+        "guard": "paid-budget"
+      },
+      "stop": null
+    },
+    "freeRoute": false,
+    "rateLimited": false,
+    "agentNote": "Adaptive thinking is disabled for this paid Haiku route through the OpenCode provider model option thinking.type=disabled, after two low-effort attempts hit the 32,000-token reasoning length limit with zero output tokens and no files. The route also ends an assistant response at 32,000 output tokens, so write large source files incrementally across several smaller write/edit calls instead of one giant write.",
+    "log": "../bench/logs/claude-haiku-5-5.log"
+  }
 }

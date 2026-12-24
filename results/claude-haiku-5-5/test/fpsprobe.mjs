@@ -1,0 +1,10 @@
+import { chromium } from '/opt/toolchains/browser/app/node_modules/playwright/index.mjs';
+import { pathToFileURL } from 'url';
+import path from 'path';
+const browser = await chromium.launch({ executablePath: '/opt/toolchains/browser/browsers/chromium-1187/chrome-linux/chrome', args: ['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
+await page.goto(pathToFileURL(path.resolve('index.html')).href);
+await page.waitForTimeout(2500);
+const fps = () => page.evaluate(() => new Promise(r => { let n = 0; const t0 = performance.now(); function f() { n++; if (performance.now() - t0 < 4000) requestAnimationFrame(f); else r(n / 4); } requestAnimationFrame(f); }));
+console.log('fps 640x360 menu', await fps());
+await browser.close();
