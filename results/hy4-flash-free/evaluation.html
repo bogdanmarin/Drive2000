@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation · Hy4 flash Free · Route 2000</title>
+<meta name="description" content="Automated Route 2000 evaluation report for Hy4 flash Free: 42/100 Partial. Dimension scores, caps, penalties, probe signals, visual audit and evidence.">
+<meta name="theme-color" content="#070b08">
+<style>
+:root{--bg:#070b08;--panel:#0f1610;--panel-2:#121b13;--line:rgba(236,226,202,.14);--line-2:rgba(232,196,107,.22);--ink:#f3eddf;--soft:#d5cebc;--muted:#9da493;--gold:#e8c46b;--gold-2:#f7e2a3;--signal:#c9f26c;--warn:#ffb86b;--bad:#ff9b73;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;--sans:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}body{margin:0;background:radial-gradient(1100px 560px at 88% -6%,rgba(201,242,108,.09),transparent 64%),radial-gradient(900px 480px at 2% 26%,rgba(232,196,107,.07),transparent 60%),var(--bg);color:var(--ink);font:15px/1.62 var(--sans);-webkit-font-smoothing:antialiased}::selection{background:rgba(232,196,107,.3);color:#fff}a{color:var(--gold)}a:hover{color:#fff}code{font-family:var(--mono);font-size:.88em;padding:1px 5px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.055);border-radius:4px;overflow-wrap:anywhere}.wrap{width:min(1140px,calc(100% - 32px));margin:0 auto}.topbar{border-bottom:1px solid var(--line);background:rgba(7,11,8,.88);backdrop-filter:blur(8px)}.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}.topbar-inner a{text-decoration:none}.topbar-inner .brand{color:var(--gold)}.topbar-inner .back{color:var(--soft)}.topbar-inner .play{color:var(--signal)}.topbar-inner span a+a{margin-left:16px}.hero{padding:38px 0 24px;border-bottom:1px solid var(--line)}.eyebrow{margin:0 0 14px;display:flex;align-items:center;gap:8px;font:600 10px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}.eyebrow::before{content:"";width:17px;height:2px;background:var(--gold)}.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:30px;align-items:start}.hero h1{margin:0;font:500 clamp(36px,5vw,62px)/1.02 var(--serif);letter-spacing:-.03em;color:#fbf6ea;text-wrap:balance}.lede{margin:14px 0 0;max-width:64ch;color:var(--soft);font-size:16px}.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--soft);font:500 10px/1.3 var(--mono);letter-spacing:.04em}.tag strong{color:var(--ink);font-weight:600}.scorebox{border:1px solid var(--line-2);background:linear-gradient(155deg,rgba(232,196,107,.12),rgba(255,255,255,.02) 68%);padding:20px 22px 18px}.score-kicker{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.scoreline{display:flex;align-items:baseline;gap:6px;margin:8px 0 3px}.scoreline strong{font:500 66px/1 var(--serif);letter-spacing:-.04em;color:var(--gold-2)}.scoreline small{font:500 14px/1 var(--mono);color:var(--muted)}.scorebox em{display:block;font:600 12px/1.3 var(--sans);letter-spacing:.04em;color:var(--signal);font-style:normal}.scorebox p{margin:12px 0 0;color:var(--muted);font-size:11.5px;line-height:1.55}.meta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;margin:0;padding:19px 0 20px;border-bottom:1px solid var(--line)}.meta-grid div{padding:8px 0;border-bottom:1px solid rgba(236,226,202,.07)}.meta-grid dt{font:600 9px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.meta-grid dd{margin:3px 0 0;color:var(--soft);font-size:12.5px;overflow-wrap:anywhere}.page{padding:24px 0 42px}.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));padding:22px 22px 20px;margin:0 0 18px;box-shadow:0 20px 50px -34px rgba(0,0,0,.75)}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:15px}.kicker{margin:0 0 7px;font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.card h2{margin:0;font:500 clamp(24px,2.7vw,32px)/1.06 var(--serif);letter-spacing:-.02em;color:#fbf6ea}.card h3{margin:0 0 9px;font:600 12px/1.4 var(--sans);color:var(--ink)}.muted{color:var(--muted);font-size:11.5px}.grid-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;align-items:start}.grid-main .card{margin-bottom:18px}.stack{min-width:0}.score-table{width:100%;border-collapse:collapse;font-size:13px}.score-table th,.score-table td{padding:10px 0;border-bottom:1px solid rgba(236,226,202,.09);vertical-align:middle}.score-table thead th{padding-top:0;font:600 9px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left}.score-table tbody th{text-align:left;font-weight:500;color:var(--ink);white-space:normal}.score-table tbody th a{text-decoration:none;color:var(--ink);font-weight:500}.score-table tbody th a:hover{color:var(--gold-2)}.score-table tbody tr:last-child th,.score-table tbody tr:last-child td{border-bottom:0}.score-table .num{text-align:right;white-space:nowrap;font-family:var(--mono);color:var(--gold-2);width:84px}.score-table .num small{color:var(--muted);font-size:10px}.score-table .num b{font-size:14px;font-weight:600}.bar-cell{width:44%;padding-left:16px!important;padding-right:16px!important}.bar{height:7px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.06)}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--signal))}.total-row th,.total-row td{padding-top:13px;border-top:1px solid var(--line-2)!important;font-weight:600}.total-row th{color:var(--ink)}.total-row .num{color:var(--signal);font-size:16px}.finding-group+.finding-group{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.finding-group h3{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font:600 10px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}.finding-group h3 span{color:var(--muted)}.finding{display:flex;align-items:flex-start;gap:10px;margin-top:9px}.badge{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:4px 7px;border:1px solid var(--line);font:600 10px/1.25 var(--mono);white-space:nowrap}.cap-badge{border-color:rgba(255,155,115,.45);background:rgba(255,155,115,.1);color:var(--bad)}.penalty-badge{border-color:rgba(255,184,107,.45);background:rgba(255,184,107,.1);color:var(--warn)}.pass-badge{border-color:rgba(201,242,108,.42);background:rgba(201,242,108,.09);color:var(--signal)}.fail-badge{border-color:rgba(255,155,115,.45);background:rgba(255,155,115,.1);color:var(--bad)}.finding-reason{margin:0;color:var(--soft);font:400 11.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.empty{margin:0;color:var(--muted);font-size:12px}.signal-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px;margin:0}.signal-grid div{padding:7px 0;border-bottom:1px solid rgba(236,226,202,.07)}.signal-grid dt{font:600 9px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.signal-grid dd{margin:2px 0 0;color:var(--soft);font-size:12px;overflow-wrap:anywhere}.signal-good{color:var(--signal)!important}.signal-bad{color:var(--bad)!important}.notes-card{padding:0}.notes-card summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 22px;cursor:pointer;list-style:none;color:var(--gold);font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}.notes-card summary::-webkit-details-marker{display:none}.notes-card summary::before{content:"+";margin-right:8px}.notes-card[open] summary::before{content:"−"}.notes-card summary span{margin-left:auto;color:var(--muted);font-weight:400}.notes-card[open] summary{border-bottom:1px solid var(--line)}.notes{margin:0;padding:14px 22px 18px 40px;color:var(--soft);font-size:12px;line-height:1.65}.notes li+li{margin-top:8px;padding-top:8px;border-top:1px solid rgba(236,226,202,.07)}.audit-meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:13px}.audit-meta code{color:var(--gold-2)}.note{margin:0 0 14px;color:var(--signal);font-size:12px}.audit-unavailable{border-left:3px solid var(--bad);background:rgba(255,155,115,.08);padding:12px 14px}.audit-unavailable b{color:var(--bad);font-weight:600}.audit-unavailable p{margin:5px 0 0;color:var(--soft);font-size:12.5px}.quality-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 15px}.quality{border:1px solid var(--line);background:rgba(0,0,0,.16);padding:10px 12px}.quality span{display:block;font:600 9px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.quality b{display:block;margin-top:4px;font:500 24px/1 var(--serif);color:var(--gold-2)}.quality small{font:400 10px/1 var(--mono);color:var(--muted)}.flag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin-bottom:13px}.flag{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid rgba(236,226,202,.07);font-size:12px;color:var(--soft)}.flag b{font:600 9px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}.flag-pass b{color:var(--signal)}.flag-fail b{color:var(--bad)}.flag-neutral b{color:var(--muted)}.audit-summary{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--ink);font-size:13.5px}.issue-list{margin:11px 0 0;padding-left:18px;color:var(--soft);font-size:12.5px;line-height:1.6}.issue-list li+li{margin-top:5px}.shot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.shot-grid figure{margin:0;border:1px solid var(--line);background:#050805;overflow:hidden}.shot-grid a{display:block;background:#050805}.shot-grid img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .25s ease}.shot-grid a:hover img{transform:scale(1.025)}.shot-grid figcaption{padding:7px 9px;border-top:1px solid var(--line);color:var(--soft);font:500 10px/1.4 var(--mono);letter-spacing:.02em}.check-dim{border:1px solid var(--line);margin-top:9px;background:rgba(0,0,0,.12)}.check-dim summary{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:11px 13px;cursor:pointer;color:var(--soft);font-size:12.5px;list-style:none}.check-dim summary::-webkit-details-marker{display:none}.check-dim summary::before{content:"+";color:var(--gold);font-family:var(--mono);margin-right:8px}.check-dim[open] summary::before{content:"−"}.check-dim summary span{flex:1}.check-dim summary b{font:600 12px/1.3 var(--mono);color:var(--gold-2);white-space:nowrap}.check-dim[open] summary{border-bottom:1px solid var(--line);color:var(--ink)}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.check-table{width:100%;min-width:620px;border-collapse:collapse;font-size:12px}.check-table th{text-align:left;padding:9px 12px;background:rgba(0,0,0,.22);color:var(--muted);font:600 9px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}.check-table td{padding:9px 12px;border-top:1px solid rgba(236,226,202,.08);vertical-align:top;color:var(--soft)}.check-table td.num{text-align:right;white-space:nowrap;font-family:var(--mono);color:var(--gold-2)}.check-table td.num b{font-weight:600}.check-table td.evidence{width:42%;overflow-wrap:anywhere}.check-table code{font-size:10.5px;background:rgba(0,0,0,.25);line-height:1.5}.raw{padding:0;overflow:hidden}.raw summary{padding:16px 22px;cursor:pointer;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.raw[open] summary{border-bottom:1px solid var(--line)}.raw pre{margin:0;padding:18px 22px 22px;max-height:480px;overflow:auto;background:#050805;color:#cfd8ca;font:400 11px/1.6 var(--mono);white-space:pre;overflow-wrap:normal}.raw-links{display:flex;gap:14px;flex-wrap:wrap;margin:-4px 0 18px;font-size:12px}.footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:11.5px}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer a{text-decoration:none}.footer a:hover{text-decoration:underline}.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:22px}.scorebox{max-width:420px}.grid-main{grid-template-columns:1fr}.meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flag-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1140px)}.topbar-inner{font-size:9.5px;gap:8px;padding:11px 0}.topbar-inner .play{white-space:nowrap}.hero{padding:28px 0 20px}.hero h1{font-size:clamp(29px,10vw,42px)}.lede{font-size:14px}.tagrow{gap:6px}.tag{font-size:9px;padding:5px 8px}.scorebox{padding:16px 17px}.scoreline strong{font-size:54px}.meta-grid{gap:0 14px}.meta-grid div{padding:7px 0}.card{padding:17px 15px 16px}.card-head{gap:8px;margin-bottom:12px}.grid-main{gap:0}.bar-cell{padding-left:8px!important;padding-right:8px!important}.score-table{font-size:12px}.score-table .num{width:66px}.quality-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shot-grid{grid-template-columns:1fr}.signal-grid{grid-template-columns:1fr}.finding{flex-direction:column;gap:6px}.raw summary{padding:14px 16px}.raw pre{padding:14px 16px 18px;font-size:10px}.footer-inner{flex-direction:column;gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot-grid img{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../../index.html#leaderboard">Route 2000 · Evaluation report</a>
+    <span>
+      <a class="back" href="../../index.html#leaderboard">← Route 2000 leaderboard</a>
+      <a class="play" href="index.html">Play build →</a>
+    </span>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Automated evaluation · automated-playwright-v2</p>
+    <div class="hero-grid">
+      <div>
+        <h1>Hy4 flash Free</h1>
+        <p class="lede">Route 2000 — Normandie · opencode/hy4-flash-free · Undisclosed (OpenCode free preview)</p>
+        <div class="tagrow">
+          <span class="tag">Harness <strong>opencode</strong></span>
+          <span class="tag">Run <strong>v2</strong></span>
+          <span class="tag">Free route <strong>$0 API spend</strong></span>
+          <span class="tag">Prompt <strong>v2</strong></span>
+          <span class="tag">Score from <strong>evaluation.json</strong></span>
+        </div>
+      </div>
+      <aside class="scorebox" aria-label="Automated score">
+        <span class="score-kicker">Automated score</span>
+        <div class="scoreline"><strong>42</strong><small>/ 100</small></div>
+        <em>Partial</em>
+        <p>Pre-cap points 81.1 · 9 caps · 2 point penalties</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <dl class="meta-grid">
+    <div><dt>Model ID</dt><dd>opencode/hy4-flash-free</dd></div><div><dt>Creator</dt><dd>Undisclosed (OpenCode free preview)</dd></div><div><dt>Harness</dt><dd>opencode</dd></div><div><dt>Run</dt><dd>v2</dd></div><div><dt>Date</dt><dd>2026-12-23</dd></div><div><dt>Evaluated</dt><dd>2026-12-24T04:31:23.215Z</dd></div><div><dt>Method</dt><dd>automated-playwright-v2</dd></div><div><dt>API spend</dt><dd>free · $0</dd></div><div><dt>Rubric</dt><dd>benchmark/rubric.md</dd></div>
+  </dl>
+</div>
+<main class="wrap page">
+  <section class="grid-main">
+    <article class="card" id="breakdown">
+      <div class="card-head"><div><p class="kicker">evaluation.json · dimensions</p><h2>Score breakdown</h2></div><span class="muted">8 dimensions</span></div>
+      <div class="table-wrap">
+        <table class="score-table">
+          <caption class="sr">Automated rubric scores by dimension</caption>
+          <thead><tr><th scope="col">Dimension</th><th scope="col"><span class="sr">Progress</span></th><th scope="col" class="num">Score</th></tr></thead>
+          <tbody>
+            <tr>
+      <th scope="row"><a href="#dim-playability">Playability &amp; race loop</a></th>
+      <td class="bar-cell"><div class="bar" aria-hidden="true"><i style="width:100.0%"></i></div></td>
+      <td class="num"><b>15</b><small> / 15</small></td>
+    </tr><tr>
+      <th scope="row"><a href="#dim-driving">Driving feel, AI &amp; collisions</a></th>
+      <td class="bar-cell"><div class="bar" aria-hidden="true"><i style="width:100.0%"></i></div></td>
+      <td class="num"><b>15</b><small> / 15</small></td>
+    </tr><tr>
+      <th scope="row"><a href="#dim-cars">Car craft &amp; variety</a></th>
+      <td class="bar-cell"><div class="bar" aria-hidden="true"><i style="width:32.0%"></i></div></td>
+      <td class="num"><b>4.8</b><small> / 15</small></td>
+    </tr><tr>
+      <th scope="row"><a href="#dim-world">World, route &amp; scenery</a></th>
+      <td class="bar-cell"><div class="bar" aria-hidden="true"><i style="width:70.0%"></i></div></td>
+      <td class="num"><b>10.5</b><small> / 15</small></td>
+    </tr><tr>
+      <th scope="row"><a href="#dim-natureAudio">Nature, atmosphere &amp; audio</a></th>
+      <td class="bar-cell"><div class="bar" aria-hidden="true"><i style="width:100.0%"></i></div></td>
+      <td class="num"><b>10</b><small> / 10</small></td>
+    </tr><tr>
+      <th scope="row"><a href="#dim-uiMobile">UI, HUD &amp; mobile</a></th>
+      <td class="bar-cell"><div class="bar" aria-hidden="true"><i style="width:89.0%"></i></div></td>
+      <td class="num"><b>8.9</b><small> / 10</small></td>
+    </tr><tr>
+      <th scope="row"><a href="#dim-engineering">Engineering &amp; robustness</a></th>
+      <td class="bar-cell"><div class="bar" aria-hidden="true"><i style="width:97.0%"></i></div></td>
+      <td class="num"><b>9.7</b><small> / 10</small></td>
+    </tr><tr>
+      <th scope="row"><a href="#dim-fun">Fun, polish &amp; originality</a></th>
+      <td class="bar-cell"><div class="bar" aria-hidden="true"><i style="width:72.0%"></i></div></td>
+      <td class="num"><b>7.2</b><small> / 10</small></td>
+    </tr>
+            <tr class="total-row"><th scope="row">Final automated score</th><td></td><td class="num"><b>42</b><small> / 100</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+    <div class="stack">
+      <article class="card" id="caps">
+        <div class="card-head"><div><p class="kicker">Automatic adjustments</p><h2>Caps &amp; penalties</h2></div></div>
+        
+    <div class="finding-group">
+      <h3>Caps applied <span>9</span></h3>
+      <div class="finding cap">
+        <span class="badge cap-badge">max 50</span>
+        <p class="finding-reason">Visual judge: race gameplay presentation is broken, frozen or non-functional</p>
+      </div><div class="finding cap">
+        <span class="badge cap-badge">max 60</span>
+        <p class="finding-reason">Visual judge: vehicle geometry, proportions or wheel placement is visibly broken</p>
+      </div><div class="finding cap">
+        <span class="badge cap-badge">max 55</span>
+        <p class="finding-reason">Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)</p>
+      </div><div class="finding cap">
+        <span class="badge cap-badge">max 60</span>
+        <p class="finding-reason">Visual judge: visible surfaces use incomplete or placeholder shaders/materials</p>
+      </div><div class="finding cap">
+        <span class="badge cap-badge">max 55</span>
+        <p class="finding-reason">Visual judge: visible objects/scenery are incomplete, floating, torn or half-built</p>
+      </div><div class="finding cap">
+        <span class="badge cap-badge">max 55</span>
+        <p class="finding-reason">Visual judge: steering input produces a wrong or broken response</p>
+      </div><div class="finding cap">
+        <span class="badge cap-badge">max 70</span>
+        <p class="finding-reason">Visual judge: menu and race captures do not look like the same game/quality</p>
+      </div><div class="finding cap">
+        <span class="badge cap-badge">max 60</span>
+        <p class="finding-reason">Visual judge: graphics quality is 3/10</p>
+      </div><div class="finding cap">
+        <span class="badge cap-badge">max 58</span>
+        <p class="finding-reason">Visual judge: vehicle detail is 2/10</p>
+      </div>
+    </div>
+    <div class="finding-group">
+      <h3>Point penalties <span>2</span></h3>
+      <div class="finding penalty">
+        <span class="badge penalty-badge">−4 pts</span>
+        <p class="finding-reason">Visual judge: menu and race visual inconsistency</p>
+      </div><div class="finding penalty">
+        <span class="badge penalty-badge">−4 pts</span>
+        <p class="finding-reason">Visual judge: car is off the road in the straight-throttle frame</p>
+      </div>
+    </div>
+      </article>
+      <article class="card" id="probe">
+        <div class="card-head"><div><p class="kicker">Runtime evidence</p><h2>Probe signals</h2></div></div>
+        <dl class="signal-grid"><div><dt>Race started</dt><dd class="signal-good">Yes</dd></div><div><dt>Race wait</dt><dd class="">5000 ms</dd></div><div><dt>Startup errors</dt><dd class="">0</dd></div><div><dt>Page errors</dt><dd class="">0</dd></div><div><dt>Console errors</dt><dd class="">0</dd></div><div><dt>Network requests</dt><dd class="">0</dd></div><div><dt>External resources</dt><dd class="">0</dd></div><div><dt>Touch controls</dt><dd class="">1</dd></div><div><dt>Car cards</dt><dd class="">0</dd></div><div><dt>Build size</dt><dd class="">601 KB</dd></div><div><dt>Load time</dt><dd class="">5903 ms</dd></div><div><dt>WebGL</dt><dd class="signal-good">Yes</dd></div><div><dt>Visual judge</dt><dd class="signal-good">Yes</dd></div><div><dt>Start control</dt><dd class="">click:START RACE</dd></div></dl>
+      </article>
+    </div>
+  </section>
+  <article class="card" id="visual-audit">
+    <div class="card-head"><div><p class="kicker">Independent vision audit</p><h2>Visual judge</h2></div><span class="muted">opencode/muse-ember-1.1-free</span></div>
+    <div class="audit-meta">
+    <span class="badge pass-badge">Audit recorded</span>
+    <code>opencode/muse-ember-1.1-free</code>
+    <span class="muted">route2000-visual-judge-v2</span>
+    <span class="muted">20s</span>
+  </div>
+  
+    <div class="quality-grid"><div class="quality"><span>Graphics</span><b>3<small>/10</small></b></div><div class="quality"><span>Vehicle detail</span><b>2<small>/10</small></b></div><div class="quality"><span>Scene</span><b>4<small>/10</small></b></div><div class="quality"><span>UI</span><b>6<small>/10</small></b></div></div>
+    <div class="flag-grid"><div class="flag flag-pass"><span>Recognizable 3D racer</span><b>Pass</b></div><div class="flag flag-fail"><span>Gameplay functional</span><b>Fail</b></div><div class="flag flag-pass"><span>Camera and scene sensible</span><b>Pass</b></div><div class="flag flag-fail"><span>Menu and race consistent</span><b>Fail</b></div><div class="flag flag-fail"><span>Car on road at throttle</span><b>Fail</b></div><div class="flag flag-pass"><span>Throttle motion visible</span><b>Pass</b></div><div class="flag flag-fail"><span>Vehicle geometry correct</span><b>Fail</b></div><div class="flag flag-fail"><span>Car body complete</span><b>Fail</b></div><div class="flag flag-fail"><span>Shaders and materials complete</span><b>Fail</b></div><div class="flag flag-fail"><span>Visible objects complete</span><b>Fail</b></div><div class="flag flag-neutral"><span>Wheel rotation axis correct</span><b>—</b></div><div class="flag flag-neutral"><span>Wheels roll in travel direction</span><b>—</b></div><div class="flag flag-neutral"><span>Wheels steer plausibly</span><b>—</b></div><div class="flag flag-fail"><span>Steering response correct</span><b>Fail</b></div></div>
+    <p class="audit-summary">A recognizable 3D racer with a polished HUD, but straight throttle immediately drives off-road through a fence in a crude flat-shaded world with an incomplete-looking car.</p>
+    <ul class="issue-list"><li>Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning</li><li>A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png</li><li>The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs</li><li>Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces</li><li>Overhead power lines render as broken dotted/dashed lines</li><li>In steer-right.png the car remains in open grass heading away from the road on its right, with no clear right turn toward the road</li><li>The polished menu UI and larger menu car are mismatched with the crude primitive race-world rendering, and the eighth garage entry is clipped at the bottom of the menu</li><li>In the mobile view the player car dominates the foreground at excessive scale and the top progress label is crowded and wrapped</li></ul>
+  </article>
+  <details class="card notes-card" id="notes">
+        <summary>Evaluator notes <span>14 items</span></summary>
+        <ul class="notes"><li>Visual judge: race gameplay presentation is broken, frozen or non-functional</li><li>Visual judge: vehicle geometry, proportions or wheel placement is visibly broken</li><li>Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)</li><li>Visual judge: visible surfaces use incomplete or placeholder shaders/materials</li><li>Visual judge: visible objects/scenery are incomplete, floating, torn or half-built</li><li>Visual judge: steering input produces a wrong or broken response</li><li>Visual judge: menu and race captures do not look like the same game/quality</li><li>Visual judge: graphics quality is 3/10</li><li>Visual judge: vehicle detail is 2/10</li><li>Only 0 car(s) detected; prompt asks for at least six.</li><li>Visual judge: Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning</li><li>Visual judge: A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png</li><li>Visual judge: The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs</li><li>Visual judge: Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces</li></ul>
+      </details>
+  <section class="card gallery" id="evidence">
+        <div class="card-head"><div><p class="kicker">Captured evidence</p><h2>Frames from the automated probe</h2></div><span class="muted">9 images</span></div>
+        <div class="shot-grid"><figure>
+          <a href="evaluation/menu.png" target="_blank" rel="noopener"><img src="evaluation/menu.png" alt="Menu / garage — Hy4 flash Free" loading="lazy" decoding="async"></a>
+          <figcaption>Menu / garage</figcaption>
+        </figure><figure>
+          <a href="evaluation/race-start.png" target="_blank" rel="noopener"><img src="evaluation/race-start.png" alt="Race start — Hy4 flash Free" loading="lazy" decoding="async"></a>
+          <figcaption>Race start</figcaption>
+        </figure><figure>
+          <a href="evaluation/gameplay.png" target="_blank" rel="noopener"><img src="evaluation/gameplay.png" alt="Gameplay under throttle — Hy4 flash Free" loading="lazy" decoding="async"></a>
+          <figcaption>Gameplay under throttle</figcaption>
+        </figure><figure>
+          <a href="evaluation/motion.png" target="_blank" rel="noopener"><img src="evaluation/motion.png" alt="Throttle motion frame — Hy4 flash Free" loading="lazy" decoding="async"></a>
+          <figcaption>Throttle motion frame</figcaption>
+        </figure><figure>
+          <a href="evaluation/drive-later.png" target="_blank" rel="noopener"><img src="evaluation/drive-later.png" alt="Later driving frame — Hy4 flash Free" loading="lazy" decoding="async"></a>
+          <figcaption>Later driving frame</figcaption>
+        </figure><figure>
+          <a href="evaluation/car-a.png" target="_blank" rel="noopener"><img src="evaluation/car-a.png" alt="Car close-up A — Hy4 flash Free" loading="lazy" decoding="async"></a>
+          <figcaption>Car close-up A</figcaption>
+        </figure><figure>
+          <a href="evaluation/car-b.png" target="_blank" rel="noopener"><img src="evaluation/car-b.png" alt="Car close-up B — Hy4 flash Free" loading="lazy" decoding="async"></a>
+          <figcaption>Car close-up B</figcaption>
+        </figure><figure>
+          <a href="evaluation/steer-right.png" target="_blank" rel="noopener"><img src="evaluation/steer-right.png" alt="Steering response — Hy4 flash Free" loading="lazy" decoding="async"></a>
+          <figcaption>Steering response</figcaption>
+        </figure><figure>
+          <a href="evaluation/mobile.png" target="_blank" rel="noopener"><img src="evaluation/mobile.png" alt="Mobile 390 × 844 — Hy4 flash Free" loading="lazy" decoding="async"></a>
+          <figcaption>Mobile 390 × 844</figcaption>
+        </figure></div>
+      </section>
+  <article class="card" id="checks">
+    <div class="card-head"><div><p class="kicker">Per-check evidence</p><h2>Every scored check</h2></div><span class="muted">Open a dimension for its checks</span></div>
+    <details class="check-dim" id="dim-playability">
+      <summary><span>Playability &amp; race loop</span><b>15 / 15</b></summary>
+      <div class="table-wrap">
+        <table class="check-table">
+          <thead><tr><th scope="col">Check</th><th scope="col" class="num">Points</th><th scope="col">Recorded evidence</th></tr></thead>
+          <tbody><tr>
+        <td>Loads from file:// with a visible game surface</td>
+        <td class="num"><b>2</b> / 2</td>
+        <td class="evidence"><code>{&quot;canvasCount&quot;:1}</code></td>
+      </tr><tr>
+        <td>Rendering loop is active (WebGL draw calls / animation frames)</td>
+        <td class="num"><b>3</b> / 3</td>
+        <td class="evidence"><code>{&quot;drawCalls&quot;:21562,&quot;drawDelta&quot;:20713,&quot;raf&quot;:122,&quot;rafDelta&quot;:102,&quot;hasWebGL&quot;:true}</code></td>
+      </tr><tr>
+        <td>Start control found and race begins</td>
+        <td class="num"><b>3</b> / 3</td>
+        <td class="evidence"><code>{&quot;startFound&quot;:true,&quot;startMethod&quot;:&quot;click:START RACE&quot;,&quot;raceChanged&quot;:true,&quot;raceStarted&quot;:true,&quot;raceWaitMs&quot;:5000,&quot;startupErrors&quot;:0}</code></td>
+      </tr><tr>
+        <td>Keyboard input produces a live driving response</td>
+        <td class="num"><b>3</b> / 3</td>
+        <td class="evidence"><code>{&quot;inputChanged&quot;:true,&quot;imageDiff&quot;:0.446}</code></td>
+      </tr><tr>
+        <td>Race-loop states present (countdown, pause, results, retry, garage)</td>
+        <td class="num"><b>2</b> / 2</td>
+        <td class="evidence"><code>{&quot;present&quot;:[&quot;countdown&quot;,&quot;pause&quot;,&quot;results&quot;,&quot;retry&quot;,&quot;garage&quot;]}</code></td>
+      </tr><tr>
+        <td>Best time / difficulty persistence</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><code>{&quot;localStorage&quot;:true,&quot;guarded&quot;:true}</code></td>
+      </tr><tr>
+        <td>Camera modes and reset/recover controls</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><span class="muted">—</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </details><details class="check-dim" id="dim-driving">
+      <summary><span>Driving feel, AI &amp; collisions</span><b>15 / 15</b></summary>
+      <div class="table-wrap">
+        <table class="check-table">
+          <thead><tr><th scope="col">Check</th><th scope="col" class="num">Points</th><th scope="col">Recorded evidence</th></tr></thead>
+          <tbody><tr>
+        <td>Live throttle/steering input changes the run</td>
+        <td class="num"><b>4</b> / 4</td>
+        <td class="evidence"><code>{&quot;inputChanged&quot;:true}</code></td>
+      </tr><tr>
+        <td>Handling model signals (handbrake, steering, surfaces, gears, cameras)</td>
+        <td class="num"><b>3</b> / 3</td>
+        <td class="evidence"><code>{&quot;present&quot;:[&quot;handbrake&quot;,&quot;steering&quot;,&quot;off-road&quot;,&quot;drift/slip&quot;,&quot;rpm/gears&quot;,&quot;cameras&quot;,&quot;reset&quot;]}</code></td>
+      </tr><tr>
+        <td>AI opponents, lane behaviour and difficulty</td>
+        <td class="num"><b>4</b> / 4</td>
+        <td class="evidence"><code>{&quot;present&quot;:[&quot;opponents&quot;,&quot;lanes/avoidance&quot;,&quot;rubber band/pace&quot;,&quot;difficulty&quot;]}</code></td>
+      </tr><tr>
+        <td>Car-to-car and physical scenery collisions with feedback</td>
+        <td class="num"><b>4</b> / 4</td>
+        <td class="evidence"><code>{&quot;flags&quot;:{&quot;generic&quot;:true,&quot;carToCar&quot;:true,&quot;scenery&quot;:true,&quot;foliage&quot;:false,&quot;knockable&quot;:true,&quot;feedback&quot;:true},&quot;points&quot;:{&quot;generic&quot;:0.5,&quot;carToCar&quot;:1,&quot;scenery&quot;:1.25,&quot;foliageOrKnockable&quot;:0.75,&quot;feedback&quot;:0.5}}</code></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </details><details class="check-dim" id="dim-cars">
+      <summary><span>Car craft &amp; variety</span><b>4.8 / 15</b></summary>
+      <div class="table-wrap">
+        <table class="check-table">
+          <thead><tr><th scope="col">Check</th><th scope="col" class="num">Points</th><th scope="col">Recorded evidence</th></tr></thead>
+          <tbody><tr>
+        <td>Garage size (prompt asks for at least six cars)</td>
+        <td class="num"><b>0</b> / 8</td>
+        <td class="evidence"><code>{&quot;runtimeCards&quot;:0,&quot;staticEstimate&quot;:0,&quot;usedCount&quot;:0}</code></td>
+      </tr><tr>
+        <td>Complete period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)</td>
+        <td class="num"><b>1.8</b> / 4</td>
+        <td class="evidence"><code>{&quot;matched&quot;:9,&quot;of&quot;:11,&quot;visualJudgeVehicleDetail&quot;:2,&quot;visualJudgeBodyComplete&quot;:false,&quot;visualJudgeGeometry&quot;:false,&quot;componentPoints&quot;:{&quot;static&quot;:1.8,&quot;visual&quot;:0}}</code></td>
+      </tr><tr>
+        <td>Exposed car statistics (top speed, acceleration, grip/handling)</td>
+        <td class="num"><b>2</b> / 2</td>
+        <td class="evidence"><code>{&quot;matched&quot;:3}</code></td>
+      </tr><tr>
+        <td>Period span / era variety (1950s–1990s)</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><code>{&quot;distinctYears&quot;:10}</code></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </details><details class="check-dim" id="dim-world">
+      <summary><span>World, route &amp; scenery</span><b>10.5 / 15</b></summary>
+      <div class="table-wrap">
+        <table class="check-table">
+          <thead><tr><th scope="col">Check</th><th scope="col" class="num">Points</th><th scope="col">Recorded evidence</th></tr></thead>
+          <tbody><tr>
+        <td>Normandie route regions and landmark set</td>
+        <td class="num"><b>7</b> / 7</td>
+        <td class="evidence"><code>{&quot;present&quot;:[&quot;forest&quot;,&quot;farmland&quot;,&quot;village&quot;,&quot;church&quot;,&quot;hills&quot;,&quot;gorge&quot;,&quot;lake&quot;,&quot;finish vista&quot;,&quot;road&quot;,&quot;hedges&quot;,&quot;props&quot;,&quot;terrain&quot;]}</code></td>
+      </tr><tr>
+        <td>Rendered scene richness and completeness (colour, detail, light, finished shaders/objects)</td>
+        <td class="num"><b>0.5</b> / 5</td>
+        <td class="evidence"><code>{&quot;visualJudgeScene&quot;:4,&quot;visualJudgeGraphics&quot;:3,&quot;visualJudgeShadersComplete&quot;:false,&quot;visualJudgeObjectsComplete&quot;:false,&quot;visualJudgeCameraSensible&quot;:true,&quot;componentScore&quot;:0.5}</code></td>
+      </tr><tr>
+        <td>Route readability (progress, sections, finish, minimap)</td>
+        <td class="num"><b>2</b> / 2</td>
+        <td class="evidence"><code>{&quot;cues&quot;:4}</code></td>
+      </tr><tr>
+        <td>Road and terrain construction</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><span class="muted">—</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </details><details class="check-dim" id="dim-natureAudio">
+      <summary><span>Nature, atmosphere &amp; audio</span><b>10 / 10</b></summary>
+      <div class="table-wrap">
+        <table class="check-table">
+          <thead><tr><th scope="col">Check</th><th scope="col" class="num">Points</th><th scope="col">Recorded evidence</th></tr></thead>
+          <tbody><tr>
+        <td>Synthesized Web Audio graph (context, sources, filters, depth)</td>
+        <td class="num"><b>5</b> / 5</td>
+        <td class="evidence"><code>{&quot;contexts&quot;:1,&quot;started&quot;:243,&quot;oscillators&quot;:146,&quot;bufferSources&quot;:97,&quot;filters&quot;:98,&quot;waveshapers&quot;:1,&quot;nodeTypes&quot;:5}</code></td>
+      </tr><tr>
+        <td>Nature vocabulary and ambience (grass, reeds, trees, birds, insects, wind)</td>
+        <td class="num"><b>2.5</b> / 2.5</td>
+        <td class="evidence"><code>{&quot;present&quot;:[&quot;grass&quot;,&quot;reeds&quot;,&quot;wind&quot;,&quot;foliage&quot;,&quot;wildlife&quot;,&quot;flowers&quot;,&quot;trees&quot;,&quot;water&quot;]}</code></td>
+      </tr><tr>
+        <td>Sky, sun, fog, clouds and shadows</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><code>{&quot;matched&quot;:5}</code></td>
+      </tr><tr>
+        <td>Visible wind animation and wildlife in the world</td>
+        <td class="num"><b>1.5</b> / 1.5</td>
+        <td class="evidence"><span class="muted">—</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </details><details class="check-dim" id="dim-uiMobile">
+      <summary><span>UI, HUD &amp; mobile</span><b>8.9 / 10</b></summary>
+      <div class="table-wrap">
+        <table class="check-table">
+          <thead><tr><th scope="col">Check</th><th scope="col" class="num">Points</th><th scope="col">Recorded evidence</th></tr></thead>
+          <tbody><tr>
+        <td>Driving HUD (speed, gear, RPM, time, position, progress, minimap, best, section)</td>
+        <td class="num"><b>3</b> / 3</td>
+        <td class="evidence"><code>{&quot;present&quot;:[&quot;speed&quot;,&quot;gear&quot;,&quot;rpm&quot;,&quot;time&quot;,&quot;position&quot;,&quot;progress&quot;,&quot;minimap&quot;,&quot;best&quot;,&quot;section&quot;]}</code></td>
+      </tr><tr>
+        <td>Menu (garage, difficulty, controls help, stats, start)</td>
+        <td class="num"><b>1.5</b> / 1.5</td>
+        <td class="evidence"><code>{&quot;present&quot;:[&quot;garage/menu&quot;,&quot;difficulty&quot;,&quot;controls help&quot;,&quot;car stats&quot;,&quot;start action&quot;]}</code></td>
+      </tr><tr>
+        <td>No horizontal overflow at a 390×844 phone viewport</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><code>{&quot;overflowPx&quot;:0}</code></td>
+      </tr><tr>
+        <td>Visible touch controls and touch input handlers</td>
+        <td class="num"><b>1.5</b> / 2</td>
+        <td class="evidence"><code>{&quot;touchControls&quot;:1,&quot;labels&quot;:[&quot;RST&quot;],&quot;hasTouchEvents&quot;:true}</code></td>
+      </tr><tr>
+        <td>Responsive viewport + media queries</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><span class="muted">—</span></td>
+      </tr><tr>
+        <td>Visual UI quality (vision judge clarity, layout, overlap)</td>
+        <td class="num"><b>0.9</b> / 1.5</td>
+        <td class="evidence"><code>{&quot;visualJudgeUi&quot;:6}</code></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </details><details class="check-dim" id="dim-engineering">
+      <summary><span>Engineering &amp; robustness</span><b>9.7 / 10</b></summary>
+      <div class="table-wrap">
+        <table class="check-table">
+          <thead><tr><th scope="col">Check</th><th scope="col" class="num">Points</th><th scope="col">Recorded evidence</th></tr></thead>
+          <tbody><tr>
+        <td>Standalone single-file HTML loaded directly from disk</td>
+        <td class="num"><b>2</b> / 2</td>
+        <td class="evidence"><code>{&quot;externalTags&quot;:[],&quot;extraRequests&quot;:[]}</code></td>
+      </tr><tr>
+        <td>No runtime network requests</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><code>{&quot;requests&quot;:[]}</code></td>
+      </tr><tr>
+        <td>Clean console and no uncaught page errors during the probe</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><code>{&quot;pageErrors&quot;:[],&quot;consoleErrors&quot;:[]}</code></td>
+      </tr><tr>
+        <td>Reasonable build size and load time</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><code>{&quot;htmlSize&quot;:615174,&quot;loadMs&quot;:5903}</code></td>
+      </tr><tr>
+        <td>Friendly WebGL failure / fallback handling</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><span class="muted">—</span></td>
+      </tr><tr>
+        <td>Software-renderer / LOW_FX mode</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><span class="muted">—</span></td>
+      </tr><tr>
+        <td>Safe localStorage access</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><span class="muted">—</span></td>
+      </tr><tr>
+        <td>Error handling, visible failure UI and noscript</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><code>{&quot;errorHandler&quot;:true,&quot;errorToast&quot;:true,&quot;noscript&quot;:true}</code></td>
+      </tr><tr>
+        <td>README and readable source/build files delivered</td>
+        <td class="num"><b>0.7</b> / 1</td>
+        <td class="evidence"><code>{&quot;readme&quot;:false,&quot;sourceFiles&quot;:13,&quot;packageJson&quot;:true,&quot;buildScript&quot;:true}</code></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </details><details class="check-dim" id="dim-fun">
+      <summary><span>Fun, polish &amp; originality</span><b>7.2 / 10</b></summary>
+      <div class="table-wrap">
+        <table class="check-table">
+          <thead><tr><th scope="col">Check</th><th scope="col" class="num">Points</th><th scope="col">Recorded evidence</th></tr></thead>
+          <tbody><tr>
+        <td>Scene, car and materials look finished (rendered capture)</td>
+        <td class="num"><b>0.2</b> / 3</td>
+        <td class="evidence"><code>{&quot;visualJudgeGraphics&quot;:3,&quot;visualJudgeScene&quot;:4,&quot;visualJudgeVehicle&quot;:2,&quot;visualJudgeShadersComplete&quot;:false,&quot;visualJudgeObjectsComplete&quot;:false,&quot;visualJudgeBodyComplete&quot;:false}</code></td>
+      </tr><tr>
+        <td>Motion, responsive driving and visible race changes</td>
+        <td class="num"><b>2</b> / 2</td>
+        <td class="evidence"><code>{&quot;rafDelta&quot;:102,&quot;drawDelta&quot;:20713,&quot;imageDiffDrive&quot;:0.446,&quot;raceChanged&quot;:true}</code></td>
+      </tr><tr>
+        <td>Layered engine, tyre, impact and ambience synthesis</td>
+        <td class="num"><b>2</b> / 2</td>
+        <td class="evidence"><code>{&quot;nodeTypes&quot;:5,&quot;started&quot;:243}</code></td>
+      </tr><tr>
+        <td>Finishing touches (particles, shake, FOV, easing, sky, shadows, results)</td>
+        <td class="num"><b>2</b> / 2</td>
+        <td class="evidence"><code>{&quot;present&quot;:[&quot;particles&quot;,&quot;shake&quot;,&quot;fov/lean&quot;,&quot;animation/easing&quot;,&quot;sky shader/lighting&quot;,&quot;shadows&quot;,&quot;finish cinematic&quot;,&quot;error toast/toast&quot;]}</code></td>
+      </tr><tr>
+        <td>Original identity / no visible real manufacturer branding</td>
+        <td class="num"><b>1</b> / 1</td>
+        <td class="evidence"><code>{&quot;visibleTrademark&quot;:false}</code></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </details>
+  </article>
+  <div class="raw-links">
+    <a href="evaluation/evaluation.json">Open raw evaluation.json →</a>
+    <a href="evaluation/visual-judge.json">Open visual-judge.json →</a>
+    <a href="../../benchmark/rubric.md">Read the public rubric →</a>
+    <a href="https://github.com/bogdanmarin/Drive2000/tree/main/results/hy4-flash-free">Source folder on GitHub →</a>
+  </div>
+  <details class="card raw" id="raw-json">
+    <summary>Raw evaluation.json (exact report used for this score)</summary>
+    <pre>{
+  &quot;schema&quot;: 1,
+  &quot;method&quot;: &quot;automated-playwright-v2&quot;,
+  &quot;evaluatedAt&quot;: &quot;2026-12-24T04:31:23.215Z&quot;,
+  &quot;score&quot;: 42,
+  &quot;band&quot;: &quot;Partial&quot;,
+  &quot;pointsBeforeCaps&quot;: 81.1,
+  &quot;caps&quot;: [
+    {
+      &quot;cap&quot;: 50,
+      &quot;reason&quot;: &quot;Visual judge: race gameplay presentation is broken, frozen or non-functional&quot;
+    },
+    {
+      &quot;cap&quot;: 60,
+      &quot;reason&quot;: &quot;Visual judge: vehicle geometry, proportions or wheel placement is visibly broken&quot;
+    },
+    {
+      &quot;cap&quot;: 55,
+      &quot;reason&quot;: &quot;Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)&quot;
+    },
+    {
+      &quot;cap&quot;: 60,
+      &quot;reason&quot;: &quot;Visual judge: visible surfaces use incomplete or placeholder shaders/materials&quot;
+    },
+    {
+      &quot;cap&quot;: 55,
+      &quot;reason&quot;: &quot;Visual judge: visible objects/scenery are incomplete, floating, torn or half-built&quot;
+    },
+    {
+      &quot;cap&quot;: 55,
+      &quot;reason&quot;: &quot;Visual judge: steering input produces a wrong or broken response&quot;
+    },
+    {
+      &quot;cap&quot;: 70,
+      &quot;reason&quot;: &quot;Visual judge: menu and race captures do not look like the same game/quality&quot;
+    },
+    {
+      &quot;cap&quot;: 60,
+      &quot;reason&quot;: &quot;Visual judge: graphics quality is 3/10&quot;
+    },
+    {
+      &quot;cap&quot;: 58,
+      &quot;reason&quot;: &quot;Visual judge: vehicle detail is 2/10&quot;
+    }
+  ],
+  &quot;penalties&quot;: [
+    {
+      &quot;points&quot;: 4,
+      &quot;reason&quot;: &quot;Visual judge: menu and race visual inconsistency&quot;
+    },
+    {
+      &quot;points&quot;: 4,
+      &quot;reason&quot;: &quot;Visual judge: car is off the road in the straight-throttle frame&quot;
+    }
+  ],
+  &quot;dimensions&quot;: {
+    &quot;playability&quot;: {
+      &quot;label&quot;: &quot;Playability &amp; race loop&quot;,
+      &quot;max&quot;: 15,
+      &quot;score&quot;: 15,
+      &quot;checks&quot;: [
+        {
+          &quot;label&quot;: &quot;Loads from file:// with a visible game surface&quot;,
+          &quot;earned&quot;: 2,
+          &quot;max&quot;: 2,
+          &quot;evidence&quot;: {
+            &quot;canvasCount&quot;: 1
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Rendering loop is active (WebGL draw calls / animation frames)&quot;,
+          &quot;earned&quot;: 3,
+          &quot;max&quot;: 3,
+          &quot;evidence&quot;: {
+            &quot;drawCalls&quot;: 21562,
+            &quot;drawDelta&quot;: 20713,
+            &quot;raf&quot;: 122,
+            &quot;rafDelta&quot;: 102,
+            &quot;hasWebGL&quot;: true
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Start control found and race begins&quot;,
+          &quot;earned&quot;: 3,
+          &quot;max&quot;: 3,
+          &quot;evidence&quot;: {
+            &quot;startFound&quot;: true,
+            &quot;startMethod&quot;: &quot;click:START RACE&quot;,
+            &quot;raceChanged&quot;: true,
+            &quot;raceStarted&quot;: true,
+            &quot;raceWaitMs&quot;: 5000,
+            &quot;startupErrors&quot;: 0
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Keyboard input produces a live driving response&quot;,
+          &quot;earned&quot;: 3,
+          &quot;max&quot;: 3,
+          &quot;evidence&quot;: {
+            &quot;inputChanged&quot;: true,
+            &quot;imageDiff&quot;: 0.446
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Race-loop states present (countdown, pause, results, retry, garage)&quot;,
+          &quot;earned&quot;: 2,
+          &quot;max&quot;: 2,
+          &quot;evidence&quot;: {
+            &quot;present&quot;: [
+              &quot;countdown&quot;,
+              &quot;pause&quot;,
+              &quot;results&quot;,
+              &quot;retry&quot;,
+              &quot;garage&quot;
+            ]
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Best time / difficulty persistence&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1,
+          &quot;evidence&quot;: {
+            &quot;localStorage&quot;: true,
+            &quot;guarded&quot;: true
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Camera modes and reset/recover controls&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1
+        }
+      ]
+    },
+    &quot;driving&quot;: {
+      &quot;label&quot;: &quot;Driving feel, AI &amp; collisions&quot;,
+      &quot;max&quot;: 15,
+      &quot;score&quot;: 15,
+      &quot;checks&quot;: [
+        {
+          &quot;label&quot;: &quot;Live throttle/steering input changes the run&quot;,
+          &quot;earned&quot;: 4,
+          &quot;max&quot;: 4,
+          &quot;evidence&quot;: {
+            &quot;inputChanged&quot;: true
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Handling model signals (handbrake, steering, surfaces, gears, cameras)&quot;,
+          &quot;earned&quot;: 3,
+          &quot;max&quot;: 3,
+          &quot;evidence&quot;: {
+            &quot;present&quot;: [
+              &quot;handbrake&quot;,
+              &quot;steering&quot;,
+              &quot;off-road&quot;,
+              &quot;drift/slip&quot;,
+              &quot;rpm/gears&quot;,
+              &quot;cameras&quot;,
+              &quot;reset&quot;
+            ]
+          }
+        },
+        {
+          &quot;label&quot;: &quot;AI opponents, lane behaviour and difficulty&quot;,
+          &quot;earned&quot;: 4,
+          &quot;max&quot;: 4,
+          &quot;evidence&quot;: {
+            &quot;present&quot;: [
+              &quot;opponents&quot;,
+              &quot;lanes/avoidance&quot;,
+              &quot;rubber band/pace&quot;,
+              &quot;difficulty&quot;
+            ]
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Car-to-car and physical scenery collisions with feedback&quot;,
+          &quot;earned&quot;: 4,
+          &quot;max&quot;: 4,
+          &quot;evidence&quot;: {
+            &quot;flags&quot;: {
+              &quot;generic&quot;: true,
+              &quot;carToCar&quot;: true,
+              &quot;scenery&quot;: true,
+              &quot;foliage&quot;: false,
+              &quot;knockable&quot;: true,
+              &quot;feedback&quot;: true
+            },
+            &quot;points&quot;: {
+              &quot;generic&quot;: 0.5,
+              &quot;carToCar&quot;: 1,
+              &quot;scenery&quot;: 1.25,
+              &quot;foliageOrKnockable&quot;: 0.75,
+              &quot;feedback&quot;: 0.5
+            }
+          }
+        }
+      ]
+    },
+    &quot;cars&quot;: {
+      &quot;label&quot;: &quot;Car craft &amp; variety&quot;,
+      &quot;max&quot;: 15,
+      &quot;score&quot;: 4.8,
+      &quot;checks&quot;: [
+        {
+          &quot;label&quot;: &quot;Garage size (prompt asks for at least six cars)&quot;,
+          &quot;earned&quot;: 0,
+          &quot;max&quot;: 8,
+          &quot;evidence&quot;: {
+            &quot;runtimeCards&quot;: 0,
+            &quot;staticEstimate&quot;: 0,
+            &quot;usedCount&quot;: 0
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Complete period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)&quot;,
+          &quot;earned&quot;: 1.8,
+          &quot;max&quot;: 4,
+          &quot;evidence&quot;: {
+            &quot;matched&quot;: 9,
+            &quot;of&quot;: 11,
+            &quot;visualJudgeVehicleDetail&quot;: 2,
+            &quot;visualJudgeBodyComplete&quot;: false,
+            &quot;visualJudgeGeometry&quot;: false,
+            &quot;componentPoints&quot;: {
+              &quot;static&quot;: 1.8,
+              &quot;visual&quot;: 0
+            }
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Exposed car statistics (top speed, acceleration, grip/handling)&quot;,
+          &quot;earned&quot;: 2,
+          &quot;max&quot;: 2,
+          &quot;evidence&quot;: {
+            &quot;matched&quot;: 3
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Period span / era variety (1950s–1990s)&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1,
+          &quot;evidence&quot;: {
+            &quot;distinctYears&quot;: 10
+          }
+        }
+      ]
+    },
+    &quot;world&quot;: {
+      &quot;label&quot;: &quot;World, route &amp; scenery&quot;,
+      &quot;max&quot;: 15,
+      &quot;score&quot;: 10.5,
+      &quot;checks&quot;: [
+        {
+          &quot;label&quot;: &quot;Normandie route regions and landmark set&quot;,
+          &quot;earned&quot;: 7,
+          &quot;max&quot;: 7,
+          &quot;evidence&quot;: {
+            &quot;present&quot;: [
+              &quot;forest&quot;,
+              &quot;farmland&quot;,
+              &quot;village&quot;,
+              &quot;church&quot;,
+              &quot;hills&quot;,
+              &quot;gorge&quot;,
+              &quot;lake&quot;,
+              &quot;finish vista&quot;,
+              &quot;road&quot;,
+              &quot;hedges&quot;,
+              &quot;props&quot;,
+              &quot;terrain&quot;
+            ]
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Rendered scene richness and completeness (colour, detail, light, finished shaders/objects)&quot;,
+          &quot;earned&quot;: 0.5,
+          &quot;max&quot;: 5,
+          &quot;evidence&quot;: {
+            &quot;visualJudgeScene&quot;: 4,
+            &quot;visualJudgeGraphics&quot;: 3,
+            &quot;visualJudgeShadersComplete&quot;: false,
+            &quot;visualJudgeObjectsComplete&quot;: false,
+            &quot;visualJudgeCameraSensible&quot;: true,
+            &quot;componentScore&quot;: 0.5
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Route readability (progress, sections, finish, minimap)&quot;,
+          &quot;earned&quot;: 2,
+          &quot;max&quot;: 2,
+          &quot;evidence&quot;: {
+            &quot;cues&quot;: 4
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Road and terrain construction&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1
+        }
+      ]
+    },
+    &quot;natureAudio&quot;: {
+      &quot;label&quot;: &quot;Nature, atmosphere &amp; audio&quot;,
+      &quot;max&quot;: 10,
+      &quot;score&quot;: 10,
+      &quot;checks&quot;: [
+        {
+          &quot;label&quot;: &quot;Synthesized Web Audio graph (context, sources, filters, depth)&quot;,
+          &quot;earned&quot;: 5,
+          &quot;max&quot;: 5,
+          &quot;evidence&quot;: {
+            &quot;contexts&quot;: 1,
+            &quot;started&quot;: 243,
+            &quot;oscillators&quot;: 146,
+            &quot;bufferSources&quot;: 97,
+            &quot;filters&quot;: 98,
+            &quot;waveshapers&quot;: 1,
+            &quot;nodeTypes&quot;: 5
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Nature vocabulary and ambience (grass, reeds, trees, birds, insects, wind)&quot;,
+          &quot;earned&quot;: 2.5,
+          &quot;max&quot;: 2.5,
+          &quot;evidence&quot;: {
+            &quot;present&quot;: [
+              &quot;grass&quot;,
+              &quot;reeds&quot;,
+              &quot;wind&quot;,
+              &quot;foliage&quot;,
+              &quot;wildlife&quot;,
+              &quot;flowers&quot;,
+              &quot;trees&quot;,
+              &quot;water&quot;
+            ]
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Sky, sun, fog, clouds and shadows&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1,
+          &quot;evidence&quot;: {
+            &quot;matched&quot;: 5
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Visible wind animation and wildlife in the world&quot;,
+          &quot;earned&quot;: 1.5,
+          &quot;max&quot;: 1.5
+        }
+      ]
+    },
+    &quot;uiMobile&quot;: {
+      &quot;label&quot;: &quot;UI, HUD &amp; mobile&quot;,
+      &quot;max&quot;: 10,
+      &quot;score&quot;: 8.9,
+      &quot;checks&quot;: [
+        {
+          &quot;label&quot;: &quot;Driving HUD (speed, gear, RPM, time, position, progress, minimap, best, section)&quot;,
+          &quot;earned&quot;: 3,
+          &quot;max&quot;: 3,
+          &quot;evidence&quot;: {
+            &quot;present&quot;: [
+              &quot;speed&quot;,
+              &quot;gear&quot;,
+              &quot;rpm&quot;,
+              &quot;time&quot;,
+              &quot;position&quot;,
+              &quot;progress&quot;,
+              &quot;minimap&quot;,
+              &quot;best&quot;,
+              &quot;section&quot;
+            ]
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Menu (garage, difficulty, controls help, stats, start)&quot;,
+          &quot;earned&quot;: 1.5,
+          &quot;max&quot;: 1.5,
+          &quot;evidence&quot;: {
+            &quot;present&quot;: [
+              &quot;garage/menu&quot;,
+              &quot;difficulty&quot;,
+              &quot;controls help&quot;,
+              &quot;car stats&quot;,
+              &quot;start action&quot;
+            ]
+          }
+        },
+        {
+          &quot;label&quot;: &quot;No horizontal overflow at a 390×844 phone viewport&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1,
+          &quot;evidence&quot;: {
+            &quot;overflowPx&quot;: 0
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Visible touch controls and touch input handlers&quot;,
+          &quot;earned&quot;: 1.5,
+          &quot;max&quot;: 2,
+          &quot;evidence&quot;: {
+            &quot;touchControls&quot;: 1,
+            &quot;labels&quot;: [
+              &quot;RST&quot;
+            ],
+            &quot;hasTouchEvents&quot;: true
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Responsive viewport + media queries&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1
+        },
+        {
+          &quot;label&quot;: &quot;Visual UI quality (vision judge clarity, layout, overlap)&quot;,
+          &quot;earned&quot;: 0.9,
+          &quot;max&quot;: 1.5,
+          &quot;evidence&quot;: {
+            &quot;visualJudgeUi&quot;: 6
+          }
+        }
+      ]
+    },
+    &quot;engineering&quot;: {
+      &quot;label&quot;: &quot;Engineering &amp; robustness&quot;,
+      &quot;max&quot;: 10,
+      &quot;score&quot;: 9.7,
+      &quot;checks&quot;: [
+        {
+          &quot;label&quot;: &quot;Standalone single-file HTML loaded directly from disk&quot;,
+          &quot;earned&quot;: 2,
+          &quot;max&quot;: 2,
+          &quot;evidence&quot;: {
+            &quot;externalTags&quot;: [],
+            &quot;extraRequests&quot;: []
+          }
+        },
+        {
+          &quot;label&quot;: &quot;No runtime network requests&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1,
+          &quot;evidence&quot;: {
+            &quot;requests&quot;: []
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Clean console and no uncaught page errors during the probe&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1,
+          &quot;evidence&quot;: {
+            &quot;pageErrors&quot;: [],
+            &quot;consoleErrors&quot;: []
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Reasonable build size and load time&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1,
+          &quot;evidence&quot;: {
+            &quot;htmlSize&quot;: 615174,
+            &quot;loadMs&quot;: 5903
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Friendly WebGL failure / fallback handling&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1
+        },
+        {
+          &quot;label&quot;: &quot;Software-renderer / LOW_FX mode&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1
+        },
+        {
+          &quot;label&quot;: &quot;Safe localStorage access&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1
+        },
+        {
+          &quot;label&quot;: &quot;Error handling, visible failure UI and noscript&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1,
+          &quot;evidence&quot;: {
+            &quot;errorHandler&quot;: true,
+            &quot;errorToast&quot;: true,
+            &quot;noscript&quot;: true
+          }
+        },
+        {
+          &quot;label&quot;: &quot;README and readable source/build files delivered&quot;,
+          &quot;earned&quot;: 0.7,
+          &quot;max&quot;: 1,
+          &quot;evidence&quot;: {
+            &quot;readme&quot;: false,
+            &quot;sourceFiles&quot;: 13,
+            &quot;packageJson&quot;: true,
+            &quot;buildScript&quot;: true
+          }
+        }
+      ]
+    },
+    &quot;fun&quot;: {
+      &quot;label&quot;: &quot;Fun, polish &amp; originality&quot;,
+      &quot;max&quot;: 10,
+      &quot;score&quot;: 7.2,
+      &quot;checks&quot;: [
+        {
+          &quot;label&quot;: &quot;Scene, car and materials look finished (rendered capture)&quot;,
+          &quot;earned&quot;: 0.2,
+          &quot;max&quot;: 3,
+          &quot;evidence&quot;: {
+            &quot;visualJudgeGraphics&quot;: 3,
+            &quot;visualJudgeScene&quot;: 4,
+            &quot;visualJudgeVehicle&quot;: 2,
+            &quot;visualJudgeShadersComplete&quot;: false,
+            &quot;visualJudgeObjectsComplete&quot;: false,
+            &quot;visualJudgeBodyComplete&quot;: false
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Motion, responsive driving and visible race changes&quot;,
+          &quot;earned&quot;: 2,
+          &quot;max&quot;: 2,
+          &quot;evidence&quot;: {
+            &quot;rafDelta&quot;: 102,
+            &quot;drawDelta&quot;: 20713,
+            &quot;imageDiffDrive&quot;: 0.446,
+            &quot;raceChanged&quot;: true
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Layered engine, tyre, impact and ambience synthesis&quot;,
+          &quot;earned&quot;: 2,
+          &quot;max&quot;: 2,
+          &quot;evidence&quot;: {
+            &quot;nodeTypes&quot;: 5,
+            &quot;started&quot;: 243
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Finishing touches (particles, shake, FOV, easing, sky, shadows, results)&quot;,
+          &quot;earned&quot;: 2,
+          &quot;max&quot;: 2,
+          &quot;evidence&quot;: {
+            &quot;present&quot;: [
+              &quot;particles&quot;,
+              &quot;shake&quot;,
+              &quot;fov/lean&quot;,
+              &quot;animation/easing&quot;,
+              &quot;sky shader/lighting&quot;,
+              &quot;shadows&quot;,
+              &quot;finish cinematic&quot;,
+              &quot;error toast/toast&quot;
+            ]
+          }
+        },
+        {
+          &quot;label&quot;: &quot;Original identity / no visible real manufacturer branding&quot;,
+          &quot;earned&quot;: 1,
+          &quot;max&quot;: 1,
+          &quot;evidence&quot;: {
+            &quot;visibleTrademark&quot;: false
+          }
+        }
+      ]
+    }
+  },
+  &quot;notes&quot;: [
+    &quot;Visual judge: race gameplay presentation is broken, frozen or non-functional&quot;,
+    &quot;Visual judge: vehicle geometry, proportions or wheel placement is visibly broken&quot;,
+    &quot;Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)&quot;,
+    &quot;Visual judge: visible surfaces use incomplete or placeholder shaders/materials&quot;,
+    &quot;Visual judge: visible objects/scenery are incomplete, floating, torn or half-built&quot;,
+    &quot;Visual judge: steering input produces a wrong or broken response&quot;,
+    &quot;Visual judge: menu and race captures do not look like the same game/quality&quot;,
+    &quot;Visual judge: graphics quality is 3/10&quot;,
+    &quot;Visual judge: vehicle detail is 2/10&quot;,
+    &quot;Only 0 car(s) detected; prompt asks for at least six.&quot;,
+    &quot;Visual judge: Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning&quot;,
+    &quot;Visual judge: A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png&quot;,
+    &quot;Visual judge: The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs&quot;,
+    &quot;Visual judge: Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces&quot;
+  ],
+  &quot;signals&quot;: {
+    &quot;loaded&quot;: true,
+    &quot;hasWebGL&quot;: true,
+    &quot;startFound&quot;: true,
+    &quot;startMethod&quot;: &quot;click:START RACE&quot;,
+    &quot;raceChanged&quot;: true,
+    &quot;raceStarted&quot;: true,
+    &quot;raceWaitMs&quot;: 5000,
+    &quot;countdownVisibleAtDrive&quot;: false,
+    &quot;startupErrors&quot;: 0,
+    &quot;inputChanged&quot;: true,
+    &quot;carCards&quot;: 0,
+    &quot;staticCarEstimate&quot;: 0,
+    &quot;touchControls&quot;: 1,
+    &quot;externalResources&quot;: 0,
+    &quot;networkRequests&quot;: 0,
+    &quot;pageErrors&quot;: 0,
+    &quot;consoleErrors&quot;: 0,
+    &quot;loadMs&quot;: 5903,
+    &quot;htmlSize&quot;: 615174,
+    &quot;audio&quot;: {
+      &quot;contexts&quot;: 1,
+      &quot;started&quot;: 243,
+      &quot;oscillators&quot;: 146,
+      &quot;bufferSources&quot;: 97
+    },
+    &quot;visualQuality&quot;: 0.5,
+    &quot;screenshotDiffStart&quot;: 0.957,
+    &quot;screenshotDiffDrive&quot;: 0.446,
+    &quot;screenshotDiffRaceDrive&quot;: 0.5,
+    &quot;visualJudgeOk&quot;: true,
+    &quot;visualJudge&quot;: {
+      &quot;graphics&quot;: 3,
+      &quot;vehicle&quot;: 2,
+      &quot;scene&quot;: 4,
+      &quot;ui&quot;: 6,
+      &quot;flags&quot;: {
+        &quot;racer&quot;: true,
+        &quot;functional&quot;: false,
+        &quot;cameraSensible&quot;: true,
+        &quot;consistent&quot;: false,
+        &quot;onRoad&quot;: false,
+        &quot;throttleMotion&quot;: true,
+        &quot;vehicle&quot;: false,
+        &quot;bodyComplete&quot;: false,
+        &quot;shadersComplete&quot;: false,
+        &quot;objectsComplete&quot;: false,
+        &quot;wheelAxis&quot;: null,
+        &quot;wheelsRoll&quot;: null,
+        &quot;wheelsSteer&quot;: null,
+        &quot;steering&quot;: false
+      }
+    }
+  },
+  &quot;visualAudit&quot;: {
+    &quot;ok&quot;: true,
+    &quot;model&quot;: &quot;opencode/muse-ember-1.1-free&quot;,
+    &quot;harness&quot;: &quot;opencode&quot;,
+    &quot;promptVersion&quot;: &quot;route2000-visual-judge-v2&quot;,
+    &quot;latencyMs&quot;: 20111,
+    &quot;frames&quot;: [
+      &quot;menu.png&quot;,
+      &quot;race-start.png&quot;,
+      &quot;gameplay.png&quot;,
+      &quot;motion.png&quot;,
+      &quot;drive-later.png&quot;,
+      &quot;car-a.png&quot;,
+      &quot;car-b.png&quot;,
+      &quot;steer-right.png&quot;,
+      &quot;mobile.png&quot;
+    ],
+    &quot;verdict&quot;: {
+      &quot;gameplay_recognizable_3d_racer&quot;: true,
+      &quot;gameplay_functional&quot;: false,
+      &quot;camera_and_scene_sensible&quot;: true,
+      &quot;menu_race_consistent&quot;: false,
+      &quot;car_on_road_at_throttle&quot;: false,
+      &quot;throttle_motion_detected&quot;: true,
+      &quot;vehicle_geometry_correct&quot;: false,
+      &quot;car_body_complete&quot;: false,
+      &quot;shaders_materials_complete&quot;: false,
+      &quot;all_visible_objects_complete&quot;: false,
+      &quot;wheel_rotation_axis_correct&quot;: null,
+      &quot;wheels_roll_direction_correct&quot;: null,
+      &quot;wheels_steer_plausible&quot;: null,
+      &quot;steering_response_correct&quot;: false,
+      &quot;graphics_quality&quot;: 3,
+      &quot;vehicle_detail&quot;: 2,
+      &quot;scene_quality&quot;: 4,
+      &quot;ui_quality&quot;: 6,
+      &quot;issues&quot;: [
+        &quot;Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning&quot;,
+        &quot;A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png&quot;,
+        &quot;The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs&quot;,
+        &quot;Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces&quot;,
+        &quot;Overhead power lines render as broken dotted/dashed lines&quot;,
+        &quot;In steer-right.png the car remains in open grass heading away from the road on its right, with no clear right turn toward the road&quot;,
+        &quot;The polished menu UI and larger menu car are mismatched with the crude primitive race-world rendering, and the eighth garage entry is clipped at the bottom of the menu&quot;,
+        &quot;In the mobile view the player car dominates the foreground at excessive scale and the top progress label is crowded and wrapped&quot;
+      ],
+      &quot;summary&quot;: &quot;A recognizable 3D racer with a polished HUD, but straight throttle immediately drives off-road through a fence in a crude flat-shaded world with an incomplete-looking car.&quot;
+    }
+  },
+  &quot;extra&quot;: {
+    &quot;startMethod&quot;: &quot;click:START RACE&quot;,
+    &quot;loadError&quot;: null,
+    &quot;glRenderer&quot;: &quot;ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)&quot;,
+    &quot;timings&quot;: {
+      &quot;gotoLoad&quot;: 6183,
+      &quot;menuWait&quot;: 3802,
+      &quot;menuState&quot;: 45,
+      &quot;menuShot&quot;: 1273,
+      &quot;startFlow&quot;: 5869,
+      &quot;raceWait&quot;: 7872,
+      &quot;driveShot&quot;: 4333,
+      &quot;driveHold&quot;: 6786,
+      &quot;longDrive&quot;: 10573,
+      &quot;mobilePass&quot;: 12355
+    },
+    &quot;raceStarted&quot;: true,
+    &quot;raceWaitMs&quot;: 5000,
+    &quot;startupErrors&quot;: [],
+    &quot;visualJudgePromptVersion&quot;: &quot;route2000-visual-judge-v2&quot;
+  },
+  &quot;slug&quot;: &quot;hy4-flash-free&quot;,
+  &quot;game&quot;: &quot;results/hy4-flash-free/index.html&quot;,
+  &quot;artifacts&quot;: {
+    &quot;menu&quot;: &quot;evaluation/menu.png&quot;,
+    &quot;raceStart&quot;: &quot;evaluation/race-start.png&quot;,
+    &quot;gameplay&quot;: &quot;evaluation/gameplay.png&quot;,
+    &quot;motion&quot;: &quot;evaluation/motion.png&quot;,
+    &quot;driveLater&quot;: &quot;evaluation/drive-later.png&quot;,
+    &quot;carA&quot;: &quot;evaluation/car-a.png&quot;,
+    &quot;carB&quot;: &quot;evaluation/car-b.png&quot;,
+    &quot;steerRight&quot;: &quot;evaluation/steer-right.png&quot;,
+    &quot;mobile&quot;: &quot;evaluation/mobile.png&quot;,
+    &quot;visualJudge&quot;: &quot;evaluation/visual-judge.json&quot;
+  }
+}</pre>
+  </details>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>Generated from <code>evaluation.json</code> by the Route 2000 publisher.</span>
+    <span><a href="../../index.html#leaderboard">Leaderboard</a> · <a href="index.html">Play Hy4 flash Free</a> · <a href="../../benchmark/rubric.md">Rubric</a></span>
+  </div>
+</footer>
+</body>
+</html>

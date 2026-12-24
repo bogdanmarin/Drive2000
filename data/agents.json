@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "prompt": "benchmark/prompt.md",
   "promptVersion": "v2",
   "rubric": "benchmark/rubric.md",
@@ -60,11 +60,11 @@
   },
   "counts": {
     "runs": 9,
-    "completed": 3,
-    "playable": 3,
-    "scored": 3,
+    "completed": 4,
+    "playable": 4,
+    "scored": 4,
     "proposed": 9,
-    "proposedComplete": 3,
+    "proposedComplete": 4,
     "models": 9
   },
   "profiles": [
@@ -153,9 +153,9 @@
       "runSlugs": [
         "hy4-flash-free"
       ],
-      "completedRuns": 0,
-      "bestScore": null,
-      "bestRunSlug": null
+      "completedRuns": 1,
+      "bestScore": 42,
+      "bestRunSlug": "hy4-flash-free"
     },
     {
       "key": "iceman-free",
@@ -672,45 +672,192 @@
       "rank": 3
     },
     {
-      "slug": "flint-1.1-free",
-      "agent": "Flint 1.1 Free",
-      "run": "v2",
-      "profile": "flint-1.1-free",
-      "creator": "Undisclosed (OpenCode free preview)",
-      "modelId": "opencode/flint-v1.1-free",
-      "harness": "opencode",
-      "date": "2026-12-23",
-      "status": "pending",
-      "proposed": true,
-      "freeRoute": true,
-      "result": "Route 2000 — Normandie",
-      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
-      "game": null,
-      "source": null,
-      "thumbnail": null,
-      "score": null,
-      "budgetUsd": 5,
-      "costUsd": null,
-      "scoreBand": null,
-      "scoreBreakdown": null,
-      "evaluationMethod": null,
-      "evaluatedAt": null,
-      "evaluation": null,
-      "evaluationPage": null,
-      "dimensions": null,
-      "visualAudit": null,
-      "notes": [],
-      "caps": [],
-      "knownGaps": [],
-      "rank": 4
-    },
-    {
       "slug": "hy4-flash-free",
       "agent": "Hy4 flash Free",
       "run": "v2",
       "profile": "hy4-flash-free",
       "creator": "Undisclosed (OpenCode free preview)",
       "modelId": "opencode/hy4-flash-free",
+      "harness": "opencode",
+      "date": "2026-12-23",
+      "status": "completed",
+      "proposed": true,
+      "freeRoute": true,
+      "result": "Route 2000 — Normandie",
+      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
+      "game": "results/hy4-flash-free/index.html",
+      "source": "results/hy4-flash-free/",
+      "thumbnail": "results/hy4-flash-free/evaluation/gameplay.png",
+      "score": 42,
+      "budgetUsd": 5,
+      "costUsd": 0,
+      "scoreBand": "Partial",
+      "scoreBreakdown": {
+        "playability": 15,
+        "driving": 15,
+        "cars": 4.8,
+        "world": 10.5,
+        "natureAudio": 10,
+        "uiMobile": 8.9,
+        "engineering": 9.7,
+        "fun": 7.2
+      },
+      "evaluationMethod": "automated-playwright-v2",
+      "evaluatedAt": "2026-12-24T04:31:23.215Z",
+      "evaluation": "results/hy4-flash-free/evaluation/evaluation.json",
+      "evaluationPage": "results/hy4-flash-free/evaluation.html",
+      "dimensions": [
+        {
+          "key": "playability",
+          "label": "Playability & race loop",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "driving",
+          "label": "Driving feel, AI & collisions",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "cars",
+          "label": "Car craft & variety",
+          "score": 4.8,
+          "max": 15
+        },
+        {
+          "key": "world",
+          "label": "World, route & scenery",
+          "score": 10.5,
+          "max": 15
+        },
+        {
+          "key": "natureAudio",
+          "label": "Nature, atmosphere & audio",
+          "score": 10,
+          "max": 10
+        },
+        {
+          "key": "uiMobile",
+          "label": "UI, HUD & mobile",
+          "score": 8.9,
+          "max": 10
+        },
+        {
+          "key": "engineering",
+          "label": "Engineering & robustness",
+          "score": 9.7,
+          "max": 10
+        },
+        {
+          "key": "fun",
+          "label": "Fun, polish & originality",
+          "score": 7.2,
+          "max": 10
+        }
+      ],
+      "visualAudit": {
+        "ok": true,
+        "model": "opencode/muse-ember-1.1-free",
+        "promptVersion": "route2000-visual-judge-v2",
+        "report": "results/hy4-flash-free/evaluation/visual-judge.json",
+        "verdict": {
+          "gameplay_recognizable_3d_racer": true,
+          "gameplay_functional": false,
+          "camera_and_scene_sensible": true,
+          "menu_race_consistent": false,
+          "car_on_road_at_throttle": false,
+          "throttle_motion_detected": true,
+          "vehicle_geometry_correct": false,
+          "car_body_complete": false,
+          "shaders_materials_complete": false,
+          "all_visible_objects_complete": false,
+          "wheel_rotation_axis_correct": null,
+          "wheels_roll_direction_correct": null,
+          "wheels_steer_plausible": null,
+          "steering_response_correct": false,
+          "graphics_quality": 3,
+          "vehicle_detail": 2,
+          "scene_quality": 4,
+          "ui_quality": 6,
+          "issues": [
+            "Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning",
+            "A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png",
+            "The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs",
+            "Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces",
+            "Overhead power lines render as broken dotted/dashed lines",
+            "In steer-right.png the car remains in open grass heading away from the road on its right, with no clear right turn toward the road",
+            "The polished menu UI and larger menu car are mismatched with the crude primitive race-world rendering, and the eighth garage entry is clipped at the bottom of the menu",
+            "In the mobile view the player car dominates the foreground at excessive scale and the top progress label is crowded and wrapped"
+          ],
+          "summary": "A recognizable 3D racer with a polished HUD, but straight throttle immediately drives off-road through a fence in a crude flat-shaded world with an incomplete-looking car."
+        },
+        "error": null
+      },
+      "notes": [
+        "Visual judge: race gameplay presentation is broken, frozen or non-functional",
+        "Visual judge: vehicle geometry, proportions or wheel placement is visibly broken",
+        "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)",
+        "Visual judge: visible surfaces use incomplete or placeholder shaders/materials",
+        "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built",
+        "Visual judge: steering input produces a wrong or broken response",
+        "Visual judge: menu and race captures do not look like the same game/quality",
+        "Visual judge: graphics quality is 3/10",
+        "Visual judge: vehicle detail is 2/10",
+        "Only 0 car(s) detected; prompt asks for at least six.",
+        "Visual judge: Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning",
+        "Visual judge: A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png",
+        "Visual judge: The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs",
+        "Visual judge: Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces"
+      ],
+      "caps": [
+        {
+          "cap": 50,
+          "reason": "Visual judge: race gameplay presentation is broken, frozen or non-functional"
+        },
+        {
+          "cap": 60,
+          "reason": "Visual judge: vehicle geometry, proportions or wheel placement is visibly broken"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)"
+        },
+        {
+          "cap": 60,
+          "reason": "Visual judge: visible surfaces use incomplete or placeholder shaders/materials"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built"
+        },
+        {
+          "cap": 55,
+          "reason": "Visual judge: steering input produces a wrong or broken response"
+        },
+        {
+          "cap": 70,
+          "reason": "Visual judge: menu and race captures do not look like the same game/quality"
+        },
+        {
+          "cap": 60,
+          "reason": "Visual judge: graphics quality is 3/10"
+        },
+        {
+          "cap": 58,
+          "reason": "Visual judge: vehicle detail is 2/10"
+        }
+      ],
+      "knownGaps": [],
+      "rank": 4
+    },
+    {
+      "slug": "flint-1.1-free",
+      "agent": "Flint 1.1 Free",
+      "run": "v2",
+      "profile": "flint-1.1-free",
+      "creator": "Undisclosed (OpenCode free preview)",
+      "modelId": "opencode/flint-v1.1-free",
       "harness": "opencode",
       "date": "2026-12-23",
       "status": "pending",

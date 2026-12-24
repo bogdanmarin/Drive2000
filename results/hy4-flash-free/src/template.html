@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Route 2000 — Normandie Sports-Car Rally</title>
+<style>/*__CSS__*/</style>
+<noscript><div style="position:fixed;inset:0;background:#102439;color:#f3ead6;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;padding:24px;text-align:center"><div><h1>Route 2000</h1><p>JavaScript is required to play this 3D racing game. Please enable JavaScript and reload.</p></div></div></noscript>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="fatal" class="hidden"><div><h1>WebGL unavailable</h1><p>Route 2000 needs WebGL. Please enable hardware acceleration or use a modern browser.</p></div></div>
+<div id="toast" class="hidden"></div>
+<div id="ui">
+  <div id="menu">
+    <div class="mhead">
+      <div class="brand"><h1>ROUTE <span>2000</span></h1><p>Normandie Sports-Car Rally · Point to Point</p></div>
+      <div class="headright">
+        <div class="badge tag">Best <b id="menuBest">--:--.--</b></div>
+        <button class="iconbtn" id="menuMute">SOUND ON</button>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="panel"><h2>Garage · 8 Machines</h2><div id="carList"></div></div>
+      <div class="centerspacer"><div class="centerpill">Selected <b id="centerCar">Aurelia 250 GT</b></div></div>
+      <div class="panel" id="detail">
+        <h2>Technical Sheet</h2>
+        <div class="sub" id="detailEra">1957 · Classic Coupé</div>
+        <div class="big" id="detailName">Aurelia 250 GT</div>
+        <div class="desc" id="detailDesc"></div>
+        <div class="stat"><div class="row"><span>TOP SPEED</span><b id="valTop">212 km/h</b></div><div class="bar"><i id="barTop"></i></div></div>
+        <div class="stat"><div class="row"><span>ACCELERATION</span><b id="valAcc">66/100</b></div><div class="bar"><i id="barAcc"></i></div></div>
+        <div class="stat"><div class="row"><span>GRIP / HANDLING</span><b id="valGrip">72/100</b></div><div class="bar"><i id="barGrip"></i></div></div>
+        <h2 style="margin-top:8px">Difficulty</h2>
+        <div class="pills">
+          <button class="pill" data-diff="rookie">Rookie</button>
+          <button class="pill sel" data-diff="club">Club</button>
+          <button class="pill" data-diff="pro">Pro</button>
+        </div>
+        <button id="startBtn">Start Race</button>
+      </div>
+    </div>
+    <div class="mfoot"><span><b>DRIVE</b> W/↑ gas · S/↓ brake · A/D or ←/→ steer · SPACE handbrake</span><span><b>C</b> camera · <b>R</b> reset · <b>M</b> mute · <b>ESC</b> pause · Touch controls on mobile</span></div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="hudTop">
+      <div class="hudbox" id="posBox">
+        <div class="pos" id="posNum">P5 <small>/ 5</small></div>
+        <div class="hudline"><span>TIME</span><b id="hudTime">00:00.00</b></div>
+        <div class="hudline"><span>BEST</span><b id="hudBest">--:--.--</b></div>
+      </div>
+      <div id="progWrap">
+        <div id="sectionName">Normandie Farmland</div>
+        <div id="progBar"><i id="progFill"></i><span class="flag">⚑</span></div>
+      </div>
+      <div id="hudRight">
+        <canvas id="minimap" width="132" height="132"></canvas>
+        <div class="hudbtns">
+          <button class="iconbtn" id="camBtn">CAM</button>
+          <button class="iconbtn" id="muteBtn">SND ON</button>
+          <button class="iconbtn" id="resetBtn">RST</button>
+          <button class="iconbtn" id="pauseBtn">II</button>
+        </div>
+      </div>
+    </div>
+    <div class="hudbox" id="speedBox">
+      <div id="speedVal">0<small>KM/H</small></div>
+      <div id="gearRow"><span id="gearVal">1</span><div id="rpmBar"><i id="rpmFill"></i></div></div>
+    </div>
+    <div id="offroadWarn" class="hidden">OFF ROAD — GRIP LOST</div>
+  </div>
+
+  <div id="countdown" class="hidden"><div id="countNum">3</div></div>
+
+  <div id="pauseOverlay" class="overlay hidden">
+    <div class="modal"><div class="tag">Route 2000</div><h2>Paused</h2>
+      <p>Take a breath in the Normandie countryside.</p>
+      <div class="btnrow"><button class="btn" id="resumeBtn">Resume</button><button class="btn sec" id="restartBtn">Restart</button><button class="btn sec" id="pauseGarage">Garage</button></div>
+    </div>
+  </div>
+
+  <div id="finishPanel" class="hudbox hidden">
+    <div class="tag">Finish · Lac du Belvédère</div>
+    <h2 id="finishPos">P1 / 5</h2>
+    <div class="frow"><span>Your time</span><b id="finishTime">00:00.00</b></div>
+    <div class="frow"><span>Best time</span><b id="finishBest">00:00.00</b></div>
+    <div class="frow"><span>Machine</span><b id="finishCar"></b></div>
+    <div class="newbest hidden" id="finishNew">★ NEW PERSONAL BEST ★</div>
+    <div class="btnrow" style="margin-top:14px"><button class="btn" id="againBtn">Race Again</button><button class="btn sec" id="finishGarage">Garage</button></div>
+  </div>
+
+  <div id="touch">
+    <button class="tbtn" id="tLeft">◀</button>
+    <button class="tbtn" id="tRight">▶</button>
+    <button class="tbtn" id="tGas">GAS</button>
+    <button class="tbtn" id="tBrake">BRK</button>
+    <button class="tbtn" id="tHand">DRIFT</button>
+  </div>
+</div>
+<script>/*__JS__*/</script>
+</body>
+</html>

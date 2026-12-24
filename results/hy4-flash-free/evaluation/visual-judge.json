@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "model": "opencode/muse-ember-1.1-free",
+  "harness": "opencode",
+  "promptVersion": "route2000-visual-judge-v2",
+  "frames": [
+    "menu.png",
+    "race-start.png",
+    "gameplay.png",
+    "motion.png",
+    "drive-later.png",
+    "car-a.png",
+    "car-b.png",
+    "steer-right.png",
+    "mobile.png"
+  ],
+  "latencyMs": 20111,
+  "attempts": 1,
+  "verdict": {
+    "gameplay_recognizable_3d_racer": true,
+    "gameplay_functional": false,
+    "camera_and_scene_sensible": true,
+    "menu_race_consistent": false,
+    "car_on_road_at_throttle": false,
+    "throttle_motion_detected": true,
+    "vehicle_geometry_correct": false,
+    "car_body_complete": false,
+    "shaders_materials_complete": false,
+    "all_visible_objects_complete": false,
+    "wheel_rotation_axis_correct": null,
+    "wheels_roll_direction_correct": null,
+    "wheels_steer_plausible": null,
+    "steering_response_correct": false,
+    "graphics_quality": 3,
+    "vehicle_detail": 2,
+    "scene_quality": 4,
+    "ui_quality": 6,
+    "issues": [
+      "Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning",
+      "A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png",
+      "The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs",
+      "Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces",
+      "Overhead power lines render as broken dotted/dashed lines",
+      "In steer-right.png the car remains in open grass heading away from the road on its right, with no clear right turn toward the road",
+      "The polished menu UI and larger menu car are mismatched with the crude primitive race-world rendering, and the eighth garage entry is clipped at the bottom of the menu",
+      "In the mobile view the player car dominates the foreground at excessive scale and the top progress label is crowded and wrapped"
+    ],
+    "summary": "A recognizable 3D racer with a polished HUD, but straight throttle immediately drives off-road through a fence in a crude flat-shaded world with an incomplete-looking car."
+  },
+  "gameSha256": "ce90e33c5161a6b04496390c180800be452fc6064df930ace71f3ad051ce2f26"
+}
