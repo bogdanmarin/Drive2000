@@ -18,8 +18,8 @@
       "script": "benchmark/visual-judge.mjs",
       "modelId": "opencode/muse-ember-1.1-free",
       "harness": "opencode",
-      "promptVersion": "route2000-visual-judge-v2",
-      "note": "Independent vision-language model on a free route; not one of the benchmarked models. One audit per result. It reviews menu, race-start, throttle motion, steering, car close-ups and phone frames and returns a strict JSON visual verdict."
+      "promptVersion": "route2000-visual-judge-v3",
+      "note": "Independent vision-language model on a free route; not one of the benchmarked models. One audit per result. It reviews menu, race-start, throttle motion, steering, car close-ups and phone frames and returns a strict JSON visual verdict, with capture context so fixed-probe off-road frames are not treated as gameplay defects by themselves."
     }
   },
   "constraints": {
@@ -144,7 +144,7 @@
         "claude-opus-5-6"
       ],
       "completedRuns": 1,
-      "bestScore": 50,
+      "bestScore": 94,
       "bestRunSlug": "claude-opus-5-6",
       "bestFixedRunSlug": null
     },
@@ -168,7 +168,7 @@
         "deepseek-v4.1-flash-free"
       ],
       "completedRuns": 1,
-      "bestScore": 42,
+      "bestScore": 34,
       "bestRunSlug": "deepseek-v4.1-flash-free",
       "bestFixedRunSlug": "deepseek-v4.1-flash-free"
     },
@@ -214,7 +214,7 @@
         "hy4-flash-free"
       ],
       "completedRuns": 1,
-      "bestScore": 42,
+      "bestScore": 55,
       "bestRunSlug": "hy4-flash-free",
       "bestFixedRunSlug": "hy4-flash-free"
     },
@@ -337,128 +337,12 @@
         "subq-savant-1.4-free"
       ],
       "completedRuns": 1,
-      "bestScore": 55,
+      "bestScore": 91,
       "bestRunSlug": "subq-savant-1.4-free",
       "bestFixedRunSlug": "subq-savant-1.4-free"
     }
   ],
   "runs": [
-    {
-      "slug": "subq-savant-1.4-free",
-      "agent": "SubQ Savant 1.4 Free",
-      "run": "v2",
-      "profile": "subq-savant-1.4-free",
-      "creator": "Subquadratic",
-      "modelId": "opencode/subq-savant-1.4-free",
-      "harness": "opencode",
-      "date": "2026-12-23",
-      "status": "completed",
-      "proposed": true,
-      "freeRoute": true,
-      "result": "Route 2000 — Normandie",
-      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
-      "game": "results/subq-savant-1.4-free/index.html",
-      "fixedGame": "results/subq-savant-1.4-free/fixed.html",
-      "fixedVersion": "33f6681a",
-      "fixedLabel": "After-fix build",
-      "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
-      "fixedNotes": [
-        "Removed the menu backdrop blur that made the car and scenery unreadable.",
-        "Added a gentle road-following assist when no steering input is held so straight throttle stays on the road.",
-        "Converted touch controls to accessible buttons with clear LEFT/RIGHT labels.",
-        "Scaled the chase camera for portrait screens so the car no longer dominates the mobile view.",
-        "Synced the camera anchor's vertical position to the damped car height so the chase camera follows road elevation and stays above the terrain."
-      ],
-      "source": "results/subq-savant-1.4-free/",
-      "thumbnail": "results/subq-savant-1.4-free/evaluation/gameplay.png",
-      "score": 55,
-      "budgetUsd": 5,
-      "costUsd": 0,
-      "scoreBand": "Partial",
-      "scoreBreakdown": {
-        "playability": 15,
-        "driving": 13.5,
-        "cars": 13.9,
-        "world": 12,
-        "natureAudio": 10,
-        "uiMobile": 7.5,
-        "engineering": 9.7,
-        "fun": 8.2
-      },
-      "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-23T22:16:23.986Z",
-      "evaluation": "results/subq-savant-1.4-free/evaluation/evaluation.json",
-      "evaluationPage": "results/subq-savant-1.4-free/evaluation.html",
-      "dimensions": [
-        {
-          "key": "playability",
-          "label": "Playability & race loop",
-          "score": 15,
-          "max": 15
-        },
-        {
-          "key": "driving",
-          "label": "Driving feel, AI & collisions",
-          "score": 13.5,
-          "max": 15
-        },
-        {
-          "key": "cars",
-          "label": "Car craft & variety",
-          "score": 13.9,
-          "max": 15
-        },
-        {
-          "key": "world",
-          "label": "World, route & scenery",
-          "score": 12,
-          "max": 15
-        },
-        {
-          "key": "natureAudio",
-          "label": "Nature, atmosphere & audio",
-          "score": 10,
-          "max": 10
-        },
-        {
-          "key": "uiMobile",
-          "label": "UI, HUD & mobile",
-          "score": 7.5,
-          "max": 10
-        },
-        {
-          "key": "engineering",
-          "label": "Engineering & robustness",
-          "score": 9.7,
-          "max": 10
-        },
-        {
-          "key": "fun",
-          "label": "Fun, polish & originality",
-          "score": 8.2,
-          "max": 10
-        }
-      ],
-      "visualAudit": {
-        "ok": false,
-        "model": "opencode/muse-ember-1.1-free",
-        "promptVersion": "route2000-visual-judge-v2",
-        "report": "results/subq-savant-1.4-free/evaluation/visual-judge.json",
-        "verdict": null,
-        "error": "visual judge timed out"
-      },
-      "notes": [
-        "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
-      ],
-      "caps": [
-        {
-          "cap": 55,
-          "reason": "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
-        }
-      ],
-      "knownGaps": [],
-      "rank": 1
-    },
     {
       "slug": "claude-opus-5-6",
       "agent": "Claude Opus 5.6",
@@ -481,22 +365,22 @@
       "fixedNotes": null,
       "source": "results/claude-opus-5-6/",
       "thumbnail": "results/claude-opus-5-6/evaluation/gameplay.png",
-      "score": 50,
+      "score": 94,
       "budgetUsd": 5,
       "costUsd": 4.486528,
-      "scoreBand": "Partial",
+      "scoreBand": "Exceptional",
       "scoreBreakdown": {
         "playability": 15,
         "driving": 15,
-        "cars": 13.3,
-        "world": 9.8,
+        "cars": 13.5,
+        "world": 13,
         "natureAudio": 9.1,
         "uiMobile": 9.2,
         "engineering": 10,
-        "fun": 7.3
+        "fun": 9
       },
       "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-24T12:59:01.717Z",
+      "evaluatedAt": "2026-12-24T13:25:00.629Z",
       "evaluation": "results/claude-opus-5-6/evaluation/evaluation.json",
       "evaluationPage": "results/claude-opus-5-6/evaluation.html",
       "dimensions": [
@@ -515,13 +399,13 @@
         {
           "key": "cars",
           "label": "Car craft & variety",
-          "score": 13.3,
+          "score": 13.5,
           "max": 15
         },
         {
           "key": "world",
           "label": "World, route & scenery",
-          "score": 9.8,
+          "score": 13,
           "max": 15
         },
         {
@@ -545,6 +429,289 @@
         {
           "key": "fun",
           "label": "Fun, polish & originality",
+          "score": 9,
+          "max": 10
+        }
+      ],
+      "visualAudit": {
+        "ok": true,
+        "model": "opencode/muse-ember-1.1-free",
+        "promptVersion": "route2000-visual-judge-v3",
+        "report": "results/claude-opus-5-6/evaluation/visual-judge.json",
+        "verdict": {
+          "gameplay_recognizable_3d_racer": true,
+          "gameplay_functional": true,
+          "camera_and_scene_sensible": true,
+          "menu_race_consistent": true,
+          "car_on_road_at_throttle": true,
+          "throttle_motion_detected": true,
+          "vehicle_geometry_correct": true,
+          "car_body_complete": true,
+          "shaders_materials_complete": true,
+          "all_visible_objects_complete": true,
+          "wheel_rotation_axis_correct": null,
+          "wheels_roll_direction_correct": null,
+          "wheels_steer_plausible": null,
+          "steering_response_correct": null,
+          "graphics_quality": 7,
+          "vehicle_detail": 6,
+          "scene_quality": 7,
+          "ui_quality": 7,
+          "issues": [
+            "Low-resolution pixelated textures on road, grass and car bodywork with visible aliasing",
+            "Trees and rival cars ahead are simplistic repeated low-poly forms with limited detail",
+            "Player car rear panel is a largely featureless grey band and rear-on chase view hides front-wheel steering and wheel rotation",
+            "Mobile HUD is crowded at the top and the large countdown number obscures the start banner text"
+          ],
+          "summary": "A coherent polished third-person 3D racer with a complete player car, readable HUD and clear throttle progression, limited mainly by low-resolution textures, simple scenery/rival models and rear-view wheel visibility."
+        },
+        "error": null
+      },
+      "notes": [
+        "Visual judge: Low-resolution pixelated textures on road, grass and car bodywork with visible aliasing",
+        "Visual judge: Trees and rival cars ahead are simplistic repeated low-poly forms with limited detail",
+        "Visual judge: Player car rear panel is a largely featureless grey band and rear-on chase view hides front-wheel steering and wheel rotation",
+        "Visual judge: Mobile HUD is crowded at the top and the large countdown number obscures the start banner text"
+      ],
+      "caps": [],
+      "knownGaps": [],
+      "rank": 1
+    },
+    {
+      "slug": "subq-savant-1.4-free",
+      "agent": "SubQ Savant 1.4 Free",
+      "run": "v2",
+      "profile": "subq-savant-1.4-free",
+      "creator": "Subquadratic",
+      "modelId": "opencode/subq-savant-1.4-free",
+      "harness": "opencode",
+      "date": "2026-12-23",
+      "status": "completed",
+      "proposed": true,
+      "freeRoute": true,
+      "result": "Route 2000 — Normandie",
+      "summary": "This folder contains two standalone playable builds:",
+      "game": "results/subq-savant-1.4-free/index.html",
+      "fixedGame": "results/subq-savant-1.4-free/fixed.html",
+      "fixedVersion": "33f6681a",
+      "fixedLabel": "After-fix build",
+      "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+      "fixedNotes": [
+        "Removed the menu backdrop blur that made the car and scenery unreadable.",
+        "Added a gentle road-following assist when no steering input is held so straight throttle stays on the road.",
+        "Converted touch controls to accessible buttons with clear LEFT/RIGHT labels.",
+        "Scaled the chase camera for portrait screens so the car no longer dominates the mobile view.",
+        "Synced the camera anchor's vertical position to the damped car height so the chase camera follows road elevation and stays above the terrain."
+      ],
+      "source": "results/subq-savant-1.4-free/",
+      "thumbnail": "results/subq-savant-1.4-free/evaluation/gameplay.png",
+      "score": 91,
+      "budgetUsd": 5,
+      "costUsd": 0,
+      "scoreBand": "Exceptional",
+      "scoreBreakdown": {
+        "playability": 15,
+        "driving": 13.5,
+        "cars": 13.1,
+        "world": 12.8,
+        "natureAudio": 10,
+        "uiMobile": 8.3,
+        "engineering": 10,
+        "fun": 8.6
+      },
+      "evaluationMethod": "automated-playwright-v2",
+      "evaluatedAt": "2026-12-24T13:27:46.455Z",
+      "evaluation": "results/subq-savant-1.4-free/evaluation/evaluation.json",
+      "evaluationPage": "results/subq-savant-1.4-free/evaluation.html",
+      "dimensions": [
+        {
+          "key": "playability",
+          "label": "Playability & race loop",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "driving",
+          "label": "Driving feel, AI & collisions",
+          "score": 13.5,
+          "max": 15
+        },
+        {
+          "key": "cars",
+          "label": "Car craft & variety",
+          "score": 13.1,
+          "max": 15
+        },
+        {
+          "key": "world",
+          "label": "World, route & scenery",
+          "score": 12.8,
+          "max": 15
+        },
+        {
+          "key": "natureAudio",
+          "label": "Nature, atmosphere & audio",
+          "score": 10,
+          "max": 10
+        },
+        {
+          "key": "uiMobile",
+          "label": "UI, HUD & mobile",
+          "score": 8.3,
+          "max": 10
+        },
+        {
+          "key": "engineering",
+          "label": "Engineering & robustness",
+          "score": 10,
+          "max": 10
+        },
+        {
+          "key": "fun",
+          "label": "Fun, polish & originality",
+          "score": 8.6,
+          "max": 10
+        }
+      ],
+      "visualAudit": {
+        "ok": true,
+        "model": "opencode/muse-ember-1.1-free",
+        "promptVersion": "route2000-visual-judge-v3",
+        "report": "results/subq-savant-1.4-free/evaluation/visual-judge.json",
+        "verdict": {
+          "gameplay_recognizable_3d_racer": true,
+          "gameplay_functional": true,
+          "camera_and_scene_sensible": true,
+          "menu_race_consistent": true,
+          "car_on_road_at_throttle": true,
+          "throttle_motion_detected": true,
+          "vehicle_geometry_correct": true,
+          "car_body_complete": true,
+          "shaders_materials_complete": true,
+          "all_visible_objects_complete": true,
+          "wheel_rotation_axis_correct": null,
+          "wheels_roll_direction_correct": null,
+          "wheels_steer_plausible": null,
+          "steering_response_correct": null,
+          "graphics_quality": 5,
+          "vehicle_detail": 5,
+          "scene_quality": 6,
+          "ui_quality": 5,
+          "issues": [
+            "Race rendering is heavily pixelated with flat, sparsely textured terrain and primitive cone/sphere trees.",
+            "The direct rear chase view largely hides the wheels and tyres, leaving only small dark protrusions under the rear bumper.",
+            "Tail lights are crude small red marks and rear body trim/detail is minimal.",
+            "In the mobile view, touch controls overlap the minimap area and the steering buttons show generic placeholder glyphs.",
+            "A cloud visually overlaps the top HUD in drive-later.png."
+          ],
+          "summary": "A coherent low-poly third-person racer with clear forward motion and HUD progression, but pixelated flat-shaded visuals, hidden wheels, and flawed mobile controls limit its polish."
+        },
+        "error": null
+      },
+      "notes": [
+        "Visual judge: Race rendering is heavily pixelated with flat, sparsely textured terrain and primitive cone/sphere trees.",
+        "Visual judge: The direct rear chase view largely hides the wheels and tyres, leaving only small dark protrusions under the rear bumper.",
+        "Visual judge: Tail lights are crude small red marks and rear body trim/detail is minimal.",
+        "Visual judge: In the mobile view, touch controls overlap the minimap area and the steering buttons show generic placeholder glyphs."
+      ],
+      "caps": [],
+      "knownGaps": [],
+      "rank": 2
+    },
+    {
+      "slug": "hy4-flash-free",
+      "agent": "Hy4 flash Free",
+      "run": "v2",
+      "profile": "hy4-flash-free",
+      "creator": "Undisclosed (OpenCode free preview)",
+      "modelId": "opencode/hy4-flash-free",
+      "harness": "opencode",
+      "date": "2026-12-23",
+      "status": "completed",
+      "proposed": true,
+      "freeRoute": true,
+      "result": "Route 2000 — Normandie",
+      "summary": "This folder contains two standalone playable builds:",
+      "game": "results/hy4-flash-free/index.html",
+      "fixedGame": "results/hy4-flash-free/fixed.html",
+      "fixedVersion": "54b54428",
+      "fixedLabel": "After-fix build",
+      "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
+      "fixedNotes": [
+        "Corrected the player steering direction and added a gentle road-following assist when no steering input is held.",
+        "Fixed the touch overlay selector so mobile controls appear, and scaled the chase camera for portrait screens.",
+        "Replaced sparse fence colliders with continuous rail collision so wooden fences no longer pass through the car.",
+        "Moved wheels out to the body edge so all four wheels are visible, made power lines continuous, and compacted the garage list so all 8 cars fit.",
+        "Added data-car-id controls on car cards and tighter mobile HUD sizing.",
+        "Grounded cars on the actual road surface (and blended shoulder) elevation instead of the lowered terrain bed, so vehicles no longer sink under the road.",
+        "Fixed the road-following assist's lateral range check (using player.d) so no-steer throttle tracks the road."
+      ],
+      "source": "results/hy4-flash-free/",
+      "thumbnail": "results/hy4-flash-free/evaluation/gameplay.png",
+      "score": 55,
+      "budgetUsd": 5,
+      "costUsd": 0,
+      "scoreBand": "Partial",
+      "scoreBreakdown": {
+        "playability": 15,
+        "driving": 15,
+        "cars": 4.9,
+        "world": 12.8,
+        "natureAudio": 10,
+        "uiMobile": 9,
+        "engineering": 10,
+        "fun": 7.3
+      },
+      "evaluationMethod": "automated-playwright-v2",
+      "evaluatedAt": "2026-12-24T13:35:00.560Z",
+      "evaluation": "results/hy4-flash-free/evaluation/evaluation.json",
+      "evaluationPage": "results/hy4-flash-free/evaluation.html",
+      "dimensions": [
+        {
+          "key": "playability",
+          "label": "Playability & race loop",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "driving",
+          "label": "Driving feel, AI & collisions",
+          "score": 15,
+          "max": 15
+        },
+        {
+          "key": "cars",
+          "label": "Car craft & variety",
+          "score": 4.9,
+          "max": 15
+        },
+        {
+          "key": "world",
+          "label": "World, route & scenery",
+          "score": 12.8,
+          "max": 15
+        },
+        {
+          "key": "natureAudio",
+          "label": "Nature, atmosphere & audio",
+          "score": 10,
+          "max": 10
+        },
+        {
+          "key": "uiMobile",
+          "label": "UI, HUD & mobile",
+          "score": 9,
+          "max": 10
+        },
+        {
+          "key": "engineering",
+          "label": "Engineering & robustness",
+          "score": 10,
+          "max": 10
+        },
+        {
+          "key": "fun",
+          "label": "Fun, polish & originality",
           "score": 7.3,
           "max": 10
         }
@@ -552,65 +719,54 @@
       "visualAudit": {
         "ok": true,
         "model": "opencode/muse-ember-1.1-free",
-        "promptVersion": "route2000-visual-judge-v2",
-        "report": "results/claude-opus-5-6/evaluation/visual-judge.json",
+        "promptVersion": "route2000-visual-judge-v3",
+        "report": "results/hy4-flash-free/evaluation/visual-judge.json",
         "verdict": {
           "gameplay_recognizable_3d_racer": true,
-          "gameplay_functional": false,
-          "camera_and_scene_sensible": false,
+          "gameplay_functional": true,
+          "camera_and_scene_sensible": true,
           "menu_race_consistent": true,
           "car_on_road_at_throttle": true,
           "throttle_motion_detected": true,
           "vehicle_geometry_correct": true,
-          "car_body_complete": true,
+          "car_body_complete": false,
           "shaders_materials_complete": true,
-          "all_visible_objects_complete": false,
+          "all_visible_objects_complete": true,
           "wheel_rotation_axis_correct": null,
           "wheels_roll_direction_correct": null,
           "wheels_steer_plausible": null,
-          "steering_response_correct": true,
-          "graphics_quality": 6,
-          "vehicle_detail": 5,
+          "steering_response_correct": null,
+          "graphics_quality": 5,
+          "vehicle_detail": 4,
           "scene_quality": 6,
           "ui_quality": 7,
           "issues": [
-            "race-start.png is a solid pale-blue void with no car, road, terrain or scenery despite the HUD showing 53 km/h at 0:01.82",
-            "steer-right.png has a huge dark tree canopy clipping across and obscuring the right side of the camera view",
-            "drive-later.png shows the car deep off-road in featureless grass with no road visible",
-            "Rear close-ups show the wheels only as tiny dark edges, so wheel rotation and front-wheel steering cannot be verified",
-            "Two small exhaust-like protrusions hang oddly below the rear plate in the close-ups",
-            "The player's rear bodywork is rough, with a plain grey rear panel and flat pink taillight blocks compared with the polished menu render",
-            "Four lower menu car cards are empty dark-green tiles with no car images"
+            "Player car rear is a plain beige slab with no clearly visible tail-light lenses, trim/door detail or wheel hubs; rear wheels read as thin half-hidden black slabs.",
+            "Side/menu wheels show only lower semicircles below a straight body edge with no clear finished wheel-arch and tyre detail.",
+            "Exhaust stubs hang below the rear bumper with little visible attachment or detail.",
+            "Flat sparsely textured low-poly materials on the car body, grass and cone/blob trees limit the finish.",
+            "Menu garage list clips the bottom entry row, and the mobile portrait view compresses the top progress HUD, places the camera very close behind an oversized car and shows no visible touch driving controls."
           ],
-          "summary": "A recognizable stylized 3D racer with clear throttle motion and correct rightward steering, undermined by a blank sky-only race-start camera, severe tree clipping while steering, off-road excursions, and barely visible wheels."
+          "summary": "Recognizable functional 3D racer with coherent HUD, scenery and on-road motion, but the player car is a plain low-detail model with incomplete lights and wheel finish, plus menu/mobile clipping flaws."
         },
         "error": null
       },
       "notes": [
-        "Visual judge: race gameplay presentation is broken, frozen or non-functional",
-        "Visual judge: camera/scene view is clipped, inverted, under terrain or incoherent",
-        "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built",
-        "Visual judge: race-start.png is a solid pale-blue void with no car, road, terrain or scenery despite the HUD showing 53 km/h at 0:01.82",
-        "Visual judge: steer-right.png has a huge dark tree canopy clipping across and obscuring the right side of the camera view",
-        "Visual judge: drive-later.png shows the car deep off-road in featureless grass with no road visible",
-        "Visual judge: Rear close-ups show the wheels only as tiny dark edges, so wheel rotation and front-wheel steering cannot be verified"
+        "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)",
+        "Only 0 car(s) detected; prompt asks for at least six.",
+        "Visual judge: Player car rear is a plain beige slab with no clearly visible tail-light lenses, trim/door detail or wheel hubs; rear wheels read as thin half-hidden black slabs.",
+        "Visual judge: Side/menu wheels show only lower semicircles below a straight body edge with no clear finished wheel-arch and tyre detail.",
+        "Visual judge: Exhaust stubs hang below the rear bumper with little visible attachment or detail.",
+        "Visual judge: Flat sparsely textured low-poly materials on the car body, grass and cone/blob trees limit the finish."
       ],
       "caps": [
         {
-          "cap": 50,
-          "reason": "Visual judge: race gameplay presentation is broken, frozen or non-functional"
-        },
-        {
           "cap": 55,
-          "reason": "Visual judge: camera/scene view is clipped, inverted, under terrain or incoherent"
-        },
-        {
-          "cap": 55,
-          "reason": "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built"
+          "reason": "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)"
         }
       ],
       "knownGaps": [],
-      "rank": 2
+      "rank": 3
     },
     {
       "slug": "big-pickle",
@@ -647,14 +803,14 @@
         "playability": 15,
         "driving": 14,
         "cars": 13,
-        "world": 10.5,
+        "world": 10.4,
         "natureAudio": 10,
-        "uiMobile": 7.1,
+        "uiMobile": 7.3,
         "engineering": 9.7,
         "fun": 7.2
       },
       "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-23T22:13:00.963Z",
+      "evaluatedAt": "2026-12-24T13:29:14.538Z",
       "evaluation": "results/big-pickle/evaluation/evaluation.json",
       "evaluationPage": "results/big-pickle/evaluation.html",
       "dimensions": [
@@ -679,7 +835,7 @@
         {
           "key": "world",
           "label": "World, route & scenery",
-          "score": 10.5,
+          "score": 10.4,
           "max": 15
         },
         {
@@ -691,7 +847,7 @@
         {
           "key": "uiMobile",
           "label": "UI, HUD & mobile",
-          "score": 7.1,
+          "score": 7.3,
           "max": 10
         },
         {
@@ -710,7 +866,7 @@
       "visualAudit": {
         "ok": true,
         "model": "opencode/muse-ember-1.1-free",
-        "promptVersion": "route2000-visual-judge-v2",
+        "promptVersion": "route2000-visual-judge-v3",
         "report": "results/big-pickle/evaluation/visual-judge.json",
         "verdict": {
           "gameplay_recognizable_3d_racer": true,
@@ -725,22 +881,23 @@
           "all_visible_objects_complete": false,
           "wheel_rotation_axis_correct": false,
           "wheels_roll_direction_correct": false,
-          "wheels_steer_plausible": false,
+          "wheels_steer_plausible": null,
           "steering_response_correct": null,
           "graphics_quality": 3,
           "vehicle_detail": 2,
-          "scene_quality": 4,
-          "ui_quality": 4,
+          "scene_quality": 3,
+          "ui_quality": 5,
           "issues": [
-            "GO! prompt remains overlaid in every race frame long after the start",
-            "Rear wheels appear as thin circular rings facing the camera, across the expected axle, detached-looking, treadless/spokeless and identical in car-a/car-b despite forward motion",
-            "Car is a boxy flat-red slab from the rear with no readable roof, pillars, glass, wheel arches, bumpers or detailed lights/trim, plus an unexplained white blob on the roof",
-            "Trees are sphere-on-stick blobs, poles are bare sticks, grass/sky are flat bands, and distant black rocks appear floating at the horizon",
-            "Polished detailed menu/garage contrasts sharply with the primitive low-poly race rendering",
-            "Drive-later frame shows the car drifting off the left edge onto grass while the road curves right",
-            "Mobile portrait view clips the ROUTE gantry text, overlaps GET READY with the car, truncates HANDBRAKE, and overlaps BRAKE/GAS buttons with the tip panel"
+            "GO! prompt remains visible seconds into the race in gameplay, motion and drive-later frames",
+            "Closed Alouette 62 shows no readable roof, pillars or glass; the rear view is a flat red deck with an unexplained white disc",
+            "Rear wheels protrude as vertical rings facing the camera with a fore-aft axle, looking detached and the wrong axis",
+            "No discernible forward wheel roll is visible between car-a.png and car-b.png while the car advances",
+            "Car body is boxy and squashed with minimal lights, bumpers, trim and panel detail",
+            "Race world uses flat untextured terrain and sky, sphere-canopy trees and stick utility poles without wires, reading as primitive placeholders",
+            "Polished menu UI and art direction mismatch the primitive race rendering",
+            "Mobile viewport is clipped and overlapping: ROUTE banner is cut off, HANDBRAKE label is clipped, and the tip box overlaps BRAKE/GAS controls"
           ],
-          "summary": "A moving third-person road racer with readable HUD, but the race view is primitive and inconsistent with the polished menu, the car body and ring-like wrongly oriented wheels are visibly broken, and mobile UI is clipped/overlapping."
+          "summary": "A functional third-person racer whose car moves on-road under throttle, but the primitive race scene, incomplete car body and wrong-axis ring wheels contrast sharply with the polished menu."
         },
         "error": null
       },
@@ -750,14 +907,14 @@
         "Visual judge: visible surfaces use incomplete or placeholder shaders/materials",
         "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built",
         "Visual judge: wheels spin around the wrong axis, roll backward or stay frozen while moving",
-        "Visual judge: wheels point or steer implausibly, are detached or not round",
         "Visual judge: menu and race captures do not look like the same game/quality",
         "Visual judge: graphics quality is 3/10",
         "Visual judge: vehicle detail is 2/10",
-        "Visual judge: GO! prompt remains overlaid in every race frame long after the start",
-        "Visual judge: Rear wheels appear as thin circular rings facing the camera, across the expected axle, detached-looking, treadless/spokeless and identical in car-a/car-b despite forward motion",
-        "Visual judge: Car is a boxy flat-red slab from the rear with no readable roof, pillars, glass, wheel arches, bumpers or detailed lights/trim, plus an unexplained white blob on the roof",
-        "Visual judge: Trees are sphere-on-stick blobs, poles are bare sticks, grass/sky are flat bands, and distant black rocks appear floating at the horizon"
+        "Visual judge: scene quality is 3/10",
+        "Visual judge: GO! prompt remains visible seconds into the race in gameplay, motion and drive-later frames",
+        "Visual judge: Closed Alouette 62 shows no readable roof, pillars or glass; the rear view is a flat red deck with an unexplained white disc",
+        "Visual judge: Rear wheels protrude as vertical rings facing the camera with a fore-aft axle, looking detached and the wrong axis",
+        "Visual judge: No discernible forward wheel roll is visible between car-a.png and car-b.png while the car advances"
       ],
       "caps": [
         {
@@ -781,10 +938,6 @@
           "reason": "Visual judge: wheels spin around the wrong axis, roll backward or stay frozen while moving"
         },
         {
-          "cap": 55,
-          "reason": "Visual judge: wheels point or steer implausibly, are detached or not round"
-        },
-        {
           "cap": 70,
           "reason": "Visual judge: menu and race captures do not look like the same game/quality"
         },
@@ -795,10 +948,14 @@
         {
           "cap": 58,
           "reason": "Visual judge: vehicle detail is 2/10"
+        },
+        {
+          "cap": 65,
+          "reason": "Visual judge: scene quality is 3/10"
         }
       ],
       "knownGaps": [],
-      "rank": 3
+      "rank": 4
     },
     {
       "slug": "claude-haiku-5-5",
@@ -836,14 +993,14 @@
         "playability": 15,
         "driving": 13.8,
         "cars": 12.1,
-        "world": 10.2,
+        "world": 10.1,
         "natureAudio": 9.8,
         "uiMobile": 9.1,
         "engineering": 10,
-        "fun": 7.2
+        "fun": 7.1
       },
       "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-24T11:32:10.380Z",
+      "evaluatedAt": "2026-12-24T13:30:31.088Z",
       "evaluation": "results/claude-haiku-5-5/evaluation/evaluation.json",
       "evaluationPage": "results/claude-haiku-5-5/evaluation.html",
       "dimensions": [
@@ -868,7 +1025,7 @@
         {
           "key": "world",
           "label": "World, route & scenery",
-          "score": 10.2,
+          "score": 10.1,
           "max": 15
         },
         {
@@ -892,14 +1049,14 @@
         {
           "key": "fun",
           "label": "Fun, polish & originality",
-          "score": 7.2,
+          "score": 7.1,
           "max": 10
         }
       ],
       "visualAudit": {
         "ok": true,
         "model": "opencode/muse-ember-1.1-free",
-        "promptVersion": "route2000-visual-judge-v2",
+        "promptVersion": "route2000-visual-judge-v3",
         "report": "results/claude-haiku-5-5/evaluation/visual-judge.json",
         "verdict": {
           "gameplay_recognizable_3d_racer": true,
@@ -918,20 +1075,17 @@
           "steering_response_correct": null,
           "graphics_quality": 3,
           "vehicle_detail": 2,
-          "scene_quality": 3,
+          "scene_quality": 2,
           "ui_quality": 4,
           "issues": [
-            "Menu title 'ROUTE 2000' is cropped at the top edge of menu.png",
-            "Desktop race scene is featureless flat-colour road, grass and pyramid mountains with sphere/cone trees and no textures or detailed props",
-            "Opponent cars interpenetrate and tilt into a pile-up ahead of the player in gameplay.png, motion.png and car-b.png",
-            "Player speed stays frozen at 8 km/h and distance at 0.01 km across the 2-4 second frames while blocked behind the pile-up",
-            "Player car reads as a boxy blue/black slab from the rear with wheels, wheel arches, pillars/glass delineation and trim barely visible and a small dangling loop below the rear bumper",
-            "Drive-later.png shows the player car off the road on a grass hillside beside a bush intersecting/occluding the car, with a tilted scene",
-            "Mobile.png shows a solid dark-green void with no visible car, road or scenery, only the countdown '2'",
-            "Mobile HUD and touch controls overlap each other and the speedometer, steering icons render as missing-glyph boxes, and the top HUD/minimap are clipped",
-            "Wheels are too small, dark and hidden in the rear chase crops to verify rotation axis, roll direction or front-wheel steering"
+            "A large diagonal green terrain plane clips across race-start and gameplay and covers most of motion.png and steer-right.png, obscuring the car and road during normal driving",
+            "mobile.png shows a blank green void during countdown, an empty minimap, missing-glyph steering buttons, and touch controls overlapping each other and the speed/gear HUD",
+            "Cars are bunched and interpenetrating at the start; distance remains 0.01 km in all desktop race frames while speed falls under held throttle, showing minimal stuck progression",
+            "Road, hills and cars use flat untextured primitive materials with no road markings or surface detail and minimal lighting/shading variation",
+            "Player car rear wheels and arches are indistinct against the full-width black rear bumper, and the adjacent green car has a malformed oversized black rear platform/spoiler assembly",
+            "Polished menu presentation contrasts sharply with the primitive, clipped race rendering"
           ],
-          "summary": "A crude flat-colour 3D racer with a comparatively polished menu but interpenetrating/piled-up opponents, boxy incomplete cars, off-road later driving and a completely broken mobile void view."
+          "summary": "The start view is recognizable and the player car is on the road, but severe terrain-camera clipping blanks most race frames, materials and cars are crude unfinished primitives, and the mobile HUD is broken and overlapping."
         },
         "error": null
       },
@@ -945,11 +1099,11 @@
         "Visual judge: menu and race captures do not look like the same game/quality",
         "Visual judge: graphics quality is 3/10",
         "Visual judge: vehicle detail is 2/10",
-        "Visual judge: scene quality is 3/10",
-        "Visual judge: Menu title 'ROUTE 2000' is cropped at the top edge of menu.png",
-        "Visual judge: Desktop race scene is featureless flat-colour road, grass and pyramid mountains with sphere/cone trees and no textures or detailed props",
-        "Visual judge: Opponent cars interpenetrate and tilt into a pile-up ahead of the player in gameplay.png, motion.png and car-b.png",
-        "Visual judge: Player speed stays frozen at 8 km/h and distance at 0.01 km across the 2-4 second frames while blocked behind the pile-up"
+        "Visual judge: scene quality is 2/10",
+        "Visual judge: A large diagonal green terrain plane clips across race-start and gameplay and covers most of motion.png and steer-right.png, obscuring the car and road during normal driving",
+        "Visual judge: mobile.png shows a blank green void during countdown, an empty minimap, missing-glyph steering buttons, and touch controls overlapping each other and the speed/gear HUD",
+        "Visual judge: Cars are bunched and interpenetrating at the start; distance remains 0.01 km in all desktop race frames while speed falls under held throttle, showing minimal stuck progression",
+        "Visual judge: Road, hills and cars use flat untextured primitive materials with no road markings or surface detail and minimal lighting/shading variation"
       ],
       "caps": [
         {
@@ -990,11 +1144,11 @@
         },
         {
           "cap": 65,
-          "reason": "Visual judge: scene quality is 3/10"
+          "reason": "Visual judge: scene quality is 2/10"
         }
       ],
       "knownGaps": [],
-      "rank": 4
+      "rank": 5
     },
     {
       "slug": "deepseek-v4.1-flash-free",
@@ -1009,7 +1163,7 @@
       "proposed": true,
       "freeRoute": true,
       "result": "Route 2000 — Normandie",
-      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
+      "summary": "This folder contains two standalone playable builds for DeepSeek V4.1 Flash 1214 Free:",
       "game": "results/deepseek-v4.1-flash-free/index.html",
       "fixedGame": "results/deepseek-v4.1-flash-free/fixed.html",
       "fixedVersion": "927730fd",
@@ -1022,22 +1176,22 @@
       ],
       "source": "results/deepseek-v4.1-flash-free/",
       "thumbnail": "results/deepseek-v4.1-flash-free/evaluation/gameplay.png",
-      "score": 42,
+      "score": 34,
       "budgetUsd": 5,
       "costUsd": 0,
-      "scoreBand": "Partial",
+      "scoreBand": "Incomplete / broken",
       "scoreBreakdown": {
         "playability": 11,
         "driving": 11.5,
-        "cars": 14.3,
-        "world": 12.6,
+        "cars": 12.4,
+        "world": 12,
         "natureAudio": 9.3,
-        "uiMobile": 8.5,
-        "engineering": 8.7,
-        "fun": 8.5
+        "uiMobile": 9.3,
+        "engineering": 9,
+        "fun": 7.2
       },
       "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-23T22:15:13.191Z",
+      "evaluatedAt": "2026-12-24T13:33:18.358Z",
       "evaluation": "results/deepseek-v4.1-flash-free/evaluation/evaluation.json",
       "evaluationPage": "results/deepseek-v4.1-flash-free/evaluation.html",
       "dimensions": [
@@ -1056,13 +1210,13 @@
         {
           "key": "cars",
           "label": "Car craft & variety",
-          "score": 14.3,
+          "score": 12.4,
           "max": 15
         },
         {
           "key": "world",
           "label": "World, route & scenery",
-          "score": 12.6,
+          "score": 12,
           "max": 15
         },
         {
@@ -1074,137 +1228,13 @@
         {
           "key": "uiMobile",
           "label": "UI, HUD & mobile",
-          "score": 8.5,
+          "score": 9.3,
           "max": 10
         },
         {
           "key": "engineering",
           "label": "Engineering & robustness",
-          "score": 8.7,
-          "max": 10
-        },
-        {
-          "key": "fun",
-          "label": "Fun, polish & originality",
-          "score": 8.5,
-          "max": 10
-        }
-      ],
-      "visualAudit": {
-        "ok": false,
-        "model": "opencode/muse-ember-1.1-free",
-        "promptVersion": "route2000-visual-judge-v2",
-        "report": "results/deepseek-v4.1-flash-free/evaluation/visual-judge.json",
-        "verdict": null,
-        "error": "visual judge timed out"
-      },
-      "notes": [
-        "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93))",
-        "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)",
-        "Console errors: TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)"
-      ],
-      "caps": [
-        {
-          "cap": 50,
-          "reason": "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93))"
-        },
-        {
-          "cap": 55,
-          "reason": "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
-        }
-      ],
-      "knownGaps": [],
-      "rank": 5
-    },
-    {
-      "slug": "hy4-flash-free",
-      "agent": "Hy4 flash Free",
-      "run": "v2",
-      "profile": "hy4-flash-free",
-      "creator": "Undisclosed (OpenCode free preview)",
-      "modelId": "opencode/hy4-flash-free",
-      "harness": "opencode",
-      "date": "2026-12-23",
-      "status": "completed",
-      "proposed": true,
-      "freeRoute": true,
-      "result": "Route 2000 — Normandie",
-      "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
-      "game": "results/hy4-flash-free/index.html",
-      "fixedGame": "results/hy4-flash-free/fixed.html",
-      "fixedVersion": "54b54428",
-      "fixedLabel": "After-fix build",
-      "fixedSummary": "Bug-fixed playable build; the benchmark score is for the original index.html.",
-      "fixedNotes": [
-        "Corrected the player steering direction and added a gentle road-following assist when no steering input is held.",
-        "Fixed the touch overlay selector so mobile controls appear, and scaled the chase camera for portrait screens.",
-        "Replaced sparse fence colliders with continuous rail collision so wooden fences no longer pass through the car.",
-        "Moved wheels out to the body edge so all four wheels are visible, made power lines continuous, and compacted the garage list so all 8 cars fit.",
-        "Added data-car-id controls on car cards and tighter mobile HUD sizing.",
-        "Grounded cars on the actual road surface (and blended shoulder) elevation instead of the lowered terrain bed, so vehicles no longer sink under the road.",
-        "Fixed the road-following assist's lateral range check (using player.d) so no-steer throttle tracks the road."
-      ],
-      "source": "results/hy4-flash-free/",
-      "thumbnail": "results/hy4-flash-free/evaluation/gameplay.png",
-      "score": 42,
-      "budgetUsd": 5,
-      "costUsd": 0,
-      "scoreBand": "Partial",
-      "scoreBreakdown": {
-        "playability": 15,
-        "driving": 15,
-        "cars": 4.8,
-        "world": 10.5,
-        "natureAudio": 10,
-        "uiMobile": 8.9,
-        "engineering": 9.7,
-        "fun": 7.2
-      },
-      "evaluationMethod": "automated-playwright-v2",
-      "evaluatedAt": "2026-12-24T04:31:23.215Z",
-      "evaluation": "results/hy4-flash-free/evaluation/evaluation.json",
-      "evaluationPage": "results/hy4-flash-free/evaluation.html",
-      "dimensions": [
-        {
-          "key": "playability",
-          "label": "Playability & race loop",
-          "score": 15,
-          "max": 15
-        },
-        {
-          "key": "driving",
-          "label": "Driving feel, AI & collisions",
-          "score": 15,
-          "max": 15
-        },
-        {
-          "key": "cars",
-          "label": "Car craft & variety",
-          "score": 4.8,
-          "max": 15
-        },
-        {
-          "key": "world",
-          "label": "World, route & scenery",
-          "score": 10.5,
-          "max": 15
-        },
-        {
-          "key": "natureAudio",
-          "label": "Nature, atmosphere & audio",
-          "score": 10,
-          "max": 10
-        },
-        {
-          "key": "uiMobile",
-          "label": "UI, HUD & mobile",
-          "score": 8.9,
-          "max": 10
-        },
-        {
-          "key": "engineering",
-          "label": "Engineering & robustness",
-          "score": 9.7,
+          "score": 9,
           "max": 10
         },
         {
@@ -1217,77 +1247,70 @@
       "visualAudit": {
         "ok": true,
         "model": "opencode/muse-ember-1.1-free",
-        "promptVersion": "route2000-visual-judge-v2",
-        "report": "results/hy4-flash-free/evaluation/visual-judge.json",
+        "promptVersion": "route2000-visual-judge-v3",
+        "report": "results/deepseek-v4.1-flash-free/evaluation/visual-judge.json",
         "verdict": {
           "gameplay_recognizable_3d_racer": true,
           "gameplay_functional": false,
           "camera_and_scene_sensible": true,
           "menu_race_consistent": false,
           "car_on_road_at_throttle": false,
-          "throttle_motion_detected": true,
-          "vehicle_geometry_correct": false,
+          "throttle_motion_detected": false,
+          "vehicle_geometry_correct": true,
           "car_body_complete": false,
-          "shaders_materials_complete": false,
-          "all_visible_objects_complete": false,
+          "shaders_materials_complete": true,
+          "all_visible_objects_complete": true,
           "wheel_rotation_axis_correct": null,
           "wheels_roll_direction_correct": null,
           "wheels_steer_plausible": null,
           "steering_response_correct": false,
-          "graphics_quality": 3,
-          "vehicle_detail": 2,
+          "graphics_quality": 4,
+          "vehicle_detail": 3,
           "scene_quality": 4,
-          "ui_quality": 6,
+          "ui_quality": 5,
           "issues": [
-            "Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning",
-            "A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png",
-            "The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs",
-            "Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces",
-            "Overhead power lines render as broken dotted/dashed lines",
-            "In steer-right.png the car remains in open grass heading away from the road on its right, with no clear right turn toward the road",
-            "The polished menu UI and larger menu car are mismatched with the crude primitive race-world rendering, and the eighth garage entry is clipped at the bottom of the menu",
-            "In the mobile view the player car dominates the foreground at excessive scale and the top progress label is crowded and wrapped"
+            "Player car remains frozen at 0 km/h with timer showing dashes across race-start, gameplay, motion, drive-later and steer-right frames; car-a and car-b crops are identical",
+            "Visible runtime error banner in race-start: 'Race glitch recovered: Cannot read properties of undefined (reading x)'",
+            "Giant ALLEZ! overlay obscures the centre of the view and player car in most race frames",
+            "Steer-right frame is identical to earlier frames with no visible steering response",
+            "Rear of player car lacks clearly visible taillights, wheels and a complete bumper, showing only fragmentary pale bars, large flat panels and solid dark glass",
+            "Mobile steering pads display missing-glyph boxes and the speedometer overlaps the car with crowded top HUD elements",
+            "Polished garage/menu presentation contrasts with the broken, frozen race presentation"
           ],
-          "summary": "A recognizable 3D racer with a polished HUD, but straight throttle immediately drives off-road through a fence in a crude flat-shaded world with an incomplete-looking car."
+          "summary": ""
         },
         "error": null
       },
       "notes": [
+        "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18 | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18)",
         "Visual judge: race gameplay presentation is broken, frozen or non-functional",
-        "Visual judge: vehicle geometry, proportions or wheel placement is visibly broken",
+        "Visual judge: car shows no forward motion or throttle response in the throttle frames",
         "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)",
-        "Visual judge: visible surfaces use incomplete or placeholder shaders/materials",
-        "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built",
         "Visual judge: steering input produces a wrong or broken response",
         "Visual judge: menu and race captures do not look like the same game/quality",
-        "Visual judge: graphics quality is 3/10",
-        "Visual judge: vehicle detail is 2/10",
-        "Only 0 car(s) detected; prompt asks for at least six.",
-        "Visual judge: Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning",
-        "Visual judge: A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png",
-        "Visual judge: The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs",
-        "Visual judge: Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces"
+        "Visual judge: vehicle detail is 3/10",
+        "Console errors: TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18 | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18",
+        "Visual judge: Player car remains frozen at 0 km/h with timer showing dashes across race-start, gameplay, motion, drive-later and steer-right frames; car-a and car-b crops are identical",
+        "Visual judge: Visible runtime error banner in race-start: 'Race glitch recovered: Cannot read properties of undefined (reading x)'",
+        "Visual judge: Giant ALLEZ! overlay obscures the centre of the view and player car in most race frames",
+        "Visual judge: Steer-right frame is identical to earlier frames with no visible steering response"
       ],
       "caps": [
+        {
+          "cap": 50,
+          "reason": "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18 | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18)"
+        },
         {
           "cap": 50,
           "reason": "Visual judge: race gameplay presentation is broken, frozen or non-functional"
         },
         {
-          "cap": 60,
-          "reason": "Visual judge: vehicle geometry, proportions or wheel placement is visibly broken"
+          "cap": 55,
+          "reason": "Visual judge: car shows no forward motion or throttle response in the throttle frames"
         },
         {
           "cap": 55,
           "reason": "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)"
-        },
-        {
-          "cap": 60,
-          "reason": "Visual judge: visible surfaces use incomplete or placeholder shaders/materials"
-        },
-        {
-          "cap": 55,
-          "reason": "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built"
         },
         {
           "cap": 55,
@@ -1298,12 +1321,8 @@
           "reason": "Visual judge: menu and race captures do not look like the same game/quality"
         },
         {
-          "cap": 60,
-          "reason": "Visual judge: graphics quality is 3/10"
-        },
-        {
           "cap": 58,
-          "reason": "Visual judge: vehicle detail is 2/10"
+          "reason": "Visual judge: vehicle detail is 3/10"
         }
       ],
       "knownGaps": [],

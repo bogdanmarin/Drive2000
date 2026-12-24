@@ -15,8 +15,8 @@
   "prompt": "benchmark/prompt.md",
   "promptVersion": "v2",
   "status": "completed",
-  "result": "Route 2000 \u2014 Normandie",
-  "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
+  "result": "Route 2000 — Normandie",
+  "summary": "This folder contains two standalone playable builds for DeepSeek V4.1 Flash 1214 Free:",
   "game": "index.html",
   "standaloneBytes": 1418336,
   "screenshot": "evaluation/gameplay.png",
@@ -33,19 +33,19 @@
   },
   "evaluation": {
     "method": "automated-playwright-v2",
-    "score": 42,
-    "band": "Partial",
-    "evaluatedAt": "2026-12-23T22:15:13.191Z",
+    "score": 34,
+    "band": "Incomplete / broken",
+    "evaluatedAt": "2026-12-24T13:33:18.358Z",
     "report": "evaluation/evaluation.json",
     "breakdown": {
       "playability": 11,
       "driving": 11.5,
-      "cars": 14.3,
-      "world": 12.6,
+      "cars": 12.4,
+      "world": 12,
       "natureAudio": 9.3,
-      "uiMobile": 8.5,
-      "engineering": 8.7,
-      "fun": 8.5
+      "uiMobile": 9.3,
+      "engineering": 9,
+      "fun": 7.2
     }
   },
   "runInfo": {

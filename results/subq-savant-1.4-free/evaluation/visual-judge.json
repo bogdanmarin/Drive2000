@@ -1,8 +1,8 @@
 {
-  "ok": false,
+  "ok": true,
   "model": "opencode/muse-ember-1.1-free",
   "harness": "opencode",
-  "promptVersion": "route2000-visual-judge-v2",
+  "promptVersion": "route2000-visual-judge-v3",
   "frames": [
     "menu.png",
     "race-start.png",
@@ -14,8 +14,36 @@
     "steer-right.png",
     "mobile.png"
   ],
-  "latencyMs": 150144,
-  "error": "visual judge timed out",
-  "rawTail": "\n\n> build · muse-ember-1.1-free\n\n",
-  "gameSha256": "cd68ca0713fbdfe144903f5af5c04bc9a11811cfe049c9dd88149053fb2329c3"
+  "latencyMs": 23511,
+  "attempts": 1,
+  "verdict": {
+    "gameplay_recognizable_3d_racer": true,
+    "gameplay_functional": true,
+    "camera_and_scene_sensible": true,
+    "menu_race_consistent": true,
+    "car_on_road_at_throttle": true,
+    "throttle_motion_detected": true,
+    "vehicle_geometry_correct": true,
+    "car_body_complete": true,
+    "shaders_materials_complete": true,
+    "all_visible_objects_complete": true,
+    "wheel_rotation_axis_correct": null,
+    "wheels_roll_direction_correct": null,
+    "wheels_steer_plausible": null,
+    "steering_response_correct": null,
+    "graphics_quality": 5,
+    "vehicle_detail": 5,
+    "scene_quality": 6,
+    "ui_quality": 5,
+    "issues": [
+      "Race rendering is heavily pixelated with flat, sparsely textured terrain and primitive cone/sphere trees.",
+      "The direct rear chase view largely hides the wheels and tyres, leaving only small dark protrusions under the rear bumper.",
+      "Tail lights are crude small red marks and rear body trim/detail is minimal.",
+      "In the mobile view, touch controls overlap the minimap area and the steering buttons show generic placeholder glyphs.",
+      "A cloud visually overlaps the top HUD in drive-later.png."
+    ],
+    "summary": "A coherent low-poly third-person racer with clear forward motion and HUD progression, but pixelated flat-shaded visuals, hidden wheels, and flawed mobile controls limit its polish."
+  },
+  "gameSha256": "cd68ca0713fbdfe144903f5af5c04bc9a11811cfe049c9dd88149053fb2329c3",
+  "framesHash": "f193134fbc5210ccbbe5eb23a90daecc2527f7eafd80adae043512eea592c7d3"
 }

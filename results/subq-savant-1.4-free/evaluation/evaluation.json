@@ -1,16 +1,11 @@
 {
   "schema": 1,
   "method": "automated-playwright-v2",
-  "evaluatedAt": "2026-12-23T22:16:23.986Z",
-  "score": 55,
-  "band": "Partial",
-  "pointsBeforeCaps": 89.8,
-  "caps": [
-    {
-      "cap": 55,
-      "reason": "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
-    }
-  ],
+  "evaluatedAt": "2026-12-24T13:27:46.455Z",
+  "score": 91,
+  "band": "Exceptional",
+  "pointsBeforeCaps": 91.3,
+  "caps": [],
   "penalties": [],
   "dimensions": {
     "playability": {
@@ -31,10 +26,10 @@
           "earned": 3,
           "max": 3,
           "evidence": {
-            "drawCalls": 18388,
-            "drawDelta": 18068,
-            "raf": 121,
-            "rafDelta": 114,
+            "drawCalls": 17100,
+            "drawDelta": 16340,
+            "raf": 141,
+            "rafDelta": 123,
             "hasWebGL": true
           }
         },
@@ -57,7 +52,7 @@
           "max": 3,
           "evidence": {
             "inputChanged": true,
-            "imageDiff": 0.322
+            "imageDiff": 0.194
           }
         },
         {
@@ -159,7 +154,7 @@
     "cars": {
       "label": "Car craft & variety",
       "max": 15,
-      "score": 13.9,
+      "score": 13.1,
       "checks": [
         {
           "label": "Garage size (prompt asks for at least six cars)",
@@ -172,12 +167,19 @@
           }
         },
         {
-          "label": "Period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)",
-          "earned": 3.6,
+          "label": "Complete period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)",
+          "earned": 2.8,
           "max": 4,
           "evidence": {
             "matched": 9,
-            "of": 11
+            "of": 11,
+            "visualJudgeVehicleDetail": 5,
+            "visualJudgeBodyComplete": true,
+            "visualJudgeGeometry": true,
+            "componentPoints": {
+              "static": 1.8,
+              "visual": 1
+            }
           }
         },
         {
@@ -201,7 +203,7 @@
     "world": {
       "label": "World, route & scenery",
       "max": 15,
-      "score": 12,
+      "score": 12.8,
       "checks": [
         {
           "label": "Normandie route regions and landmark set",
@@ -225,14 +227,16 @@
           }
         },
         {
-          "label": "Rendered scene richness (colour, contrast, detail, light)",
-          "earned": 2,
+          "label": "Rendered scene richness and completeness (colour, detail, light, finished shaders/objects)",
+          "earned": 2.8,
           "max": 5,
           "evidence": {
-            "quality": 0.4,
-            "colors": 225,
-            "lumaStd": 53.8,
-            "edgeDensity": 0.015
+            "visualJudgeScene": 6,
+            "visualJudgeGraphics": 5,
+            "visualJudgeShadersComplete": true,
+            "visualJudgeObjectsComplete": true,
+            "visualJudgeCameraSensible": true,
+            "componentScore": 2.8
           }
         },
         {
@@ -261,10 +265,10 @@
           "max": 5,
           "evidence": {
             "contexts": 1,
-            "started": 28,
+            "started": 30,
             "oscillators": 23,
-            "bufferSources": 5,
-            "filters": 6,
+            "bufferSources": 7,
+            "filters": 8,
             "waveshapers": 0,
             "nodeTypes": 4
           }
@@ -304,7 +308,7 @@
     "uiMobile": {
       "label": "UI, HUD & mobile",
       "max": 10,
-      "score": 7.5,
+      "score": 8.3,
       "checks": [
         {
           "label": "Driving HUD (speed, gear, RPM, time, position, progress, minimap, best, section)",
@@ -363,10 +367,10 @@
         },
         {
           "label": "Visual UI quality (vision judge clarity, layout, overlap)",
-          "earned": 0,
+          "earned": 0.8,
           "max": 1.5,
           "evidence": {
-            "error": "vision judge unavailable"
+            "visualJudgeUi": 5
           }
         }
       ]
@@ -374,7 +378,7 @@
     "engineering": {
       "label": "Engineering & robustness",
       "max": 10,
-      "score": 9.7,
+      "score": 10,
       "checks": [
         {
           "label": "Standalone single-file HTML loaded directly from disk",
@@ -408,7 +412,7 @@
           "max": 1,
           "evidence": {
             "htmlSize": 596339,
-            "loadMs": 4520
+            "loadMs": 5170
           }
         },
         {
@@ -438,11 +442,11 @@
         },
         {
           "label": "README and readable source/build files delivered",
-          "earned": 0.7,
+          "earned": 1,
           "max": 1,
           "evidence": {
-            "readme": false,
-            "sourceFiles": 8,
+            "readme": true,
+            "sourceFiles": 9,
             "packageJson": true,
             "buildScript": true
           }
@@ -452,14 +456,19 @@
     "fun": {
       "label": "Fun, polish & originality",
       "max": 10,
-      "score": 8.2,
+      "score": 8.6,
       "checks": [
         {
-          "label": "Scene looks rich and finished (rendered capture)",
-          "earned": 1.2,
+          "label": "Scene, car and materials look finished (rendered capture)",
+          "earned": 1.6,
           "max": 3,
           "evidence": {
-            "quality": 0.4
+            "visualJudgeGraphics": 5,
+            "visualJudgeScene": 6,
+            "visualJudgeVehicle": 5,
+            "visualJudgeShadersComplete": true,
+            "visualJudgeObjectsComplete": true,
+            "visualJudgeBodyComplete": true
           }
         },
         {
@@ -467,9 +476,9 @@
           "earned": 2,
           "max": 2,
           "evidence": {
-            "rafDelta": 114,
-            "drawDelta": 18068,
-            "imageDiffDrive": 0.322,
+            "rafDelta": 123,
+            "drawDelta": 16340,
+            "imageDiffDrive": 0.194,
             "raceChanged": true
           }
         },
@@ -479,7 +488,7 @@
           "max": 2,
           "evidence": {
             "nodeTypes": 4,
-            "started": 28
+            "started": 30
           }
         },
         {
@@ -511,7 +520,10 @@
     }
   },
   "notes": [
-    "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
+    "Visual judge: Race rendering is heavily pixelated with flat, sparsely textured terrain and primitive cone/sphere trees.",
+    "Visual judge: The direct rear chase view largely hides the wheels and tyres, leaving only small dark protrusions under the rear bumper.",
+    "Visual judge: Tail lights are crude small red marks and rear body trim/detail is minimal.",
+    "Visual judge: In the mobile view, touch controls overlap the minimap area and the steering buttons show generic placeholder glyphs."
   ],
   "signals": {
     "loaded": true,
@@ -531,28 +543,48 @@
     "networkRequests": 0,
     "pageErrors": 0,
     "consoleErrors": 0,
-    "loadMs": 4520,
+    "loadMs": 5170,
     "htmlSize": 596339,
     "audio": {
       "contexts": 1,
-      "started": 28,
+      "started": 30,
       "oscillators": 23,
-      "bufferSources": 5
+      "bufferSources": 7
     },
     "visualQuality": 0.4,
-    "screenshotDiffStart": 0.81,
-    "screenshotDiffDrive": 0.322,
-    "screenshotDiffRaceDrive": 0.496,
-    "visualJudgeOk": false,
-    "visualJudge": null
+    "screenshotDiffStart": 0.817,
+    "screenshotDiffDrive": 0.194,
+    "screenshotDiffRaceDrive": 0.479,
+    "visualJudgeOk": true,
+    "visualJudge": {
+      "graphics": 5,
+      "vehicle": 5,
+      "scene": 6,
+      "ui": 5,
+      "flags": {
+        "racer": true,
+        "functional": true,
+        "cameraSensible": true,
+        "consistent": true,
+        "onRoad": true,
+        "throttleMotion": true,
+        "vehicle": true,
+        "bodyComplete": true,
+        "shadersComplete": true,
+        "objectsComplete": true,
+        "wheelAxis": null,
+        "wheelsRoll": null,
+        "wheelsSteer": null,
+        "steering": null
+      }
+    }
   },
   "visualAudit": {
-    "ok": false,
+    "ok": true,
     "model": "opencode/muse-ember-1.1-free",
     "harness": "opencode",
-    "promptVersion": "route2000-visual-judge-v2",
-    "reused": true,
-    "latencyMs": 150144,
+    "promptVersion": "route2000-visual-judge-v3",
+    "latencyMs": 23511,
     "frames": [
       "menu.png",
       "race-start.png",
@@ -564,28 +596,55 @@
       "steer-right.png",
       "mobile.png"
     ],
-    "error": "visual judge timed out"
+    "verdict": {
+      "gameplay_recognizable_3d_racer": true,
+      "gameplay_functional": true,
+      "camera_and_scene_sensible": true,
+      "menu_race_consistent": true,
+      "car_on_road_at_throttle": true,
+      "throttle_motion_detected": true,
+      "vehicle_geometry_correct": true,
+      "car_body_complete": true,
+      "shaders_materials_complete": true,
+      "all_visible_objects_complete": true,
+      "wheel_rotation_axis_correct": null,
+      "wheels_roll_direction_correct": null,
+      "wheels_steer_plausible": null,
+      "steering_response_correct": null,
+      "graphics_quality": 5,
+      "vehicle_detail": 5,
+      "scene_quality": 6,
+      "ui_quality": 5,
+      "issues": [
+        "Race rendering is heavily pixelated with flat, sparsely textured terrain and primitive cone/sphere trees.",
+        "The direct rear chase view largely hides the wheels and tyres, leaving only small dark protrusions under the rear bumper.",
+        "Tail lights are crude small red marks and rear body trim/detail is minimal.",
+        "In the mobile view, touch controls overlap the minimap area and the steering buttons show generic placeholder glyphs.",
+        "A cloud visually overlaps the top HUD in drive-later.png."
+      ],
+      "summary": "A coherent low-poly third-person racer with clear forward motion and HUD progression, but pixelated flat-shaded visuals, hidden wheels, and flawed mobile controls limit its polish."
+    }
   },
   "extra": {
     "startMethod": "click:START ENGINE ▸",
     "loadError": null,
     "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "timings": {
-      "gotoLoad": 4879,
-      "menuWait": 3804,
-      "menuState": 54,
-      "menuShot": 5888,
-      "startFlow": 5719,
-      "raceWait": 6781,
-      "driveShot": 3766,
-      "driveHold": 5687,
-      "longDrive": 10025,
-      "mobilePass": 22294
+      "gotoLoad": 5477,
+      "menuWait": 11333,
+      "menuState": 25,
+      "menuShot": 3741,
+      "startFlow": 4515,
+      "raceWait": 6782,
+      "driveShot": 3752,
+      "driveHold": 5895,
+      "longDrive": 9768,
+      "mobilePass": 25960
     },
     "raceStarted": true,
     "raceWaitMs": 5000,
     "startupErrors": [],
-    "visualJudgePromptVersion": "route2000-visual-judge-v2"
+    "visualJudgePromptVersion": "route2000-visual-judge-v3"
   },
   "slug": "subq-savant-1.4-free",
   "game": "results/subq-savant-1.4-free/index.html",

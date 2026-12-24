@@ -1,58 +1,17 @@
 {
   "schema": 1,
   "method": "automated-playwright-v2",
-  "evaluatedAt": "2026-12-24T04:31:23.215Z",
-  "score": 42,
+  "evaluatedAt": "2026-12-24T13:35:00.560Z",
+  "score": 55,
   "band": "Partial",
-  "pointsBeforeCaps": 81.1,
+  "pointsBeforeCaps": 84,
   "caps": [
-    {
-      "cap": 50,
-      "reason": "Visual judge: race gameplay presentation is broken, frozen or non-functional"
-    },
-    {
-      "cap": 60,
-      "reason": "Visual judge: vehicle geometry, proportions or wheel placement is visibly broken"
-    },
     {
       "cap": 55,
       "reason": "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)"
-    },
-    {
-      "cap": 60,
-      "reason": "Visual judge: visible surfaces use incomplete or placeholder shaders/materials"
-    },
-    {
-      "cap": 55,
-      "reason": "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built"
-    },
-    {
-      "cap": 55,
-      "reason": "Visual judge: steering input produces a wrong or broken response"
-    },
-    {
-      "cap": 70,
-      "reason": "Visual judge: menu and race captures do not look like the same game/quality"
-    },
-    {
-      "cap": 60,
-      "reason": "Visual judge: graphics quality is 3/10"
-    },
-    {
-      "cap": 58,
-      "reason": "Visual judge: vehicle detail is 2/10"
     }
   ],
-  "penalties": [
-    {
-      "points": 4,
-      "reason": "Visual judge: menu and race visual inconsistency"
-    },
-    {
-      "points": 4,
-      "reason": "Visual judge: car is off the road in the straight-throttle frame"
-    }
-  ],
+  "penalties": [],
   "dimensions": {
     "playability": {
       "label": "Playability & race loop",
@@ -72,10 +31,10 @@
           "earned": 3,
           "max": 3,
           "evidence": {
-            "drawCalls": 21562,
-            "drawDelta": 20713,
-            "raf": 122,
-            "rafDelta": 102,
+            "drawCalls": 18895,
+            "drawDelta": 17458,
+            "raf": 138,
+            "rafDelta": 105,
             "hasWebGL": true
           }
         },
@@ -98,7 +57,7 @@
           "max": 3,
           "evidence": {
             "inputChanged": true,
-            "imageDiff": 0.446
+            "imageDiff": 0.362
           }
         },
         {
@@ -200,7 +159,7 @@
     "cars": {
       "label": "Car craft & variety",
       "max": 15,
-      "score": 4.8,
+      "score": 4.9,
       "checks": [
         {
           "label": "Garage size (prompt asks for at least six cars)",
@@ -214,17 +173,17 @@
         },
         {
           "label": "Complete period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)",
-          "earned": 1.8,
+          "earned": 1.9,
           "max": 4,
           "evidence": {
             "matched": 9,
             "of": 11,
-            "visualJudgeVehicleDetail": 2,
+            "visualJudgeVehicleDetail": 4,
             "visualJudgeBodyComplete": false,
-            "visualJudgeGeometry": false,
+            "visualJudgeGeometry": true,
             "componentPoints": {
               "static": 1.8,
-              "visual": 0
+              "visual": 0.1
             }
           }
         },
@@ -249,7 +208,7 @@
     "world": {
       "label": "World, route & scenery",
       "max": 15,
-      "score": 10.5,
+      "score": 12.8,
       "checks": [
         {
           "label": "Normandie route regions and landmark set",
@@ -274,15 +233,15 @@
         },
         {
           "label": "Rendered scene richness and completeness (colour, detail, light, finished shaders/objects)",
-          "earned": 0.5,
+          "earned": 2.8,
           "max": 5,
           "evidence": {
-            "visualJudgeScene": 4,
-            "visualJudgeGraphics": 3,
-            "visualJudgeShadersComplete": false,
-            "visualJudgeObjectsComplete": false,
+            "visualJudgeScene": 6,
+            "visualJudgeGraphics": 5,
+            "visualJudgeShadersComplete": true,
+            "visualJudgeObjectsComplete": true,
             "visualJudgeCameraSensible": true,
-            "componentScore": 0.5
+            "componentScore": 2.8
           }
         },
         {
@@ -311,10 +270,10 @@
           "max": 5,
           "evidence": {
             "contexts": 1,
-            "started": 243,
-            "oscillators": 146,
-            "bufferSources": 97,
-            "filters": 98,
+            "started": 132,
+            "oscillators": 90,
+            "bufferSources": 42,
+            "filters": 43,
             "waveshapers": 1,
             "nodeTypes": 5
           }
@@ -354,7 +313,7 @@
     "uiMobile": {
       "label": "UI, HUD & mobile",
       "max": 10,
-      "score": 8.9,
+      "score": 9,
       "checks": [
         {
           "label": "Driving HUD (speed, gear, RPM, time, position, progress, minimap, best, section)",
@@ -415,10 +374,10 @@
         },
         {
           "label": "Visual UI quality (vision judge clarity, layout, overlap)",
-          "earned": 0.9,
+          "earned": 1,
           "max": 1.5,
           "evidence": {
-            "visualJudgeUi": 6
+            "visualJudgeUi": 7
           }
         }
       ]
@@ -426,7 +385,7 @@
     "engineering": {
       "label": "Engineering & robustness",
       "max": 10,
-      "score": 9.7,
+      "score": 10,
       "checks": [
         {
           "label": "Standalone single-file HTML loaded directly from disk",
@@ -460,7 +419,7 @@
           "max": 1,
           "evidence": {
             "htmlSize": 615174,
-            "loadMs": 5903
+            "loadMs": 6431
           }
         },
         {
@@ -490,11 +449,11 @@
         },
         {
           "label": "README and readable source/build files delivered",
-          "earned": 0.7,
+          "earned": 1,
           "max": 1,
           "evidence": {
-            "readme": false,
-            "sourceFiles": 13,
+            "readme": true,
+            "sourceFiles": 15,
             "packageJson": true,
             "buildScript": true
           }
@@ -504,18 +463,18 @@
     "fun": {
       "label": "Fun, polish & originality",
       "max": 10,
-      "score": 7.2,
+      "score": 7.3,
       "checks": [
         {
           "label": "Scene, car and materials look finished (rendered capture)",
-          "earned": 0.2,
+          "earned": 0.3,
           "max": 3,
           "evidence": {
-            "visualJudgeGraphics": 3,
-            "visualJudgeScene": 4,
-            "visualJudgeVehicle": 2,
-            "visualJudgeShadersComplete": false,
-            "visualJudgeObjectsComplete": false,
+            "visualJudgeGraphics": 5,
+            "visualJudgeScene": 6,
+            "visualJudgeVehicle": 4,
+            "visualJudgeShadersComplete": true,
+            "visualJudgeObjectsComplete": true,
             "visualJudgeBodyComplete": false
           }
         },
@@ -524,9 +483,9 @@
           "earned": 2,
           "max": 2,
           "evidence": {
-            "rafDelta": 102,
-            "drawDelta": 20713,
-            "imageDiffDrive": 0.446,
+            "rafDelta": 105,
+            "drawDelta": 17458,
+            "imageDiffDrive": 0.362,
             "raceChanged": true
           }
         },
@@ -536,7 +495,7 @@
           "max": 2,
           "evidence": {
             "nodeTypes": 5,
-            "started": 243
+            "started": 132
           }
         },
         {
@@ -568,20 +527,12 @@
     }
   },
   "notes": [
-    "Visual judge: race gameplay presentation is broken, frozen or non-functional",
-    "Visual judge: vehicle geometry, proportions or wheel placement is visibly broken",
     "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)",
-    "Visual judge: visible surfaces use incomplete or placeholder shaders/materials",
-    "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built",
-    "Visual judge: steering input produces a wrong or broken response",
-    "Visual judge: menu and race captures do not look like the same game/quality",
-    "Visual judge: graphics quality is 3/10",
-    "Visual judge: vehicle detail is 2/10",
     "Only 0 car(s) detected; prompt asks for at least six.",
-    "Visual judge: Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning",
-    "Visual judge: A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png",
-    "Visual judge: The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs",
-    "Visual judge: Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces"
+    "Visual judge: Player car rear is a plain beige slab with no clearly visible tail-light lenses, trim/door detail or wheel hubs; rear wheels read as thin half-hidden black slabs.",
+    "Visual judge: Side/menu wheels show only lower semicircles below a straight body edge with no clear finished wheel-arch and tyre detail.",
+    "Visual judge: Exhaust stubs hang below the rear bumper with little visible attachment or detail.",
+    "Visual judge: Flat sparsely textured low-poly materials on the car body, grass and cone/blob trees limit the finish."
   ],
   "signals": {
     "loaded": true,
@@ -601,39 +552,39 @@
     "networkRequests": 0,
     "pageErrors": 0,
     "consoleErrors": 0,
-    "loadMs": 5903,
+    "loadMs": 6431,
     "htmlSize": 615174,
     "audio": {
       "contexts": 1,
-      "started": 243,
-      "oscillators": 146,
-      "bufferSources": 97
+      "started": 132,
+      "oscillators": 90,
+      "bufferSources": 42
     },
     "visualQuality": 0.5,
-    "screenshotDiffStart": 0.957,
-    "screenshotDiffDrive": 0.446,
-    "screenshotDiffRaceDrive": 0.5,
+    "screenshotDiffStart": 0.954,
+    "screenshotDiffDrive": 0.362,
+    "screenshotDiffRaceDrive": 0.526,
     "visualJudgeOk": true,
     "visualJudge": {
-      "graphics": 3,
-      "vehicle": 2,
-      "scene": 4,
-      "ui": 6,
+      "graphics": 5,
+      "vehicle": 4,
+      "scene": 6,
+      "ui": 7,
       "flags": {
         "racer": true,
-        "functional": false,
+        "functional": true,
         "cameraSensible": true,
-        "consistent": false,
-        "onRoad": false,
+        "consistent": true,
+        "onRoad": true,
         "throttleMotion": true,
-        "vehicle": false,
+        "vehicle": true,
         "bodyComplete": false,
-        "shadersComplete": false,
-        "objectsComplete": false,
+        "shadersComplete": true,
+        "objectsComplete": true,
         "wheelAxis": null,
         "wheelsRoll": null,
         "wheelsSteer": null,
-        "steering": false
+        "steering": null
       }
     }
   },
@@ -641,8 +592,8 @@
     "ok": true,
     "model": "opencode/muse-ember-1.1-free",
     "harness": "opencode",
-    "promptVersion": "route2000-visual-judge-v2",
-    "latencyMs": 20111,
+    "promptVersion": "route2000-visual-judge-v3",
+    "latencyMs": 36499,
     "frames": [
       "menu.png",
       "race-start.png",
@@ -656,34 +607,31 @@
     ],
     "verdict": {
       "gameplay_recognizable_3d_racer": true,
-      "gameplay_functional": false,
+      "gameplay_functional": true,
       "camera_and_scene_sensible": true,
-      "menu_race_consistent": false,
-      "car_on_road_at_throttle": false,
+      "menu_race_consistent": true,
+      "car_on_road_at_throttle": true,
       "throttle_motion_detected": true,
-      "vehicle_geometry_correct": false,
+      "vehicle_geometry_correct": true,
       "car_body_complete": false,
-      "shaders_materials_complete": false,
-      "all_visible_objects_complete": false,
+      "shaders_materials_complete": true,
+      "all_visible_objects_complete": true,
       "wheel_rotation_axis_correct": null,
       "wheels_roll_direction_correct": null,
       "wheels_steer_plausible": null,
-      "steering_response_correct": false,
-      "graphics_quality": 3,
-      "vehicle_detail": 2,
-      "scene_quality": 4,
-      "ui_quality": 6,
+      "steering_response_correct": null,
+      "graphics_quality": 5,
+      "vehicle_detail": 4,
+      "scene_quality": 6,
+      "ui_quality": 7,
       "issues": [
-        "Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning",
-        "A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png",
-        "The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs",
-        "Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces",
-        "Overhead power lines render as broken dotted/dashed lines",
-        "In steer-right.png the car remains in open grass heading away from the road on its right, with no clear right turn toward the road",
-        "The polished menu UI and larger menu car are mismatched with the crude primitive race-world rendering, and the eighth garage entry is clipped at the bottom of the menu",
-        "In the mobile view the player car dominates the foreground at excessive scale and the top progress label is crowded and wrapped"
+        "Player car rear is a plain beige slab with no clearly visible tail-light lenses, trim/door detail or wheel hubs; rear wheels read as thin half-hidden black slabs.",
+        "Side/menu wheels show only lower semicircles below a straight body edge with no clear finished wheel-arch and tyre detail.",
+        "Exhaust stubs hang below the rear bumper with little visible attachment or detail.",
+        "Flat sparsely textured low-poly materials on the car body, grass and cone/blob trees limit the finish.",
+        "Menu garage list clips the bottom entry row, and the mobile portrait view compresses the top progress HUD, places the camera very close behind an oversized car and shows no visible touch driving controls."
       ],
-      "summary": "A recognizable 3D racer with a polished HUD, but straight throttle immediately drives off-road through a fence in a crude flat-shaded world with an incomplete-looking car."
+      "summary": "Recognizable functional 3D racer with coherent HUD, scenery and on-road motion, but the player car is a plain low-detail model with incomplete lights and wheel finish, plus menu/mobile clipping flaws."
     }
   },
   "extra": {
@@ -691,21 +639,21 @@
     "loadError": null,
     "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "timings": {
-      "gotoLoad": 6183,
-      "menuWait": 3802,
-      "menuState": 45,
-      "menuShot": 1273,
-      "startFlow": 5869,
-      "raceWait": 7872,
-      "driveShot": 4333,
-      "driveHold": 6786,
-      "longDrive": 10573,
-      "mobilePass": 12355
+      "gotoLoad": 6756,
+      "menuWait": 5916,
+      "menuState": 38,
+      "menuShot": 1344,
+      "startFlow": 5866,
+      "raceWait": 7713,
+      "driveShot": 4080,
+      "driveHold": 6388,
+      "longDrive": 11403,
+      "mobilePass": 13523
     },
     "raceStarted": true,
     "raceWaitMs": 5000,
     "startupErrors": [],
-    "visualJudgePromptVersion": "route2000-visual-judge-v2"
+    "visualJudgePromptVersion": "route2000-visual-judge-v3"
   },
   "slug": "hy4-flash-free",
   "game": "results/hy4-flash-free/index.html",

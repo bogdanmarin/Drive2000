@@ -196,9 +196,22 @@ const INIT_SCRIPT = () => {
   try {
     const originalRaf = window.requestAnimationFrame;
     if (originalRaf) {
+      window.__benchFreeze = false;
+      window.__benchHeldRaf = [];
       window.requestAnimationFrame = function (cb) {
         bench.raf++;
-        return originalRaf.call(window, cb);
+        return originalRaf.call(window, function (ts) {
+          if (window.__benchFreeze) {
+            window.__benchHeldRaf.push(cb);
+            return;
+          }
+          return cb(ts);
+        });
+      };
+      window.__benchResume = function () {
+        window.__benchFreeze = false;
+        const held = window.__benchHeldRaf.splice(0);
+        for (const cb of held) window.requestAnimationFrame(cb);
       };
     }
   } catch { /* best effort */ }
@@ -528,6 +541,75 @@ function cropPng(buffer, xRatio = 0.20, yRatio = 0.24, widthRatio = 0.60, height
   }
 }
 
+function centralSceneStats(pngBuffer) {
+  try {
+    const img = decodePng(pngBuffer);
+    const { width, height, channels, data } = img;
+    const x0 = Math.floor(width * .12), x1 = Math.ceil(width * .76);
+    const y0 = Math.floor(height * .18), y1 = Math.ceil(height * .8);
+    const stepX = Math.max(1, Math.floor((x1 - x0) / 120));
+    const stepY = Math.max(1, Math.floor((y1 - y0) / 80));
+    const lumaAt = (x, y) => {
+      const i = (y * width + x) * channels;
+      return 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+    };
+    const colors = new Set();
+    let n = 0, sum = 0, sum2 = 0, edgeSum = 0, edgeN = 0;
+    for (let y = y0; y < y1; y += stepY) {
+      for (let x = x0; x < x1; x += stepX) {
+        const i = (y * width + x) * channels;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        colors.add(((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3));
+        n++;
+        sum += l;
+        sum2 += l * l;
+        if (x + stepX < x1) { edgeSum += Math.abs(l - lumaAt(x + stepX, y)); edgeN++; }
+        if (y + stepY < y1) { edgeSum += Math.abs(l - lumaAt(x, y + stepY)); edgeN++; }
+      }
+    }
+    const mean = n ? sum / n : 0;
+    const variance = n ? Math.max(0, sum2 / n - mean * mean) : 0;
+    return {
+      colors: colors.size,
+      lumaStd: Math.sqrt(variance),
+      edgeDensity: edgeN ? edgeSum / edgeN / 255 : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function isFeaturelessPng(pngBuffer) {
+  const stats = centralSceneStats(pngBuffer);
+  return !!stats && stats.colors <= 6 && stats.lumaStd < 4 && stats.edgeDensity < 0.004;
+}
+
+async function waitForPaint(page, frames = 2) {
+  try {
+    await page.evaluate((count) => new Promise((resolve) => {
+      let left = Math.max(1, count);
+      const step = () => {
+        left--;
+        if (left <= 0) resolve();
+        else requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), frames);
+  } catch { /* page may be navigating or closed */ }
+}
+
+async function waitForRenderFrames(page, count = 6, timeoutMs = 10000) {
+  const start = Date.now();
+  const initial = await page.evaluate(() => Number(window.__bench?.raf) || 0).catch(() => null);
+  if (initial === null) return;
+  while (Date.now() - start < timeoutMs) {
+    const current = await page.evaluate(() => Number(window.__bench?.raf) || 0).catch(() => initial);
+    if (current - initial >= count) return;
+    await page.waitForTimeout(200);
+  }
+}
+
 function imageStats(pngBuffer) {
   try {
     const img = decodePng(pngBuffer);
@@ -654,6 +736,31 @@ async function probeGame(browser, gameDir) {
   let tMark = Date.now();
   const markTime = (key) => { const now = Date.now(); timings[key] = now - tMark; tMark = now; };
   const PNG_OPTS = { type: 'png', animations: 'disabled', timeout: 35000 };
+  const screenshot = async (targetPage, { retryFeatureless = true, attempts = 4, delayMs = 600 } = {}) => {
+    let png = null;
+    for (let attempt = 0; attempt < attempts; attempt++) {
+      await waitForPaint(targetPage, 2);
+      const frozen = await targetPage.evaluate(() => {
+        if (window.__benchFreeze) return false;
+        window.__benchFreeze = true;
+        return true;
+      }).catch(() => false);
+      try { png = await targetPage.screenshot(PNG_OPTS); } catch { png = null; }
+      if (frozen) {
+        await targetPage.evaluate(() => {
+          if (typeof window.__benchResume === 'function') window.__benchResume();
+          else window.__benchFreeze = false;
+        }).catch(() => {});
+      }
+      if (!png) {
+        if (attempt < attempts - 1) await targetPage.waitForTimeout(delayMs);
+        continue;
+      }
+      if (!retryFeatureless || !isFeaturelessPng(png) || attempt === attempts - 1) return png;
+      await targetPage.waitForTimeout(delayMs);
+    }
+    return png;
+  };
 
   const context = await browser.newContext({
     viewport: { width: 1024, height: 576 },
@@ -693,6 +800,8 @@ async function probeGame(browser, gameDir) {
     runtime.loadMs = Date.now() - started;
     markTime('gotoLoad');
     await page.waitForTimeout(3800);
+    await waitForRenderFrames(page, 10, 12000);
+    await page.waitForTimeout(400);
     markTime('menuWait');
     const state0 = await readState(page);
     markTime('menuState');
@@ -704,7 +813,7 @@ async function probeGame(browser, gameDir) {
     runtime.hasWebGL = !!(state0.bench && state0.bench.webglTypes && state0.bench.webglTypes.length) || (state0.canvases || []).some((c) => c.width > 0 && c.height > 0);
     runtime.glRenderer = state0.bench?.glRenderer || '';
     const bench0 = state0.bench || { drawCalls: 0, raf: 0, audio: {} };
-    try { menuPng = await page.screenshot(PNG_OPTS); } catch { /* capture is optional evidence */ }
+    try { menuPng = await screenshot(page, { attempts: 3 }); } catch { /* capture is optional evidence */ }
     markTime('menuShot');
 
     let marked = null;
@@ -737,7 +846,7 @@ async function probeGame(browser, gameDir) {
         state1 = await readState(page);
       } catch { /* ignore */ }
     }
-    try { startPng = await page.screenshot(PNG_OPTS); } catch { /* optional */ }
+    try { startPng = await screenshot(page, { attempts: 3 }); } catch { /* optional */ }
     markTime('startFlow');
 
     try {
@@ -762,29 +871,29 @@ async function probeGame(browser, gameDir) {
     runtime.raceWaitMs = waited;
     runtime.countdownVisibleAtDrive = countdownVisible;
     runtime.raceStarted = runtime.loaded && !countdownVisible;
-    try { raceStartPng = await page.screenshot(PNG_OPTS); } catch { raceStartPng = startPng; }
+    try { raceStartPng = await screenshot(page, { attempts: 6, delayMs: 700 }); } catch { raceStartPng = startPng; }
     markTime('raceWait');
 
     // Capture an on-road driving shot early, then apply a brief steer for the input check.
     await page.waitForTimeout(2200);
-    try { drivePng = await page.screenshot(PNG_OPTS); } catch { drivePng = raceStartPng || startPng; }
+    try { drivePng = await screenshot(page, { attempts: 4 }); } catch { drivePng = raceStartPng || startPng; }
     markTime('driveShot');
     // Let the car move forward under held throttle so the later frame exposes
     // wheel motion/axis, world movement and any geometry tearing.
     await page.waitForTimeout(900);
-    try { motionPng = await page.screenshot(PNG_OPTS); } catch { motionPng = drivePng; }
+    try { motionPng = await screenshot(page, { attempts: 4 }); } catch { motionPng = drivePng; }
     await page.keyboard.up('KeyW').catch(() => {});
     await page.waitForTimeout(180);
     await page.keyboard.down('KeyD').catch(() => {});
     await page.waitForTimeout(380);
     await page.keyboard.up('KeyD').catch(() => {});
-    try { steerPng = await page.screenshot(PNG_OPTS); } catch { steerPng = motionPng || drivePng; }
+    try { steerPng = await screenshot(page, { attempts: 4 }); } catch { steerPng = motionPng || drivePng; }
     await page.waitForTimeout(1000);
     markTime('driveHold');
 
     let state2 = await readState(page);
     let afterDrivePng;
-    try { afterDrivePng = await page.screenshot(PNG_OPTS); } catch { afterDrivePng = raceStartPng || startPng; }
+    try { afterDrivePng = await screenshot(page, { attempts: 3 }); } catch { afterDrivePng = raceStartPng || startPng; }
     let raceVsDrive = raceStartPng && afterDrivePng ? comparePngs(raceStartPng, afterDrivePng) : { changed: 0 };
     if (raceVsDrive.changed < 0.008) {
       await page.keyboard.down('KeyW').catch(() => {});
@@ -792,7 +901,7 @@ async function probeGame(browser, gameDir) {
       await page.keyboard.up('KeyW').catch(() => {});
       await page.waitForTimeout(300);
       state2 = await readState(page);
-      try { afterDrivePng = await page.screenshot(PNG_OPTS); } catch { afterDrivePng = raceStartPng || startPng; }
+      try { afterDrivePng = await screenshot(page, { attempts: 3 }); } catch { afterDrivePng = raceStartPng || startPng; }
       raceVsDrive = raceStartPng && afterDrivePng ? comparePngs(raceStartPng, afterDrivePng) : { changed: 0 };
       markTime('extraDrive');
     }
@@ -803,7 +912,7 @@ async function probeGame(browser, gameDir) {
     await page.keyboard.up('KeyW').catch(() => {});
     await page.waitForTimeout(300);
     state2 = await readState(page);
-    try { afterDrivePng = await page.screenshot(PNG_OPTS); } catch { afterDrivePng = raceStartPng || startPng; }
+    try { afterDrivePng = await screenshot(page, { attempts: 3 }); } catch { afterDrivePng = raceStartPng || startPng; }
     raceVsDrive = raceStartPng && afterDrivePng ? comparePngs(raceStartPng, afterDrivePng) : { changed: 0 };
     markTime('longDrive');
 
@@ -906,7 +1015,7 @@ async function probeGame(browser, gameDir) {
         pageErrors: mobilePageErrors,
       };
       runtime.pageErrors.push(...mobilePageErrors.map((e) => `mobile: ${e}`));
-      try { artifacts.mobilePng = await mobilePage.screenshot(PNG_OPTS); } catch { /* optional */ }
+      try { artifacts.mobilePng = await screenshot(mobilePage, { attempts: 3 }); } catch { /* optional */ }
     } catch (err) {
       runtime.mobile = { skipped: true, overflowPx: 0, touchControls: 0, error: String(err.message || err).slice(0, 200) };
     } finally {
@@ -983,16 +1092,26 @@ async function main() {
   let visualJudge = null;
   const judgePath = join(evalDir, 'visual-judge.json');
   const gameSha256 = createHash('sha256').update(readFileSync(join(gameDir, 'index.html'))).digest('hex');
+  const frameHash = createHash('sha256');
+  for (const name of ['menu.png', 'race-start.png', 'gameplay.png', 'motion.png', 'drive-later.png', 'car-a.png', 'car-b.png', 'steer-right.png', 'mobile.png']) {
+    const file = join(evalDir, name);
+    if (!existsSync(file)) continue;
+    frameHash.update(name);
+    frameHash.update('\0');
+    frameHash.update(readFileSync(file));
+  }
+  const framesHash = frameHash.digest('hex');
   let storedJudge = null;
   try { storedJudge = existsSync(judgePath) ? JSON.parse(readFileSync(judgePath, 'utf8')) : null; } catch { storedJudge = null; }
   const reusableJudge = storedJudge &&
     storedJudge.promptVersion === VISUAL_JUDGE_PROMPT_VERSION &&
-    (!storedJudge.gameSha256 || storedJudge.gameSha256 === gameSha256);
+    (!storedJudge.gameSha256 || storedJudge.gameSha256 === gameSha256) &&
+    storedJudge.framesHash === framesHash;
   if (!args['no-write'] && !args['no-judge'] && !args['no-visual-judge']) {
     if (reusableJudge && !args['fresh-judge']) {
       visualJudge = { ...storedJudge, gameSha256, reused: true };
     } else {
-      visualJudge = { ...(await runVisualJudge({ evalDir, slug })), gameSha256 };
+      visualJudge = { ...(await runVisualJudge({ evalDir, slug })), gameSha256, framesHash };
       writeFileSync(judgePath, JSON.stringify(visualJudge, null, 2) + '\n');
     }
   }

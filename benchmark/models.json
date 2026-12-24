@@ -16,8 +16,8 @@
       "script": "benchmark/visual-judge.mjs",
       "modelId": "opencode/muse-ember-1.1-free",
       "harness": "opencode",
-      "promptVersion": "route2000-visual-judge-v2",
-      "note": "Independent vision-language model on a free route; not one of the benchmarked models. One audit per result. It reviews menu, race-start, throttle motion, steering, car close-ups and phone frames and returns a strict JSON visual verdict."
+      "promptVersion": "route2000-visual-judge-v3",
+      "note": "Independent vision-language model on a free route; not one of the benchmarked models. One audit per result. It reviews menu, race-start, throttle motion, steering, car close-ups and phone frames and returns a strict JSON visual verdict, with capture context so fixed-probe off-road frames are not treated as gameplay defects by themselves."
     }
   },
   "profiles": {

@@ -15,8 +15,8 @@
   "prompt": "benchmark/prompt.md",
   "promptVersion": "v2",
   "status": "completed",
-  "result": "Route 2000 \u2014 Normandie",
-  "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
+  "result": "Route 2000 — Normandie",
+  "summary": "This folder contains two standalone playable builds:",
   "game": "index.html",
   "standaloneBytes": 615174,
   "screenshot": "evaluation/gameplay.png",
@@ -33,19 +33,19 @@
   },
   "evaluation": {
     "method": "automated-playwright-v2",
-    "score": 42,
+    "score": 55,
     "band": "Partial",
-    "evaluatedAt": "2026-12-24T04:31:23.215Z",
+    "evaluatedAt": "2026-12-24T13:35:00.560Z",
     "report": "evaluation/evaluation.json",
     "breakdown": {
       "playability": 15,
       "driving": 15,
-      "cars": 4.8,
-      "world": 10.5,
+      "cars": 4.9,
+      "world": 12.8,
       "natureAudio": 10,
-      "uiMobile": 8.9,
-      "engineering": 9.7,
-      "fun": 7.2
+      "uiMobile": 9,
+      "engineering": 10,
+      "fun": 7.3
     }
   },
   "runInfo": {

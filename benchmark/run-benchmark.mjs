@@ -639,7 +639,18 @@ async function main() {
         metadata = updateMetadata(run, repoDir, evaluation, metadata?.runInfo);
         await publish();
         log(`${slug}: ${evaluation.score}/100 — ${evaluation.band}`);
+        const judgeLimited = !!evaluation.visualAudit?.rateLimited;
+        if (judgeLimited) {
+          const state = readFreeState();
+          const day = freeDayState(state);
+          day.rateLimited = true;
+          day.reason = 'visual judge hit the free-tier daily request limit';
+          state.blockedUntil = nextUtcMidnightIso();
+          writeFreeState(state);
+          log(`${slug}: visual judge hit the free-tier limit; further free runs paused until ${state.blockedUntil}`);
+        }
         results.push({ slug, status: 'evaluated', score: evaluation.score });
+        if (judgeLimited) break;
         continue;
       }
 

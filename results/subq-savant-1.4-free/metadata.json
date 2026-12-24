@@ -7,7 +7,7 @@
   "model": {
     "name": "SubQ Savant 1.4 Free",
     "creator": "Subquadratic",
-    "parameters": "Undisclosed; third-party estimate ~800B total / ~49B active (\u00b140)"
+    "parameters": "Undisclosed; third-party estimate ~800B total / ~49B active (±40)"
   },
   "provider": "Subquadratic",
   "harness": "opencode",
@@ -15,8 +15,8 @@
   "prompt": "benchmark/prompt.md",
   "promptVersion": "v2",
   "status": "completed",
-  "result": "Route 2000 \u2014 Normandie",
-  "summary": "Free-route Route 2000 benchmark run through opencode (prompt v2).",
+  "result": "Route 2000 — Normandie",
+  "summary": "This folder contains two standalone playable builds:",
   "game": "index.html",
   "standaloneBytes": 596339,
   "screenshot": "evaluation/gameplay.png",
@@ -33,19 +33,19 @@
   },
   "evaluation": {
     "method": "automated-playwright-v2",
-    "score": 55,
-    "band": "Partial",
-    "evaluatedAt": "2026-12-23T22:16:23.986Z",
+    "score": 91,
+    "band": "Exceptional",
+    "evaluatedAt": "2026-12-24T13:27:46.455Z",
     "report": "evaluation/evaluation.json",
     "breakdown": {
       "playability": 15,
       "driving": 13.5,
-      "cars": 13.9,
-      "world": 12,
+      "cars": 13.1,
+      "world": 12.8,
       "natureAudio": 10,
-      "uiMobile": 7.5,
-      "engineering": 9.7,
-      "fun": 8.2
+      "uiMobile": 8.3,
+      "engineering": 10,
+      "fun": 8.6
     }
   },
   "runInfo": {

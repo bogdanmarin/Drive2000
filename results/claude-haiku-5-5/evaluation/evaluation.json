@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "method": "automated-playwright-v2",
-  "evaluatedAt": "2026-12-24T11:32:10.380Z",
+  "evaluatedAt": "2026-12-24T13:30:31.088Z",
   "score": 46,
   "band": "Partial",
-  "pointsBeforeCaps": 87.2,
+  "pointsBeforeCaps": 87,
   "caps": [
     {
       "cap": 50,
@@ -44,7 +44,7 @@
     },
     {
       "cap": 65,
-      "reason": "Visual judge: scene quality is 3/10"
+      "reason": "Visual judge: scene quality is 2/10"
     }
   ],
   "penalties": [
@@ -72,10 +72,10 @@
           "earned": 3,
           "max": 3,
           "evidence": {
-            "drawCalls": 45018,
-            "drawDelta": 44273,
-            "raf": 121,
-            "rafDelta": 106,
+            "drawCalls": 36791,
+            "drawDelta": 35510,
+            "raf": 136,
+            "rafDelta": 110,
             "hasWebGL": true
           }
         },
@@ -98,7 +98,7 @@
           "max": 3,
           "evidence": {
             "inputChanged": true,
-            "imageDiff": 0.853
+            "imageDiff": 0.678
           }
         },
         {
@@ -249,7 +249,7 @@
     "world": {
       "label": "World, route & scenery",
       "max": 15,
-      "score": 10.2,
+      "score": 10.1,
       "checks": [
         {
           "label": "Normandie route regions and landmark set",
@@ -274,15 +274,15 @@
         },
         {
           "label": "Rendered scene richness and completeness (colour, detail, light, finished shaders/objects)",
-          "earned": 0.2,
+          "earned": 0.1,
           "max": 5,
           "evidence": {
-            "visualJudgeScene": 3,
+            "visualJudgeScene": 2,
             "visualJudgeGraphics": 3,
             "visualJudgeShadersComplete": false,
             "visualJudgeObjectsComplete": false,
             "visualJudgeCameraSensible": false,
-            "componentScore": 0.2
+            "componentScore": 0.1
           }
         },
         {
@@ -311,10 +311,10 @@
           "max": 5,
           "evidence": {
             "contexts": 1,
-            "started": 97,
-            "oscillators": 57,
-            "bufferSources": 40,
-            "filters": 41,
+            "started": 143,
+            "oscillators": 79,
+            "bufferSources": 64,
+            "filters": 65,
             "waveshapers": 0,
             "nodeTypes": 5
           }
@@ -467,7 +467,7 @@
           "max": 1,
           "evidence": {
             "htmlSize": 530717,
-            "loadMs": 1406
+            "loadMs": 2264
           }
         },
         {
@@ -501,7 +501,7 @@
           "max": 1,
           "evidence": {
             "readme": true,
-            "sourceFiles": 8,
+            "sourceFiles": 10,
             "packageJson": true,
             "buildScript": true
           }
@@ -511,15 +511,15 @@
     "fun": {
       "label": "Fun, polish & originality",
       "max": 10,
-      "score": 7.2,
+      "score": 7.1,
       "checks": [
         {
           "label": "Scene, car and materials look finished (rendered capture)",
-          "earned": 0.2,
+          "earned": 0.1,
           "max": 3,
           "evidence": {
             "visualJudgeGraphics": 3,
-            "visualJudgeScene": 3,
+            "visualJudgeScene": 2,
             "visualJudgeVehicle": 2,
             "visualJudgeShadersComplete": false,
             "visualJudgeObjectsComplete": false,
@@ -531,9 +531,9 @@
           "earned": 2,
           "max": 2,
           "evidence": {
-            "rafDelta": 106,
-            "drawDelta": 44273,
-            "imageDiffDrive": 0.853,
+            "rafDelta": 110,
+            "drawDelta": 35510,
+            "imageDiffDrive": 0.678,
             "raceChanged": true
           }
         },
@@ -543,7 +543,7 @@
           "max": 2,
           "evidence": {
             "nodeTypes": 5,
-            "started": 97
+            "started": 143
           }
         },
         {
@@ -584,11 +584,11 @@
     "Visual judge: menu and race captures do not look like the same game/quality",
     "Visual judge: graphics quality is 3/10",
     "Visual judge: vehicle detail is 2/10",
-    "Visual judge: scene quality is 3/10",
-    "Visual judge: Menu title 'ROUTE 2000' is cropped at the top edge of menu.png",
-    "Visual judge: Desktop race scene is featureless flat-colour road, grass and pyramid mountains with sphere/cone trees and no textures or detailed props",
-    "Visual judge: Opponent cars interpenetrate and tilt into a pile-up ahead of the player in gameplay.png, motion.png and car-b.png",
-    "Visual judge: Player speed stays frozen at 8 km/h and distance at 0.01 km across the 2-4 second frames while blocked behind the pile-up"
+    "Visual judge: scene quality is 2/10",
+    "Visual judge: A large diagonal green terrain plane clips across race-start and gameplay and covers most of motion.png and steer-right.png, obscuring the car and road during normal driving",
+    "Visual judge: mobile.png shows a blank green void during countdown, an empty minimap, missing-glyph steering buttons, and touch controls overlapping each other and the speed/gear HUD",
+    "Visual judge: Cars are bunched and interpenetrating at the start; distance remains 0.01 km in all desktop race frames while speed falls under held throttle, showing minimal stuck progression",
+    "Visual judge: Road, hills and cars use flat untextured primitive materials with no road markings or surface detail and minimal lighting/shading variation"
   ],
   "signals": {
     "loaded": true,
@@ -608,23 +608,23 @@
     "networkRequests": 0,
     "pageErrors": 0,
     "consoleErrors": 0,
-    "loadMs": 1406,
+    "loadMs": 2264,
     "htmlSize": 530717,
     "audio": {
       "contexts": 1,
-      "started": 97,
-      "oscillators": 57,
-      "bufferSources": 40
+      "started": 143,
+      "oscillators": 79,
+      "bufferSources": 64
     },
     "visualQuality": 0.4,
-    "screenshotDiffStart": 0.898,
-    "screenshotDiffDrive": 0.853,
-    "screenshotDiffRaceDrive": 0.413,
+    "screenshotDiffStart": 0.896,
+    "screenshotDiffDrive": 0.678,
+    "screenshotDiffRaceDrive": 0.288,
     "visualJudgeOk": true,
     "visualJudge": {
       "graphics": 3,
       "vehicle": 2,
-      "scene": 3,
+      "scene": 2,
       "ui": 4,
       "flags": {
         "racer": true,
@@ -648,8 +648,8 @@
     "ok": true,
     "model": "opencode/muse-ember-1.1-free",
     "harness": "opencode",
-    "promptVersion": "route2000-visual-judge-v2",
-    "latencyMs": 30323,
+    "promptVersion": "route2000-visual-judge-v3",
+    "latencyMs": 24681,
     "frames": [
       "menu.png",
       "race-start.png",
@@ -678,20 +678,17 @@
       "steering_response_correct": null,
       "graphics_quality": 3,
       "vehicle_detail": 2,
-      "scene_quality": 3,
+      "scene_quality": 2,
       "ui_quality": 4,
       "issues": [
-        "Menu title 'ROUTE 2000' is cropped at the top edge of menu.png",
-        "Desktop race scene is featureless flat-colour road, grass and pyramid mountains with sphere/cone trees and no textures or detailed props",
-        "Opponent cars interpenetrate and tilt into a pile-up ahead of the player in gameplay.png, motion.png and car-b.png",
-        "Player speed stays frozen at 8 km/h and distance at 0.01 km across the 2-4 second frames while blocked behind the pile-up",
-        "Player car reads as a boxy blue/black slab from the rear with wheels, wheel arches, pillars/glass delineation and trim barely visible and a small dangling loop below the rear bumper",
-        "Drive-later.png shows the player car off the road on a grass hillside beside a bush intersecting/occluding the car, with a tilted scene",
-        "Mobile.png shows a solid dark-green void with no visible car, road or scenery, only the countdown '2'",
-        "Mobile HUD and touch controls overlap each other and the speedometer, steering icons render as missing-glyph boxes, and the top HUD/minimap are clipped",
-        "Wheels are too small, dark and hidden in the rear chase crops to verify rotation axis, roll direction or front-wheel steering"
+        "A large diagonal green terrain plane clips across race-start and gameplay and covers most of motion.png and steer-right.png, obscuring the car and road during normal driving",
+        "mobile.png shows a blank green void during countdown, an empty minimap, missing-glyph steering buttons, and touch controls overlapping each other and the speed/gear HUD",
+        "Cars are bunched and interpenetrating at the start; distance remains 0.01 km in all desktop race frames while speed falls under held throttle, showing minimal stuck progression",
+        "Road, hills and cars use flat untextured primitive materials with no road markings or surface detail and minimal lighting/shading variation",
+        "Player car rear wheels and arches are indistinct against the full-width black rear bumper, and the adjacent green car has a malformed oversized black rear platform/spoiler assembly",
+        "Polished menu presentation contrasts sharply with the primitive, clipped race rendering"
       ],
-      "summary": "A crude flat-colour 3D racer with a comparatively polished menu but interpenetrating/piled-up opponents, boxy incomplete cars, off-road later driving and a completely broken mobile void view."
+      "summary": "The start view is recognizable and the player car is on the road, but severe terrain-camera clipping blanks most race frames, materials and cars are crude unfinished primitives, and the mobile HUD is broken and overlapping."
     }
   },
   "extra": {
@@ -699,21 +696,21 @@
     "loadError": null,
     "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "timings": {
-      "gotoLoad": 1671,
-      "menuWait": 3807,
-      "menuState": 56,
-      "menuShot": 2052,
-      "startFlow": 5356,
-      "raceWait": 8126,
-      "driveShot": 4051,
-      "driveHold": 5682,
-      "longDrive": 10053,
-      "mobilePass": 8943
+      "gotoLoad": 2661,
+      "menuWait": 6956,
+      "menuState": 23,
+      "menuShot": 1345,
+      "startFlow": 3529,
+      "raceWait": 7126,
+      "driveShot": 3929,
+      "driveHold": 5715,
+      "longDrive": 9443,
+      "mobilePass": 8601
     },
     "raceStarted": true,
     "raceWaitMs": 5000,
     "startupErrors": [],
-    "visualJudgePromptVersion": "route2000-visual-judge-v2"
+    "visualJudgePromptVersion": "route2000-visual-judge-v3"
   },
   "slug": "claude-haiku-5-5",
   "game": "results/claude-haiku-5-5/index.html",

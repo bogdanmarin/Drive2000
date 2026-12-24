@@ -2,7 +2,7 @@
   "ok": true,
   "model": "opencode/muse-ember-1.1-free",
   "harness": "opencode",
-  "promptVersion": "route2000-visual-judge-v2",
+  "promptVersion": "route2000-visual-judge-v3",
   "frames": [
     "menu.png",
     "race-start.png",
@@ -14,7 +14,7 @@
     "steer-right.png",
     "mobile.png"
   ],
-  "latencyMs": 30323,
+  "latencyMs": 24681,
   "attempts": 1,
   "verdict": {
     "gameplay_recognizable_3d_racer": true,
@@ -33,20 +33,18 @@
     "steering_response_correct": null,
     "graphics_quality": 3,
     "vehicle_detail": 2,
-    "scene_quality": 3,
+    "scene_quality": 2,
     "ui_quality": 4,
     "issues": [
-      "Menu title 'ROUTE 2000' is cropped at the top edge of menu.png",
-      "Desktop race scene is featureless flat-colour road, grass and pyramid mountains with sphere/cone trees and no textures or detailed props",
-      "Opponent cars interpenetrate and tilt into a pile-up ahead of the player in gameplay.png, motion.png and car-b.png",
-      "Player speed stays frozen at 8 km/h and distance at 0.01 km across the 2-4 second frames while blocked behind the pile-up",
-      "Player car reads as a boxy blue/black slab from the rear with wheels, wheel arches, pillars/glass delineation and trim barely visible and a small dangling loop below the rear bumper",
-      "Drive-later.png shows the player car off the road on a grass hillside beside a bush intersecting/occluding the car, with a tilted scene",
-      "Mobile.png shows a solid dark-green void with no visible car, road or scenery, only the countdown '2'",
-      "Mobile HUD and touch controls overlap each other and the speedometer, steering icons render as missing-glyph boxes, and the top HUD/minimap are clipped",
-      "Wheels are too small, dark and hidden in the rear chase crops to verify rotation axis, roll direction or front-wheel steering"
+      "A large diagonal green terrain plane clips across race-start and gameplay and covers most of motion.png and steer-right.png, obscuring the car and road during normal driving",
+      "mobile.png shows a blank green void during countdown, an empty minimap, missing-glyph steering buttons, and touch controls overlapping each other and the speed/gear HUD",
+      "Cars are bunched and interpenetrating at the start; distance remains 0.01 km in all desktop race frames while speed falls under held throttle, showing minimal stuck progression",
+      "Road, hills and cars use flat untextured primitive materials with no road markings or surface detail and minimal lighting/shading variation",
+      "Player car rear wheels and arches are indistinct against the full-width black rear bumper, and the adjacent green car has a malformed oversized black rear platform/spoiler assembly",
+      "Polished menu presentation contrasts sharply with the primitive, clipped race rendering"
     ],
-    "summary": "A crude flat-colour 3D racer with a comparatively polished menu but interpenetrating/piled-up opponents, boxy incomplete cars, off-road later driving and a completely broken mobile void view."
+    "summary": "The start view is recognizable and the player car is on the road, but severe terrain-camera clipping blanks most race frames, materials and cars are crude unfinished primitives, and the mobile HUD is broken and overlapping."
   },
-  "gameSha256": "74d021511df724381ef155c05414bed3ef91a6a13c9485f7565f506b4cd6eec3"
+  "gameSha256": "74d021511df724381ef155c05414bed3ef91a6a13c9485f7565f506b4cd6eec3",
+  "framesHash": "43b15d9fa9ede8e32e0de4d894e891831e28d1c01f16c847d9be2d329e2fdefc"
 }

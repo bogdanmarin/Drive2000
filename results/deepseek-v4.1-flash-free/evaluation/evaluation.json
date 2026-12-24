@@ -1,21 +1,49 @@
 {
   "schema": 1,
   "method": "automated-playwright-v2",
-  "evaluatedAt": "2026-12-23T22:15:13.191Z",
-  "score": 42,
-  "band": "Partial",
-  "pointsBeforeCaps": 84.4,
+  "evaluatedAt": "2026-12-24T13:33:18.358Z",
+  "score": 34,
+  "band": "Incomplete / broken",
+  "pointsBeforeCaps": 81.7,
   "caps": [
     {
       "cap": 50,
-      "reason": "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93))"
+      "reason": "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18 | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18)"
+    },
+    {
+      "cap": 50,
+      "reason": "Visual judge: race gameplay presentation is broken, frozen or non-functional"
     },
     {
       "cap": 55,
-      "reason": "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)"
+      "reason": "Visual judge: car shows no forward motion or throttle response in the throttle frames"
+    },
+    {
+      "cap": 55,
+      "reason": "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)"
+    },
+    {
+      "cap": 55,
+      "reason": "Visual judge: steering input produces a wrong or broken response"
+    },
+    {
+      "cap": 70,
+      "reason": "Visual judge: menu and race captures do not look like the same game/quality"
+    },
+    {
+      "cap": 58,
+      "reason": "Visual judge: vehicle detail is 3/10"
     }
   ],
   "penalties": [
+    {
+      "points": 4,
+      "reason": "Visual judge: menu and race visual inconsistency"
+    },
+    {
+      "points": 4,
+      "reason": "Visual judge: car is off the road in the straight-throttle frame"
+    },
     {
       "points": 8,
       "reason": "0 page error(s) and 4 console error(s) during the probe"
@@ -40,10 +68,10 @@
           "earned": 3,
           "max": 3,
           "evidence": {
-            "drawCalls": 36342,
-            "drawDelta": 35740,
-            "raf": 119,
-            "rafDelta": 116,
+            "drawCalls": 33022,
+            "drawDelta": 32372,
+            "raf": 130,
+            "rafDelta": 125,
             "hasWebGL": true
           }
         },
@@ -56,7 +84,7 @@
             "startMethod": "click:TAKE THE START →",
             "raceChanged": true,
             "raceStarted": true,
-            "raceWaitMs": 42000,
+            "raceWaitMs": 44000,
             "startupErrors": 4
           }
         },
@@ -66,7 +94,7 @@
           "max": 3,
           "evidence": {
             "inputChanged": false,
-            "imageDiff": 0.151
+            "imageDiff": 0.159
           }
         },
         {
@@ -168,7 +196,7 @@
     "cars": {
       "label": "Car craft & variety",
       "max": 15,
-      "score": 14.3,
+      "score": 12.4,
       "checks": [
         {
           "label": "Garage size (prompt asks for at least six cars)",
@@ -181,12 +209,19 @@
           }
         },
         {
-          "label": "Period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)",
-          "earned": 4,
+          "label": "Complete period car detail (wheels, glass, lights, bumpers, grilles, trim, exhausts)",
+          "earned": 2.1,
           "max": 4,
           "evidence": {
             "matched": 11,
-            "of": 11
+            "of": 11,
+            "visualJudgeVehicleDetail": 3,
+            "visualJudgeBodyComplete": false,
+            "visualJudgeGeometry": true,
+            "componentPoints": {
+              "static": 2,
+              "visual": 0.1
+            }
           }
         },
         {
@@ -210,7 +245,7 @@
     "world": {
       "label": "World, route & scenery",
       "max": 15,
-      "score": 12.6,
+      "score": 12,
       "checks": [
         {
           "label": "Normandie route regions and landmark set",
@@ -234,14 +269,16 @@
           }
         },
         {
-          "label": "Rendered scene richness (colour, contrast, detail, light)",
-          "earned": 2.6,
+          "label": "Rendered scene richness and completeness (colour, detail, light, finished shaders/objects)",
+          "earned": 2,
           "max": 5,
           "evidence": {
-            "quality": 0.5,
-            "colors": 440,
-            "lumaStd": 69.4,
-            "edgeDensity": 0.042
+            "visualJudgeScene": 4,
+            "visualJudgeGraphics": 4,
+            "visualJudgeShadersComplete": true,
+            "visualJudgeObjectsComplete": true,
+            "visualJudgeCameraSensible": true,
+            "componentScore": 2
           }
         },
         {
@@ -313,7 +350,7 @@
     "uiMobile": {
       "label": "UI, HUD & mobile",
       "max": 10,
-      "score": 8.5,
+      "score": 9.3,
       "checks": [
         {
           "label": "Driving HUD (speed, gear, RPM, time, position, progress, minimap, best, section)",
@@ -382,10 +419,10 @@
         },
         {
           "label": "Visual UI quality (vision judge clarity, layout, overlap)",
-          "earned": 0,
+          "earned": 0.8,
           "max": 1.5,
           "evidence": {
-            "error": "vision judge unavailable"
+            "visualJudgeUi": 5
           }
         }
       ]
@@ -393,7 +430,7 @@
     "engineering": {
       "label": "Engineering & robustness",
       "max": 10,
-      "score": 8.7,
+      "score": 9,
       "checks": [
         {
           "label": "Standalone single-file HTML loaded directly from disk",
@@ -419,9 +456,9 @@
           "evidence": {
             "pageErrors": [],
             "consoleErrors": [
-              "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)",
-              "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)",
-              "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)"
+              "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18",
+              "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18",
+              "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18"
             ]
           }
         },
@@ -431,7 +468,7 @@
           "max": 1,
           "evidence": {
             "htmlSize": 1418336,
-            "loadMs": 1297
+            "loadMs": 1327
           }
         },
         {
@@ -461,11 +498,11 @@
         },
         {
           "label": "README and readable source/build files delivered",
-          "earned": 0.7,
+          "earned": 1,
           "max": 1,
           "evidence": {
-            "readme": false,
-            "sourceFiles": 19,
+            "readme": true,
+            "sourceFiles": 20,
             "packageJson": true,
             "buildScript": true
           }
@@ -475,14 +512,19 @@
     "fun": {
       "label": "Fun, polish & originality",
       "max": 10,
-      "score": 8.5,
+      "score": 7.2,
       "checks": [
         {
-          "label": "Scene looks rich and finished (rendered capture)",
-          "earned": 1.5,
+          "label": "Scene, car and materials look finished (rendered capture)",
+          "earned": 0.2,
           "max": 3,
           "evidence": {
-            "quality": 0.5
+            "visualJudgeGraphics": 4,
+            "visualJudgeScene": 4,
+            "visualJudgeVehicle": 3,
+            "visualJudgeShadersComplete": true,
+            "visualJudgeObjectsComplete": true,
+            "visualJudgeBodyComplete": false
           }
         },
         {
@@ -490,9 +532,9 @@
           "earned": 2,
           "max": 2,
           "evidence": {
-            "rafDelta": 116,
-            "drawDelta": 35740,
-            "imageDiffDrive": 0.151,
+            "rafDelta": 125,
+            "drawDelta": 32372,
+            "imageDiffDrive": 0.159,
             "raceChanged": true
           }
         },
@@ -534,9 +576,18 @@
     }
   },
   "notes": [
-    "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93))",
-    "Visual audit unavailable; source/runtime fallback only (strict frame-audit caps could not be applied)",
-    "Console errors: TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93) | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)"
+    "Runtime errors occurred after starting the race during the automated probe (TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18 | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18)",
+    "Visual judge: race gameplay presentation is broken, frozen or non-functional",
+    "Visual judge: car shows no forward motion or throttle response in the throttle frames",
+    "Visual judge: car body is incomplete (missing roof, glass, panels, wheels or detached parts)",
+    "Visual judge: steering input produces a wrong or broken response",
+    "Visual judge: menu and race captures do not look like the same game/quality",
+    "Visual judge: vehicle detail is 3/10",
+    "Console errors: TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18 | TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18",
+    "Visual judge: Player car remains frozen at 0 km/h with timer showing dashes across race-start, gameplay, motion, drive-later and steer-right frames; car-a and car-b crops are identical",
+    "Visual judge: Visible runtime error banner in race-start: 'Race glitch recovered: Cannot read properties of undefined (reading x)'",
+    "Visual judge: Giant ALLEZ! overlay obscures the centre of the view and player car in most race frames",
+    "Visual judge: Steer-right frame is identical to earlier frames with no visible steering response"
   ],
   "signals": {
     "loaded": true,
@@ -545,7 +596,7 @@
     "startMethod": "click:TAKE THE START →",
     "raceChanged": true,
     "raceStarted": true,
-    "raceWaitMs": 42000,
+    "raceWaitMs": 44000,
     "countdownVisibleAtDrive": false,
     "startupErrors": 4,
     "inputChanged": false,
@@ -556,7 +607,7 @@
     "networkRequests": 0,
     "pageErrors": 0,
     "consoleErrors": 4,
-    "loadMs": 1297,
+    "loadMs": 1327,
     "htmlSize": 1418336,
     "audio": {
       "contexts": 1,
@@ -566,18 +617,38 @@
     },
     "visualQuality": 0.5,
     "screenshotDiffStart": 0.895,
-    "screenshotDiffDrive": 0.151,
+    "screenshotDiffDrive": 0.159,
     "screenshotDiffRaceDrive": 0.15,
-    "visualJudgeOk": false,
-    "visualJudge": null
+    "visualJudgeOk": true,
+    "visualJudge": {
+      "graphics": 4,
+      "vehicle": 3,
+      "scene": 4,
+      "ui": 5,
+      "flags": {
+        "racer": true,
+        "functional": false,
+        "cameraSensible": true,
+        "consistent": false,
+        "onRoad": false,
+        "throttleMotion": false,
+        "vehicle": true,
+        "bodyComplete": false,
+        "shadersComplete": true,
+        "objectsComplete": true,
+        "wheelAxis": null,
+        "wheelsRoll": null,
+        "wheelsSteer": null,
+        "steering": false
+      }
+    }
   },
   "visualAudit": {
-    "ok": false,
+    "ok": true,
     "model": "opencode/muse-ember-1.1-free",
     "harness": "opencode",
-    "promptVersion": "route2000-visual-judge-v2",
-    "reused": true,
-    "latencyMs": 150130,
+    "promptVersion": "route2000-visual-judge-v3",
+    "latencyMs": 34812,
     "frames": [
       "menu.png",
       "race-start.png",
@@ -589,33 +660,62 @@
       "steer-right.png",
       "mobile.png"
     ],
-    "error": "visual judge timed out"
+    "verdict": {
+      "gameplay_recognizable_3d_racer": true,
+      "gameplay_functional": false,
+      "camera_and_scene_sensible": true,
+      "menu_race_consistent": false,
+      "car_on_road_at_throttle": false,
+      "throttle_motion_detected": false,
+      "vehicle_geometry_correct": true,
+      "car_body_complete": false,
+      "shaders_materials_complete": true,
+      "all_visible_objects_complete": true,
+      "wheel_rotation_axis_correct": null,
+      "wheels_roll_direction_correct": null,
+      "wheels_steer_plausible": null,
+      "steering_response_correct": false,
+      "graphics_quality": 4,
+      "vehicle_detail": 3,
+      "scene_quality": 4,
+      "ui_quality": 5,
+      "issues": [
+        "Player car remains frozen at 0 km/h with timer showing dashes across race-start, gameplay, motion, drive-later and steer-right frames; car-a and car-b crops are identical",
+        "Visible runtime error banner in race-start: 'Race glitch recovered: Cannot read properties of undefined (reading x)'",
+        "Giant ALLEZ! overlay obscures the centre of the view and player car in most race frames",
+        "Steer-right frame is identical to earlier frames with no visible steering response",
+        "Rear of player car lacks clearly visible taillights, wheels and a complete bumper, showing only fragmentary pale bars, large flat panels and solid dark glass",
+        "Mobile steering pads display missing-glyph boxes and the speedometer overlaps the car with crowded top HUD elements",
+        "Polished garage/menu presentation contrasts with the broken, frozen race presentation"
+      ],
+      "summary": ""
+    }
   },
   "extra": {
     "startMethod": "click:TAKE THE START →",
     "loadError": null,
     "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "timings": {
-      "gotoLoad": 1610,
-      "menuWait": 3804,
-      "menuState": 8341,
-      "menuShot": 4479,
-      "startFlow": 9369,
-      "raceWait": 47455,
-      "driveShot": 6201,
-      "driveHold": 11783,
-      "longDrive": 14760,
-      "mobilePass": 22352
+      "gotoLoad": 1713,
+      "menuWait": 16245,
+      "menuState": 26,
+      "menuShot": 1826,
+      "startFlow": 9121,
+      "raceWait": 48806,
+      "driveShot": 6342,
+      "driveHold": 9792,
+      "longDrive": 12652,
+      "mobilePass": 23104
     },
     "raceStarted": true,
-    "raceWaitMs": 42000,
+    "raceWaitMs": 44000,
     "startupErrors": [
-      "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)",
-      "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)",
-      "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)",
-      "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)"
+      "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32000:19)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18",
+      "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18",
+      "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18",
+      "TypeError: Cannot read properties of undefined (reading 'x')\n    at Object.frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:28582:22)\n    at CarEntity.updateAI (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:31958:21)\n    at step (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32643:30)\n    at frame (file:///work/repo/results/deepseek-v4.1-flash-free/index.html?lowfx:32925:93)\n    at <anonymous>:48:18"
     ],
-    "visualJudgePromptVersion": "route2000-visual-judge-v2"
+    "visualJudgePromptVersion": "route2000-visual-judge-v3"
   },
   "slug": "deepseek-v4.1-flash-free",
   "game": "results/deepseek-v4.1-flash-free/index.html",

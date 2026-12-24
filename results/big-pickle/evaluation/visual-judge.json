@@ -2,7 +2,7 @@
   "ok": true,
   "model": "opencode/muse-ember-1.1-free",
   "harness": "opencode",
-  "promptVersion": "route2000-visual-judge-v2",
+  "promptVersion": "route2000-visual-judge-v3",
   "frames": [
     "menu.png",
     "race-start.png",
@@ -14,7 +14,7 @@
     "steer-right.png",
     "mobile.png"
   ],
-  "latencyMs": 26173,
+  "latencyMs": 24133,
   "attempts": 1,
   "verdict": {
     "gameplay_recognizable_3d_racer": true,
@@ -29,21 +29,24 @@
     "all_visible_objects_complete": false,
     "wheel_rotation_axis_correct": false,
     "wheels_roll_direction_correct": false,
-    "wheels_steer_plausible": false,
+    "wheels_steer_plausible": null,
     "steering_response_correct": null,
     "graphics_quality": 3,
     "vehicle_detail": 2,
-    "scene_quality": 4,
-    "ui_quality": 4,
+    "scene_quality": 3,
+    "ui_quality": 5,
     "issues": [
-      "GO! prompt remains overlaid in every race frame long after the start",
-      "Rear wheels appear as thin circular rings facing the camera, across the expected axle, detached-looking, treadless/spokeless and identical in car-a/car-b despite forward motion",
-      "Car is a boxy flat-red slab from the rear with no readable roof, pillars, glass, wheel arches, bumpers or detailed lights/trim, plus an unexplained white blob on the roof",
-      "Trees are sphere-on-stick blobs, poles are bare sticks, grass/sky are flat bands, and distant black rocks appear floating at the horizon",
-      "Polished detailed menu/garage contrasts sharply with the primitive low-poly race rendering",
-      "Drive-later frame shows the car drifting off the left edge onto grass while the road curves right",
-      "Mobile portrait view clips the ROUTE gantry text, overlaps GET READY with the car, truncates HANDBRAKE, and overlaps BRAKE/GAS buttons with the tip panel"
+      "GO! prompt remains visible seconds into the race in gameplay, motion and drive-later frames",
+      "Closed Alouette 62 shows no readable roof, pillars or glass; the rear view is a flat red deck with an unexplained white disc",
+      "Rear wheels protrude as vertical rings facing the camera with a fore-aft axle, looking detached and the wrong axis",
+      "No discernible forward wheel roll is visible between car-a.png and car-b.png while the car advances",
+      "Car body is boxy and squashed with minimal lights, bumpers, trim and panel detail",
+      "Race world uses flat untextured terrain and sky, sphere-canopy trees and stick utility poles without wires, reading as primitive placeholders",
+      "Polished menu UI and art direction mismatch the primitive race rendering",
+      "Mobile viewport is clipped and overlapping: ROUTE banner is cut off, HANDBRAKE label is clipped, and the tip box overlaps BRAKE/GAS controls"
     ],
-    "summary": "A moving third-person road racer with readable HUD, but the race view is primitive and inconsistent with the polished menu, the car body and ring-like wrongly oriented wheels are visibly broken, and mobile UI is clipped/overlapping."
-  }
+    "summary": "A functional third-person racer whose car moves on-road under throttle, but the primitive race scene, incomplete car body and wrong-axis ring wheels contrast sharply with the polished menu."
+  },
+  "gameSha256": "ddc103248085dee0e19608148b10528fec6377b443c98cb5603205c93f8006a4",
+  "framesHash": "fe322959f8c96d640f4dff8ea8d6e98e5dfe49246ef497eee4f1f8d9af8f1d3a"
 }

@@ -1,8 +1,8 @@
 {
-  "ok": false,
+  "ok": true,
   "model": "opencode/muse-ember-1.1-free",
   "harness": "opencode",
-  "promptVersion": "route2000-visual-judge-v2",
+  "promptVersion": "route2000-visual-judge-v3",
   "frames": [
     "menu.png",
     "race-start.png",
@@ -14,7 +14,38 @@
     "steer-right.png",
     "mobile.png"
   ],
-  "latencyMs": 150130,
-  "error": "visual judge timed out",
-  "rawTail": "\n\n> build · muse-ember-1.1-free\n\n"
+  "latencyMs": 34812,
+  "attempts": 1,
+  "verdict": {
+    "gameplay_recognizable_3d_racer": true,
+    "gameplay_functional": false,
+    "camera_and_scene_sensible": true,
+    "menu_race_consistent": false,
+    "car_on_road_at_throttle": false,
+    "throttle_motion_detected": false,
+    "vehicle_geometry_correct": true,
+    "car_body_complete": false,
+    "shaders_materials_complete": true,
+    "all_visible_objects_complete": true,
+    "wheel_rotation_axis_correct": null,
+    "wheels_roll_direction_correct": null,
+    "wheels_steer_plausible": null,
+    "steering_response_correct": false,
+    "graphics_quality": 4,
+    "vehicle_detail": 3,
+    "scene_quality": 4,
+    "ui_quality": 5,
+    "issues": [
+      "Player car remains frozen at 0 km/h with timer showing dashes across race-start, gameplay, motion, drive-later and steer-right frames; car-a and car-b crops are identical",
+      "Visible runtime error banner in race-start: 'Race glitch recovered: Cannot read properties of undefined (reading x)'",
+      "Giant ALLEZ! overlay obscures the centre of the view and player car in most race frames",
+      "Steer-right frame is identical to earlier frames with no visible steering response",
+      "Rear of player car lacks clearly visible taillights, wheels and a complete bumper, showing only fragmentary pale bars, large flat panels and solid dark glass",
+      "Mobile steering pads display missing-glyph boxes and the speedometer overlaps the car with crowded top HUD elements",
+      "Polished garage/menu presentation contrasts with the broken, frozen race presentation"
+    ],
+    "summary": ""
+  },
+  "gameSha256": "c893c7e821c2ff0fef13b8a7c9a9afdb300bd607023324469df6c615f5c65955",
+  "framesHash": "b79edc160e7f346abee841c3ff4e5f684543c579fbbba2b88cefbc4348f3ef7f"
 }

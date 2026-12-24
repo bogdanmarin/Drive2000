@@ -2,7 +2,7 @@
   "ok": true,
   "model": "opencode/muse-ember-1.1-free",
   "harness": "opencode",
-  "promptVersion": "route2000-visual-judge-v2",
+  "promptVersion": "route2000-visual-judge-v3",
   "frames": [
     "menu.png",
     "race-start.png",
@@ -14,37 +14,35 @@
     "steer-right.png",
     "mobile.png"
   ],
-  "latencyMs": 36296,
+  "latencyMs": 23032,
   "attempts": 1,
   "verdict": {
     "gameplay_recognizable_3d_racer": true,
-    "gameplay_functional": false,
-    "camera_and_scene_sensible": false,
+    "gameplay_functional": true,
+    "camera_and_scene_sensible": true,
     "menu_race_consistent": true,
     "car_on_road_at_throttle": true,
     "throttle_motion_detected": true,
     "vehicle_geometry_correct": true,
     "car_body_complete": true,
     "shaders_materials_complete": true,
-    "all_visible_objects_complete": false,
+    "all_visible_objects_complete": true,
     "wheel_rotation_axis_correct": null,
     "wheels_roll_direction_correct": null,
     "wheels_steer_plausible": null,
-    "steering_response_correct": true,
-    "graphics_quality": 6,
-    "vehicle_detail": 5,
-    "scene_quality": 6,
+    "steering_response_correct": null,
+    "graphics_quality": 7,
+    "vehicle_detail": 6,
+    "scene_quality": 7,
     "ui_quality": 7,
     "issues": [
-      "race-start.png is a solid pale-blue void with no car, road, terrain or scenery despite the HUD showing 53 km/h at 0:01.82",
-      "steer-right.png has a huge dark tree canopy clipping across and obscuring the right side of the camera view",
-      "drive-later.png shows the car deep off-road in featureless grass with no road visible",
-      "Rear close-ups show the wheels only as tiny dark edges, so wheel rotation and front-wheel steering cannot be verified",
-      "Two small exhaust-like protrusions hang oddly below the rear plate in the close-ups",
-      "The player's rear bodywork is rough, with a plain grey rear panel and flat pink taillight blocks compared with the polished menu render",
-      "Four lower menu car cards are empty dark-green tiles with no car images"
+      "Low-resolution pixelated textures on road, grass and car bodywork with visible aliasing",
+      "Trees and rival cars ahead are simplistic repeated low-poly forms with limited detail",
+      "Player car rear panel is a largely featureless grey band and rear-on chase view hides front-wheel steering and wheel rotation",
+      "Mobile HUD is crowded at the top and the large countdown number obscures the start banner text"
     ],
-    "summary": "A recognizable stylized 3D racer with clear throttle motion and correct rightward steering, undermined by a blank sky-only race-start camera, severe tree clipping while steering, off-road excursions, and barely visible wheels."
+    "summary": "A coherent polished third-person 3D racer with a complete player car, readable HUD and clear throttle progression, limited mainly by low-resolution textures, simple scenery/rival models and rear-view wheel visibility."
   },
-  "gameSha256": "4277e6abd7b0c278ac9744fac3581817563a6a8bfdd0c0f53724a78797da8308"
+  "gameSha256": "4277e6abd7b0c278ac9744fac3581817563a6a8bfdd0c0f53724a78797da8308",
+  "framesHash": "69082b70e301fcf6bbd0060f90ae99ed1bb0e099bb56d7f581e6ed3eb94f3dfc"
 }

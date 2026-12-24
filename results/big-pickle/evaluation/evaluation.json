@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "method": "automated-playwright-v2",
-  "evaluatedAt": "2026-12-23T22:13:00.963Z",
+  "evaluatedAt": "2026-12-24T13:29:14.538Z",
   "score": 46,
   "band": "Partial",
-  "pointsBeforeCaps": 86.5,
+  "pointsBeforeCaps": 86.6,
   "caps": [
     {
       "cap": 60,
@@ -27,10 +27,6 @@
       "reason": "Visual judge: wheels spin around the wrong axis, roll backward or stay frozen while moving"
     },
     {
-      "cap": 55,
-      "reason": "Visual judge: wheels point or steer implausibly, are detached or not round"
-    },
-    {
       "cap": 70,
       "reason": "Visual judge: menu and race captures do not look like the same game/quality"
     },
@@ -41,6 +37,10 @@
     {
       "cap": 58,
       "reason": "Visual judge: vehicle detail is 2/10"
+    },
+    {
+      "cap": 65,
+      "reason": "Visual judge: scene quality is 3/10"
     }
   ],
   "penalties": [
@@ -68,9 +68,9 @@
           "earned": 3,
           "max": 3,
           "evidence": {
-            "drawCalls": 37004,
-            "drawDelta": 35956,
-            "raf": 111,
+            "drawCalls": 33754,
+            "drawDelta": 30335,
+            "raf": 121,
             "rafDelta": 107,
             "hasWebGL": true
           }
@@ -94,7 +94,7 @@
           "max": 3,
           "evidence": {
             "inputChanged": true,
-            "imageDiff": 0.626
+            "imageDiff": 0.643
           }
         },
         {
@@ -245,7 +245,7 @@
     "world": {
       "label": "World, route & scenery",
       "max": 15,
-      "score": 10.5,
+      "score": 10.4,
       "checks": [
         {
           "label": "Normandie route regions and landmark set",
@@ -270,15 +270,15 @@
         },
         {
           "label": "Rendered scene richness and completeness (colour, detail, light, finished shaders/objects)",
-          "earned": 0.5,
+          "earned": 0.4,
           "max": 5,
           "evidence": {
-            "visualJudgeScene": 4,
+            "visualJudgeScene": 3,
             "visualJudgeGraphics": 3,
             "visualJudgeShadersComplete": false,
             "visualJudgeObjectsComplete": false,
             "visualJudgeCameraSensible": true,
-            "componentScore": 0.5
+            "componentScore": 0.4
           }
         },
         {
@@ -307,8 +307,8 @@
           "max": 5,
           "evidence": {
             "contexts": 1,
-            "started": 23,
-            "oscillators": 11,
+            "started": 22,
+            "oscillators": 10,
             "bufferSources": 12,
             "filters": 13,
             "waveshapers": 0,
@@ -350,7 +350,7 @@
     "uiMobile": {
       "label": "UI, HUD & mobile",
       "max": 10,
-      "score": 7.1,
+      "score": 7.3,
       "checks": [
         {
           "label": "Driving HUD (speed, gear, RPM, time, position, progress, minimap, best, section)",
@@ -409,10 +409,10 @@
         },
         {
           "label": "Visual UI quality (vision judge clarity, layout, overlap)",
-          "earned": 0.6,
+          "earned": 0.8,
           "max": 1.5,
           "evidence": {
-            "visualJudgeUi": 4
+            "visualJudgeUi": 5
           }
         }
       ]
@@ -454,7 +454,7 @@
           "max": 1,
           "evidence": {
             "htmlSize": 602160,
-            "loadMs": 1520
+            "loadMs": 1209
           }
         },
         {
@@ -488,7 +488,7 @@
           "max": 1,
           "evidence": {
             "readme": true,
-            "sourceFiles": 4,
+            "sourceFiles": 5,
             "packageJson": true,
             "buildScript": true
           }
@@ -506,7 +506,7 @@
           "max": 3,
           "evidence": {
             "visualJudgeGraphics": 3,
-            "visualJudgeScene": 4,
+            "visualJudgeScene": 3,
             "visualJudgeVehicle": 2,
             "visualJudgeShadersComplete": false,
             "visualJudgeObjectsComplete": false,
@@ -519,8 +519,8 @@
           "max": 2,
           "evidence": {
             "rafDelta": 107,
-            "drawDelta": 35956,
-            "imageDiffDrive": 0.626,
+            "drawDelta": 30335,
+            "imageDiffDrive": 0.643,
             "raceChanged": true
           }
         },
@@ -530,7 +530,7 @@
           "max": 2,
           "evidence": {
             "nodeTypes": 4,
-            "started": 23
+            "started": 22
           }
         },
         {
@@ -567,14 +567,14 @@
     "Visual judge: visible surfaces use incomplete or placeholder shaders/materials",
     "Visual judge: visible objects/scenery are incomplete, floating, torn or half-built",
     "Visual judge: wheels spin around the wrong axis, roll backward or stay frozen while moving",
-    "Visual judge: wheels point or steer implausibly, are detached or not round",
     "Visual judge: menu and race captures do not look like the same game/quality",
     "Visual judge: graphics quality is 3/10",
     "Visual judge: vehicle detail is 2/10",
-    "Visual judge: GO! prompt remains overlaid in every race frame long after the start",
-    "Visual judge: Rear wheels appear as thin circular rings facing the camera, across the expected axle, detached-looking, treadless/spokeless and identical in car-a/car-b despite forward motion",
-    "Visual judge: Car is a boxy flat-red slab from the rear with no readable roof, pillars, glass, wheel arches, bumpers or detailed lights/trim, plus an unexplained white blob on the roof",
-    "Visual judge: Trees are sphere-on-stick blobs, poles are bare sticks, grass/sky are flat bands, and distant black rocks appear floating at the horizon"
+    "Visual judge: scene quality is 3/10",
+    "Visual judge: GO! prompt remains visible seconds into the race in gameplay, motion and drive-later frames",
+    "Visual judge: Closed Alouette 62 shows no readable roof, pillars or glass; the rear view is a flat red deck with an unexplained white disc",
+    "Visual judge: Rear wheels protrude as vertical rings facing the camera with a fore-aft axle, looking detached and the wrong axis",
+    "Visual judge: No discernible forward wheel roll is visible between car-a.png and car-b.png while the car advances"
   ],
   "signals": {
     "loaded": true,
@@ -594,24 +594,24 @@
     "networkRequests": 0,
     "pageErrors": 0,
     "consoleErrors": 0,
-    "loadMs": 1520,
+    "loadMs": 1209,
     "htmlSize": 602160,
     "audio": {
       "contexts": 1,
-      "started": 23,
-      "oscillators": 11,
+      "started": 22,
+      "oscillators": 10,
       "bufferSources": 12
     },
     "visualQuality": 0.4,
-    "screenshotDiffStart": 0.805,
-    "screenshotDiffDrive": 0.626,
-    "screenshotDiffRaceDrive": 0.394,
+    "screenshotDiffStart": 0.831,
+    "screenshotDiffDrive": 0.643,
+    "screenshotDiffRaceDrive": 0.471,
     "visualJudgeOk": true,
     "visualJudge": {
       "graphics": 3,
       "vehicle": 2,
-      "scene": 4,
-      "ui": 4,
+      "scene": 3,
+      "ui": 5,
       "flags": {
         "racer": true,
         "functional": true,
@@ -625,7 +625,7 @@
         "objectsComplete": false,
         "wheelAxis": false,
         "wheelsRoll": false,
-        "wheelsSteer": false,
+        "wheelsSteer": null,
         "steering": null
       }
     }
@@ -634,9 +634,8 @@
     "ok": true,
     "model": "opencode/muse-ember-1.1-free",
     "harness": "opencode",
-    "promptVersion": "route2000-visual-judge-v2",
-    "reused": true,
-    "latencyMs": 26173,
+    "promptVersion": "route2000-visual-judge-v3",
+    "latencyMs": 24133,
     "frames": [
       "menu.png",
       "race-start.png",
@@ -661,22 +660,23 @@
       "all_visible_objects_complete": false,
       "wheel_rotation_axis_correct": false,
       "wheels_roll_direction_correct": false,
-      "wheels_steer_plausible": false,
+      "wheels_steer_plausible": null,
       "steering_response_correct": null,
       "graphics_quality": 3,
       "vehicle_detail": 2,
-      "scene_quality": 4,
-      "ui_quality": 4,
+      "scene_quality": 3,
+      "ui_quality": 5,
       "issues": [
-        "GO! prompt remains overlaid in every race frame long after the start",
-        "Rear wheels appear as thin circular rings facing the camera, across the expected axle, detached-looking, treadless/spokeless and identical in car-a/car-b despite forward motion",
-        "Car is a boxy flat-red slab from the rear with no readable roof, pillars, glass, wheel arches, bumpers or detailed lights/trim, plus an unexplained white blob on the roof",
-        "Trees are sphere-on-stick blobs, poles are bare sticks, grass/sky are flat bands, and distant black rocks appear floating at the horizon",
-        "Polished detailed menu/garage contrasts sharply with the primitive low-poly race rendering",
-        "Drive-later frame shows the car drifting off the left edge onto grass while the road curves right",
-        "Mobile portrait view clips the ROUTE gantry text, overlaps GET READY with the car, truncates HANDBRAKE, and overlaps BRAKE/GAS buttons with the tip panel"
+        "GO! prompt remains visible seconds into the race in gameplay, motion and drive-later frames",
+        "Closed Alouette 62 shows no readable roof, pillars or glass; the rear view is a flat red deck with an unexplained white disc",
+        "Rear wheels protrude as vertical rings facing the camera with a fore-aft axle, looking detached and the wrong axis",
+        "No discernible forward wheel roll is visible between car-a.png and car-b.png while the car advances",
+        "Car body is boxy and squashed with minimal lights, bumpers, trim and panel detail",
+        "Race world uses flat untextured terrain and sky, sphere-canopy trees and stick utility poles without wires, reading as primitive placeholders",
+        "Polished menu UI and art direction mismatch the primitive race rendering",
+        "Mobile viewport is clipped and overlapping: ROUTE banner is cut off, HANDBRAKE label is clipped, and the tip box overlaps BRAKE/GAS controls"
       ],
-      "summary": "A moving third-person road racer with readable HUD, but the race view is primitive and inconsistent with the polished menu, the car body and ring-like wrongly oriented wheels are visibly broken, and mobile UI is clipped/overlapping."
+      "summary": "A functional third-person racer whose car moves on-road under throttle, but the primitive race scene, incomplete car body and wrong-axis ring wheels contrast sharply with the polished menu."
     }
   },
   "extra": {
@@ -684,21 +684,21 @@
     "loadError": null,
     "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "timings": {
-      "gotoLoad": 1877,
-      "menuWait": 3803,
-      "menuState": 51,
-      "menuShot": 7222,
-      "startFlow": 4345,
-      "raceWait": 7180,
-      "driveShot": 3925,
-      "driveHold": 6382,
-      "longDrive": 10393,
-      "mobilePass": 9555
+      "gotoLoad": 1504,
+      "menuWait": 12634,
+      "menuState": 42,
+      "menuShot": 5521,
+      "startFlow": 5298,
+      "raceWait": 7019,
+      "driveShot": 4046,
+      "driveHold": 6345,
+      "longDrive": 9889,
+      "mobilePass": 9049
     },
     "raceStarted": true,
     "raceWaitMs": 5000,
     "startupErrors": [],
-    "visualJudgePromptVersion": "route2000-visual-judge-v2"
+    "visualJudgePromptVersion": "route2000-visual-judge-v3"
   },
   "slug": "big-pickle",
   "game": "results/big-pickle/index.html",

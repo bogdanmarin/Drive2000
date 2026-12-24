@@ -2,7 +2,7 @@
   "ok": true,
   "model": "opencode/muse-ember-1.1-free",
   "harness": "opencode",
-  "promptVersion": "route2000-visual-judge-v2",
+  "promptVersion": "route2000-visual-judge-v3",
   "frames": [
     "menu.png",
     "race-start.png",
@@ -14,38 +14,36 @@
     "steer-right.png",
     "mobile.png"
   ],
-  "latencyMs": 20111,
+  "latencyMs": 36499,
   "attempts": 1,
   "verdict": {
     "gameplay_recognizable_3d_racer": true,
-    "gameplay_functional": false,
+    "gameplay_functional": true,
     "camera_and_scene_sensible": true,
-    "menu_race_consistent": false,
-    "car_on_road_at_throttle": false,
+    "menu_race_consistent": true,
+    "car_on_road_at_throttle": true,
     "throttle_motion_detected": true,
-    "vehicle_geometry_correct": false,
+    "vehicle_geometry_correct": true,
     "car_body_complete": false,
-    "shaders_materials_complete": false,
-    "all_visible_objects_complete": false,
+    "shaders_materials_complete": true,
+    "all_visible_objects_complete": true,
     "wheel_rotation_axis_correct": null,
     "wheels_roll_direction_correct": null,
     "wheels_steer_plausible": null,
-    "steering_response_correct": false,
-    "graphics_quality": 3,
-    "vehicle_detail": 2,
-    "scene_quality": 4,
-    "ui_quality": 6,
+    "steering_response_correct": null,
+    "graphics_quality": 5,
+    "vehicle_detail": 4,
+    "scene_quality": 6,
+    "ui_quality": 7,
     "issues": [
-      "Straight-throttle gameplay shows the player car deep in grass off the paved road with an OFF ROAD - GRIP LOST warning",
-      "A fence rail visibly pierces through the rear of the player car in gameplay.png, car-a.png and car-b.png",
-      "The race car is a flat beige boxy slab with oversized flat glass, minimal trim/lights and wheels visible only as tiny black tabs",
-      "Cars, terrain, trees and gravel shoulder use crude flat untextured materials rather than finished surfaces",
-      "Overhead power lines render as broken dotted/dashed lines",
-      "In steer-right.png the car remains in open grass heading away from the road on its right, with no clear right turn toward the road",
-      "The polished menu UI and larger menu car are mismatched with the crude primitive race-world rendering, and the eighth garage entry is clipped at the bottom of the menu",
-      "In the mobile view the player car dominates the foreground at excessive scale and the top progress label is crowded and wrapped"
+      "Player car rear is a plain beige slab with no clearly visible tail-light lenses, trim/door detail or wheel hubs; rear wheels read as thin half-hidden black slabs.",
+      "Side/menu wheels show only lower semicircles below a straight body edge with no clear finished wheel-arch and tyre detail.",
+      "Exhaust stubs hang below the rear bumper with little visible attachment or detail.",
+      "Flat sparsely textured low-poly materials on the car body, grass and cone/blob trees limit the finish.",
+      "Menu garage list clips the bottom entry row, and the mobile portrait view compresses the top progress HUD, places the camera very close behind an oversized car and shows no visible touch driving controls."
     ],
-    "summary": "A recognizable 3D racer with a polished HUD, but straight throttle immediately drives off-road through a fence in a crude flat-shaded world with an incomplete-looking car."
+    "summary": "Recognizable functional 3D racer with coherent HUD, scenery and on-road motion, but the player car is a plain low-detail model with incomplete lights and wheel finish, plus menu/mobile clipping flaws."
   },
-  "gameSha256": "ce90e33c5161a6b04496390c180800be452fc6064df930ace71f3ad051ce2f26"
+  "gameSha256": "ce90e33c5161a6b04496390c180800be452fc6064df930ace71f3ad051ce2f26",
+  "framesHash": "b96c54e26b32b5aee6d67c225bb9921547f30cc9a3f52e00b117a08ffac7b74d"
 }

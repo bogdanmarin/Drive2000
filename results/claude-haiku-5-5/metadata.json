@@ -35,17 +35,17 @@
     "method": "automated-playwright-v2",
     "score": 46,
     "band": "Partial",
-    "evaluatedAt": "2026-12-24T11:32:10.380Z",
+    "evaluatedAt": "2026-12-24T13:30:31.088Z",
     "report": "evaluation/evaluation.json",
     "breakdown": {
       "playability": 15,
       "driving": 13.8,
       "cars": 12.1,
-      "world": 10.2,
+      "world": 10.1,
       "natureAudio": 9.8,
       "uiMobile": 9.1,
       "engineering": 10,
-      "fun": 7.2
+      "fun": 7.1
     }
   },
   "runInfo": {
